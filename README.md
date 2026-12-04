@@ -3,6 +3,7 @@
 新入社員向けの IT パスポート／基本情報技術者試験の過去問テストを、紙で実施して OCR で採点する Web アプリ（研修担当者向け）。
 
 - 要件定義: [`docs/requirements.md`](docs/requirements.md)
+- 技術検討: [`docs/technical-study.md`](docs/technical-study.md)（推奨構成・読取方式・PoC 計画）
 - 運用: 研修担当者がテスト回を作成して印刷 → 新人が紙で解く → 回収した解答用紙をまとめてスキャン → 丸つけ済み答案と個人成績表を印刷して返却
 - 出題: IT パスポートと基本情報（科目A）の問題を混ぜて出すのが既定。IT パスポートのみ・基本情報のみ、年度を指定した出題もできる
 
@@ -28,5 +29,7 @@ python3 tools/build_mock.py               # モック用の画像とデータ
 ```
 
 必要なもの: Python 3、reportlab、Pillow、numpy、opencv-python-headless、poppler-utils（pdftoppm）、IPA ゴシックフォント。
+
+取込処理の速度と QR 読取の比較（技術検討 §5.3）: `pip install pypdfium2 zxing-cpp` のあと `python3 tools/spikes/bench_ingest.py`。
 
 見本の読取は、手書きの代わりにフォントの数字を使い、字形の照合で読んでいます。実際の手書きを読むには、手書き数字で学習した分類モデルが必要です（要件定義書 §8・フェーズ 0 の PoC）。
