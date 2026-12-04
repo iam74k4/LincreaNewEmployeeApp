@@ -1,6 +1,7 @@
 # 技術検討書（ドラフト v0.3）— 過去問テスト採点 Web アプリ
 
 - 対象: [`docs/requirements.md`](requirements.md)（v1.0）を実装するための技術方式
+- **注記（2026-12-04）**: 要件 v1.2 で **Windows のスタンドアロンアプリ**に変わった。配置・Web フレームワーク・認証・ストレージ（§0・§2・§3・§8〜§10）は `docs/architecture-proposal.md`（v2）が優先する。読取・取込パイプライン・PDF 生成・出題の選び方（§4〜§7）はそのまま有効。
 - 位置づけ: 推奨案と代替案、根拠、未確定の事項をまとめる。「§14 決めたいこと」への回答と、フェーズ 0 の PoC（§13）の結果で確定する
 - 根拠にした試作: `tools/` の見本処理（解答用紙の生成 → 記入 → スキャン → 補正 → QR 特定 → 読取 → 採点 → 印刷物）、`tools/spikes/bench_ingest.py`（速度）、`tools/spikes/check_rectify.py`（補正の検証）、`tools/spikes/photo_spike.py`（スマホで撮影した写真）
 
