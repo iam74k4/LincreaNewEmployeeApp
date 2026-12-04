@@ -1,12 +1,11 @@
-"""tools/ipa_catalog.py のテスト（通信なし）。"""
+"""examapp.contentimport.catalog（IPA のページから回を見つける）のテスト（通信なし）。"""
 
 import sys
 from pathlib import Path
 
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-import ipa_catalog as C  # noqa: E402
+from examapp.contentimport import catalog as C  # noqa: E402
 
 BASE = "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/"
 

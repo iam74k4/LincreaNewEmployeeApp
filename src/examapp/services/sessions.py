@@ -121,10 +121,13 @@ def _booklet_questions(ctx: Context, ts: TestSession) -> list[booklet.BookletQue
     out = []
     for sq in ts.questions:
         q = sq.question
-        pdf, pages = None, []
+        pdf, pages, label, intro = None, [], None, None
         if q.region and q.exam_set and q.exam_set.qs_path:
             pdf, pages = ctx.paths.abs(q.exam_set.qs_path), q.region.get("pages", [])
-        out.append(booklet.BookletQuestion(sq.no, q.exam, q.source, q.text, q.choices, pdf, pages, q.modified_note))
+            label, intro = q.region.get("label") or None, q.region.get("intro") or None
+            if intro:
+                intro = {**intro, "id": f"{q.set_key}:{intro['id']}"}
+        out.append(booklet.BookletQuestion(sq.no, q.exam, q.source, q.text, q.choices, pdf, pages, q.modified_note, label, intro))
     return out
 
 

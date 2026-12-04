@@ -79,6 +79,7 @@ class Question(Base):
     region: Mapped[dict | None] = mapped_column(JSON, default=None)  # {"pages": [{"page": 3, "bbox": [x0,y0,x1,y1]}]}（pt・PDF 座標）
     modified_note: Mapped[str] = mapped_column(String(200), default="")  # 改変した場合の明記
     active: Mapped[bool] = mapped_column(default=True)
+    import_issue: Mapped[str] = mapped_column(String(300), default="")  # 取込で確かめが必要になった理由（切り出し・正解）
     categories: Mapped[list["QuestionCategory"]] = relationship(back_populates="question", cascade="all, delete-orphan", lazy="selectin")
     exam_set: Mapped[ExamSet | None] = relationship(lazy="joined")
 

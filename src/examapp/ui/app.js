@@ -23,7 +23,7 @@ const CHECK_TIP = "読取の信頼度が低い欄・2 つ書かれた欄・読�
 const boot = { settings: {}, schemes: [], stats: { years: [], counts: {} }, trainees: 0, native: false };
 const state = {
   scheme: "new", sort: { key: "name", dir: 1 }, q: null, sheetTab: "fix", anaTab: "follow", dataTab: "questions",
-  qf: { exam: "", year: "", category: "", text: "" }, f: null, created: null, scan: { phase: "idle", results: [] },
+  qf: { exam: "", year: "", category: "", text: "", status: "" }, cset: [], f: null, created: null, scan: { phase: "idle", results: [] },
 };
 const schemeOf = k => boot.schemes.find(s => s.key === k) || boot.schemes[0];
 const cats = () => schemeOf(state.scheme).categories;
@@ -99,8 +99,8 @@ const afterRender = {};
 V.home = async () => {
   const list = await api.sessions();
   const setup = !boot.trainees ? `<div class="empty"><p>名簿が空です。受講者を登録してください。</p><a class="btn primary" href="#data/roster">名簿を登録</a></div>`
-    : !boot.stats.total ? `<div class="empty"><p>問題がありません。過去問を取り込んでください。</p><a class="btn primary" href="#data/questions">問題を取り込む</a></div>` : "";
-  const head = `<div class="head"><div><h1>テスト</h1><p class="meta">対象 ${boot.trainees} 名・問題 ${boot.stats.total} 問</p></div></div>`;
+    : !boot.stats.total ? `<div class="empty"><p>問題がありません。過去問を取り込んでください。</p><button class="btn primary" data-act="c-update">過去問を取り込む</button></div>` : "";
+  const head = `<div class="head"><div><h1>テスト</h1><p class="meta">対象 ${boot.trainees} 名・問題 ${boot.stats.total} 問</p></div></div>${hintHTML()}`;
   if (!list.length) return head + (setup || `<div class="empty"><p>まだテストがありません。</p><a class="btn primary" href="#create">テストを作成</a></div>`);
   return head + setup + `<table><thead><tr><th>回</th><th class="m-hide">出題範囲</th><th>状態</th><th class="num">平均正答率</th><th><span class="sr">操作</span></th></tr></thead><tbody>
   ${list.map(s => `<tr class="rowlink" tabindex="0" data-act="go" data-go="${s.scanned ? `results/${s.id}` : `session/${s.id}`}">
@@ -429,11 +429,16 @@ V.data = async id => {
       ${ts.map(t => `<tr class="rowlink ${t.active ? "" : "off"}" tabindex="0" data-act="side-t" data-t="${esc(t.id)}"><td><b>${esc(t.name)}</b></td><td>${esc(t.employee_no)}</td><td class="m-hide">${esc(t.cohort)}</td><td>${t.active ? "有効" : `<span class="chip">無効</span>`}</td></tr>`).join("")}</tbody></table>`
       : `<div class="empty"><p>CSV（見出し: 社員番号・氏名・入社年度）で登録できます。</p></div>`;
   } else if (tab === "questions") {
-    const qf = state.qf, res = await api.questions({ ...qf, scheme_key: state.scheme });
-    body = `<div class="acts" style="margin-bottom:12px">${sel("qf-exam", "試験", qf.exam, [["", "すべての試験"], ["IP", EX.IP], ["FE", EX.FE]])}${sel("qf-year", "年度", qf.year, [["", "すべての年度"], ...boot.stats.years.map(y => [y, `${y}年度`])])}${sel("qf-category", "分野", qf.category, [["", "すべての分野"], ...cats().map(c => [c, c])])}${schemeSeg()}
+    const qf = state.qf, [res, sets] = await Promise.all([api.questions({ ...qf, scheme_key: state.scheme }), api.content_sets()]);
+    action = `<button class="btn line" data-act="c-update">過去問を更新</button>${boot.native ? `<button class="btn line" data-act="c-pick">PDF を取り込む</button>` : `<label class="btn line" for="c-pdf">PDF を取り込む</label>`}<input id="c-pdf" type="file" accept=".pdf,application/pdf" multiple hidden>`;
+    const st = [["", "出題の対象"], ["issues", `確かめが必要 ${boot.stats.issues || 0}`], ["inactive", `対象外 ${boot.stats.inactive || 0}`]];
+    body = hintHTML() + (sets.length ? `<details class="more" style="margin-bottom:16px"><summary>取り込んだ回 ${sets.length}<span>最後の確認 ${esc((boot.settings.last_update_check || "なし").replace("T", " "))}</span></summary><div>
+        <table><thead><tr><th>回</th><th class="num">問題</th><th class="num">確かめが必要</th><th class="num m-hide">同一問題</th><th class="m-hide">取込日</th></tr></thead><tbody>
+        ${sets.map(e => `<tr><td>${esc(e.label)}${e.note ? `<span class="line2 red">${esc(e.note)}</span>` : ""}</td><td class="num">${e.active}<span class="sub">/${e.n}</span></td><td class="num">${e.issues ? `<span class="flag">${e.issues}</span>` : `<span class="sub">0</span>`}</td><td class="num m-hide">${e.duplicates}</td><td class="m-hide sub">${esc(e.imported_at.replace("T", " "))}</td></tr>`).join("")}</tbody></table></div></details>` : "")
+      + `<div class="acts" style="margin-bottom:12px">${sel("qf-status", "状態", qf.status, st)}${sel("qf-exam", "試験", qf.exam, [["", "すべての試験"], ["IP", EX.IP], ["FE", EX.FE]])}${sel("qf-year", "年度", qf.year, [["", "すべての年度"], ...boot.stats.years.map(y => [y, `${y}年度`])])}${sel("qf-category", "分野", qf.category, [["", "すべての分野"], ...cats().map(c => [c, c])])}${schemeSeg()}
         <input id="qf-text" type="search" placeholder="本文・出典で探す" value="${esc(qf.text)}" style="width:180px"><span class="sub" style="font-size:14px" id="qcount">${res.total} 問</span></div>
-      <table><thead><tr><th>出典</th><th>問題</th><th class="num">正解</th></tr></thead><tbody>
-      ${res.items.map(q => `<tr class="rowlink" tabindex="0" data-act="side-q" data-q="${esc(q.id)}"><td class="sub">${esc(q.source)}</td><td>${esc((q.text || "（PDF の問題）").split("\n")[0])}<span class="line2"><i class="dot" style="background:${colorOf(q.categories[state.scheme])}"></i>${esc(q.categories[state.scheme] || "未分類")}${q.subcategory ? `／${esc(q.subcategory)}` : ""}</span></td><td class="num nowrap">${esc(q.answer_label)}</td></tr>`).join("") || `<tr><td colspan="3" class="sub">該当なし</td></tr>`}</tbody></table>
+      <table id="q-table"><thead><tr><th>出典</th><th>問題</th><th class="num">正解</th></tr></thead><tbody>
+      ${res.items.map(q => `<tr class="rowlink ${q.active ? "" : "off"}" tabindex="0" data-act="side-q" data-q="${esc(q.id)}"><td class="sub">${esc(q.source.replace(/^出典：/, ""))}</td><td>${q.issue ? `<span class="chip warn" data-tip="${esc(q.issue)}">要確認</span> ` : ""}${q.active ? "" : `<span class="chip">対象外</span> `}${esc((q.text || "（PDF の問題）").replace(/^問\s*\d+\s*/, "").split("\n")[0].slice(0, 60))}<span class="line2"><i class="dot" style="background:${colorOf(q.categories[state.scheme])}"></i>${esc(q.categories[state.scheme] || "未分類")}${q.subcategory ? `／${esc(q.subcategory)}` : ""}</span></td><td class="num nowrap">${esc(q.answer_label)}</td></tr>`).join("") || `<tr><td colspan="3" class="sub">該当なし</td></tr>`}</tbody></table>
       ${res.total > res.items.length ? `<p class="foot">先頭の ${res.items.length} 問を表示しています。条件で絞り込んでください。</p>` : ""}`;
   } else {
     const s = boot.settings;
@@ -468,14 +473,85 @@ async function openSideQuestion(id) {
   const q = await api.question(id);
   document.getElementById("sd-body").innerHTML = `<div class="dhead"><strong id="sd-title">${esc(q.source.replace(/^出典：/, ""))}</strong><button class="btn" data-act="close" data-d="side">閉じる</button></div>
   <div class="dbody">
-    ${q.text ? `<p style="white-space:pre-wrap;margin:0 0 8px">${esc(q.text)}</p><ol style="margin:0 0 16px;padding-left:1.6em">${(q.choices || []).map((c, i) => `<li>${esc(c)}<span class="sub">（${KANA[i + 1]}）</span></li>`).join("")}</ol>` : `<p class="sub">IPA の PDF から切り出した問題です。</p>`}
+    ${q.issue ? `<div class="alert"><p><b>確かめが必要</b>　${esc(q.issue)}</p></div>` : ""}
+    ${q.has_pdf ? `<div class="crop" id="q-img"><p class="sub">切り出した範囲を読み込んでいます…</p></div>`
+      : q.text ? `<p style="white-space:pre-wrap;margin:0 0 8px">${esc(q.text)}</p><ol style="margin:0 0 16px;padding-left:1.6em">${(q.choices || []).map((c, i) => `<li>${esc(c)}<span class="sub">（${KANA[i + 1]}）</span></li>`).join("")}</ol>` : ""}
     <div class="field"><label class="lab" for="e-ans">正解${info("1〜4。複数正解はカンマ区切り（例 2,4）。全員を正解にする場合は「全員正解」。変更すると、出題済みの回は自動で採点し直されます。")}</label>
       <div class="acts"><input id="e-ans" type="text" value="${esc(q.answer === "ALL" ? "全員正解" : q.answer)}" style="width:140px"><button class="btn line" data-act="q-ans" data-q="${esc(q.id)}">変更</button></div></div>
     ${boot.schemes.map(s => `<div class="field"><label class="lab" for="e-cat-${s.key}">${esc(s.name)}の分野${q.methods[s.key] === "manual" ? "（手で修正）" : ""}</label>
       <div class="acts">${sel(`e-cat-${s.key}`, `${s.name}の分野`, q.categories[s.key] || "", [["", "未分類"], ...s.categories.map(c => [c, c])])}<button class="btn line" data-act="q-cat" data-q="${esc(q.id)}" data-s="${s.key}">変更</button></div></div>`).join("")}
-    <dl class="kv"><dt>問題 ID</dt><dd>${esc(q.id)}</dd><dt>同一問題グループ</dt><dd>${esc(q.group)}</dd></dl>
+    <div class="field"><span class="lab">出題</span><div class="acts"><span>${q.active ? "対象" : "対象外"}</span><button class="btn line" data-act="q-active" data-q="${esc(q.id)}" data-v="${q.active ? 0 : 1}">${q.active ? "対象から外す" : "対象に戻す"}</button></div></div>
+    <dl class="kv"><dt>問題 ID</dt><dd>${esc(q.id)}</dd><dt>同一問題グループ</dt><dd>${esc(q.group)}${q.group !== q.id ? "（ほかの回と同じ問題）" : ""}</dd></dl>
   </div>`;
   if (!side.open) side.showModal();
+  if (q.has_pdf) {
+    const src = await api.question_image(id).catch(e => { document.getElementById("q-img").innerHTML = `<p class="sub">${esc(e.message)}</p>`; return null; });
+    const box = document.getElementById("q-img");
+    if (src && box) box.innerHTML = `<img src="${src}" alt="${esc(q.source)} の問題（IPA の問題冊子から切り出した範囲）">`;
+  }
+}
+
+/* ---------- 過去問の取込・年次更新 ---------- */
+const hintHTML = () => (boot.update_hint ? `<div class="alert" id="update-hint"><p>${esc(boot.update_hint)}</p><div class="acts"><button class="btn small line" data-act="c-update">確認する</button></div></div>` : "");
+function openModal(title, body) {
+  document.getElementById("md-body").innerHTML = `<div class="dhead"><strong id="md-title">${esc(title)}</strong><button class="btn" data-act="close" data-d="modal">閉じる</button></div><div class="dbody" id="md-main">${body}</div>`;
+  if (!modal.open) modal.showModal();
+}
+const setModal = html => { const el = document.getElementById("md-main"); if (el) el.innerHTML = html; };
+const diffHTML = d => `<ul class="facts">${d.answers.map(a => `<li><b>問${a.no}</b><span>正解 ${esc(a.before)} → ${esc(a.after)}</span><span></span></li>`).join("")}
+  ${d.added.length ? `<li><b>${d.added.length}</b><span>増える問題（${d.added.slice(0, 10).map(n => `問${n}`).join("・")}）</span><span></span></li>` : ""}
+  ${d.removed.length ? `<li><b>${d.removed.length}</b><span>なくなる問題（出題の対象から外します）</span><span></span></li>` : ""}</ul>`;
+const importedHTML = rs => `${rs.map(r => r.error ? `<div class="alert"><p><b>${esc(r.label || r.key)}</b>　${esc(r.error)}</p></div>`
+  : r.imported ? `<p class="done-line" style="margin:0 0 4px">${esc(r.label)}　${r.n} 問</p><p class="sub" style="margin:0 0 12px;font-size:13px">確かめが必要 ${r.issues}・出題の対象外 ${r.inactive}・ほかの回と同じ問題 ${r.duplicates}${r.warnings.length ? `<br>${r.warnings.map(esc).join("<br>")}` : ""}</p>`
+  : `<div class="issue-c"><p style="margin:0"><b>${esc(r.label)}</b>　取り込み済みの回です。次の差があります。</p>${diffHTML(r.diff)}<div class="acts"><button class="btn small primary" data-act="c-confirm" data-k="${esc(r.key)}">反映する</button></div></div>`).join("")}
+  ${rs.some(r => r.imported && r.issues) ? `<div class="acts" style="margin-top:12px"><button class="btn line" data-act="c-issues">確かめが必要な問題を見る</button></div>` : ""}`;
+async function importAll(staged) {
+  const out = [];
+  for (const s of staged) {
+    if (!s.ready) { out.push(s); continue; }
+    setModal(`<p role="status">${esc(s.label)} を取り込んでいます…</p><div class="progress"><i style="width:${(out.length / staged.length) * 100}%"></i></div>`);
+    const r = await api.content_import(s.key, false).catch(e => ({ ...s, error: e.message }));
+    out.push(r);
+  }
+  await refreshBoot();
+  setModal(importedHTML(out));
+  if (route().name === "data") render();
+}
+async function checkUpdates() {
+  openModal("過去問を更新", `<p role="status">IPA のページを確認しています…</p>`);
+  const r = await api.content_check().catch(e => { setModal(`<div class="alert"><p>${esc(e.message)}</p></div>`); return null; });
+  if (!r) return;
+  state.cset = r.sets;
+  await refreshBoot();
+  const ready = r.sets.filter(s => s.ready);
+  setModal(!r.sets.length ? `<p class="done-line">新しい回はありません</p><p class="sub">最後の確認 ${esc(r.checked_at.replace("T", " "))}</p>`
+    : `<p style="margin:0 0 12px">${ready.length ? "まだ取り込んでいない回があります。" : "取り込める回はありません。"}</p>
+    <div class="checks" style="flex-direction:column;align-items:flex-start">${r.sets.map((s, i) => s.ready
+      ? `<label><input type="checkbox" name="cset" value="${i}" checked>${esc(s.label)}</label>`
+      : `<p class="sub" style="margin:0">${esc(s.label)}：${esc(s.notes.join("・"))}</p>`).join("")}</div>
+    ${ready.length ? `<div class="acts" style="margin-top:16px"><button class="btn primary" data-act="c-dl">取り込む</button></div>` : ""}
+    <p class="sub" style="margin-top:16px;font-size:13px">IPA のサイトにつながらない場合は、IPA の PDF（問題冊子と解答例）をダウンロードして「PDF を取り込む」から選んでください。</p>`);
+}
+async function downloadChecked() {
+  const picked = [...document.querySelectorAll("input[name=cset]:checked")].map(x => state.cset[+x.value]);
+  const staged = [];
+  for (const [k, s] of picked.entries()) {
+    setModal(`<p role="status">${esc(s.label)} をダウンロードしています…（${k + 1} / ${picked.length}）</p>`);
+    staged.push(await api.content_download(s.key, s.qs, s.ans).catch(e => ({ key: s.key, label: s.label, ready: false, error: e.message })));
+  }
+  await importAll(staged);
+}
+async function uploadPdfs(files) {
+  openModal("PDF を取り込む", `<p role="status">読み取っています…</p>`);
+  const payload = [];
+  for (const f of files) payload.push({ name: f.name, b64: await fileToB64(f) });
+  const r = await api.content_upload(payload).catch(e => { setModal(`<div class="alert"><p>${esc(e.message)}</p></div>`); return null; });
+  if (r) await afterStage(r);
+}
+async function afterStage(r) {
+  if (!r.sets.length) { setModal(`${r.errors.map(e => `<div class="alert"><p>${esc(e)}</p></div>`).join("") || `<p class="sub">ファイルが選ばれていません</p>`}`); return; }
+  await importAll(r.sets);
+  if (r.errors.length) document.getElementById("md-main")?.insertAdjacentHTML("afterbegin", r.errors.map(e => `<div class="alert"><p>${esc(e)}</p></div>`).join(""));
 }
 
 /* ---------- 操作 ---------- */
@@ -531,6 +607,12 @@ document.addEventListener("click", async e => {
   if (act === "r-toggle") { const r = await run(() => api.update_trainee(d.t, { active: d.v === "1" }), el); if (r) { toast(r.active ? "有効にしました" : "無効にしました"); await refreshBoot(); openSideTrainee(d.t); render(); } }
   if (act === "q-ans") { const r = await run(() => api.set_answer(d.q, document.getElementById("e-ans").value), el); if (r) { toast(`正解を ${r.answer_label} にしました`); openSideQuestion(d.q); render(); } }
   if (act === "q-cat") { const v = document.getElementById(`e-cat-${d.s}`).value; if (!v) return; const r = await run(() => api.set_category(d.q, d.s, v), el); if (r) { toast("分野を変更しました"); openSideQuestion(d.q); render(); } }
+  if (act === "c-update") checkUpdates();
+  if (act === "c-dl") downloadChecked();
+  if (act === "c-pick") { openModal("PDF を取り込む", `<p role="status">ファイルを選んでください…</p>`); const r = await run(() => api.content_pick()); if (r) await afterStage(r); else modal.close(); }
+  if (act === "c-confirm") { const r = await run(() => api.content_import(d.k, true), el); if (r) { await refreshBoot(); setModal(importedHTML([r])); if (route().name === "data") render(); } }
+  if (act === "c-issues") { modal.close(); state.qf = { ...state.qf, status: "issues", exam: "", year: "", category: "", text: "" }; if (location.hash === "#data/questions") render(); else go("data/questions"); }
+  if (act === "q-active") { const r = await run(() => api.set_question_active(d.q, d.v === "1"), el); if (r) { toast(r.active ? "出題の対象に戻しました" : "出題の対象から外しました"); await refreshBoot(); openSideQuestion(d.q); render(); } }
   if (act === "pick-folder") { const p = await run(() => api.pick_folder()); if (p) document.getElementById(d.for).value = p; }
   if (act === "backup-now") { const r = await run(() => api.backup_now(), el); if (r) { toast("バックアップしました"); await refreshBoot(); render(); } }
 });
@@ -561,6 +643,7 @@ view.addEventListener("change", async e => {
   }
   if (t.id === "a-sess") { location.hash = `#analysis/${t.value}`; return; }
   if (t.id === "s-file" || t.id === "s-cam") { ingestFiles([...t.files]); return; }
+  if (t.id === "c-pdf" && t.files.length) { uploadPdfs([...t.files]); return; }
   if (t.id === "r-csv" && t.files.length) {
     const r = await run(async () => api.import_roster(await fileToB64(t.files[0])));
     if (r) { toast(`追加 ${r.added} 名・更新 ${r.updated} 名${r.errors.length ? `・読めない行 ${r.errors.length}` : ""}`, !!r.errors.length); await refreshBoot(); render(); }

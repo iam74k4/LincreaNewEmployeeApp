@@ -72,7 +72,7 @@ def answer_label(ans: str) -> str:
 def _qdict(q: Question, scheme_keys: list[str]) -> dict:
     return {"id": q.id, "exam": q.exam, "year": q.year, "no": q.no, "source": q.source, "answer": q.answer,
             "answer_label": answer_label(q.answer), "group": q.group_id, "subcategory": q.subcategory,
-            "text": q.text, "choices": q.choices, "has_pdf": bool(q.region), "active": q.active,
+            "text": q.text, "choices": q.choices, "has_pdf": bool(q.region), "active": q.active, "issue": q.import_issue,
             "set": q.set_key, "categories": {k: q.category(k) for k in scheme_keys},
             "methods": {c.scheme_key: c.method for c in q.categories}}
 
@@ -121,10 +121,16 @@ def import_pack(ctx: Context, pack: dict) -> dict:
 
 
 def list_questions(ctx: Context, exam: str = "", year: int | None = None, scheme_key: str = "new", category: str = "",
-                   text: str = "", limit: int = 200, offset: int = 0) -> dict:
+                   text: str = "", limit: int = 200, offset: int = 0, status: str = "") -> dict:
+    """status: ""（出題の対象）・"issues"（取込で確かめが必要）・"inactive"（出題の対象外）。"""
     keys = [sc["key"] for sc in schemes(ctx)]
     with ctx.db.session() as s:
-        q = select(Question).where(Question.active.is_(True))
+        if status == "issues":
+            q = select(Question).where(Question.import_issue != "")
+        elif status == "inactive":
+            q = select(Question).where(Question.active.is_(False))
+        else:
+            q = select(Question).where(Question.active.is_(True))
         if exam:
             q = q.where(Question.exam == exam)
         if year:
@@ -185,10 +191,12 @@ def stats(ctx: Context) -> dict:
                          .group_by(Question.exam, Question.year, QuestionCategory.scheme_key, QuestionCategory.category)).all()
         latest = s.scalars(select(ExamSet).order_by(ExamSet.year.desc(), ExamSet.key.desc()).limit(3)).all()
         total = s.scalar(select(func.count()).select_from(Question).where(Question.active.is_(True)))
+        issues = s.scalar(select(func.count()).select_from(Question).where(Question.import_issue != ""))
+        inactive = s.scalar(select(func.count()).select_from(Question).where(Question.active.is_(False)))
     counts: dict = {}
     years: set[int] = set()
     for exam, year, sk, cat, n in rows:
         counts.setdefault(sk, {}).setdefault(exam, {}).setdefault(str(year), {})[cat] = n
         years.add(year)
-    return {"total": total, "years": sorted(years), "counts": counts,
+    return {"total": total, "issues": issues, "inactive": inactive, "years": sorted(years), "counts": counts,
             "latest": [{"key": e.key, "label": e.label, "imported_at": e.imported_at.isoformat(timespec="minutes")} for e in latest]}

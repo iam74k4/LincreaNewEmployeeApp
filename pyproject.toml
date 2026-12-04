@@ -33,7 +33,7 @@ where = ["src"]
 include = ["examapp*", "examcore*"]
 
 [tool.setuptools.package-data]
-examapp = ["ui/*", "migrations/*.py", "migrations/*.mako", "migrations/versions/*.py", "assets/fonts/*"]
+examapp = ["ui/*", "data/*.json", "migrations/*.py", "migrations/*.mako", "migrations/versions/*.py", "assets/fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]

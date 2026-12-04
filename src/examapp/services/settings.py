@@ -12,6 +12,7 @@ DEFAULTS = {
     "scheme": "new",           # 画面の既定の分野の体系
     "accept_kana": True,       # 解答欄のカタカナ（ア〜エ）を数字として採点する（F-306a）
     "time_limit": 0,           # 既定の制限時間（分。0 は書かない）
+    "last_update_check": "",   # 過去問の更新を最後に確認した日時（F-611）
 }
 
 

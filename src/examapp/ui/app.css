@@ -302,3 +302,8 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .chip.warn{background:#fff1e6;color:#8a3d00;border-color:#f3c9a6}
 .hit.warn{fill:rgba(224,96,28,.10)}
 .toast.err{background:#8e1c1c}
+
+/* 過去問の取込 */
+.crop { border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 0 0 16px; background: #fff; overflow-x: auto; }
+.crop img { display: block; max-width: 100%; height: auto; }
+.issue-c { border-top: 1px solid var(--line); padding: 12px 0; }

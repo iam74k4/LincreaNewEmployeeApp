@@ -450,3 +450,25 @@ def test_dev_server(ctx):
         assert e.value.code == 404
     finally:
         srv.shutdown()
+
+
+def test_upgrade_from_first_version_keeps_questions(tmp_path):
+    """0001（最初の形）の DB を開くと、バックアップを取ってから最新にし、問題はそのまま残る。"""
+    from alembic import command
+    from examapp.db.session import Database, _alembic_config
+    home = tmp_path / "h"
+    home.mkdir()
+    db = Database(home / "data.sqlite3")
+    with db.engine.begin() as conn:
+        cfg = _alembic_config(db.url)
+        cfg.attributes["connection"] = conn
+        command.upgrade(cfg, "0001")
+        conn.exec_driver_sql("INSERT INTO question (id, exam, year, no, source, answer, group_id, subcategory, modified_note, active) "
+                             "VALUES ('Q1', 'IP', 2024, 1, '', '2', 'Q1', '', '', 1)")
+    db.dispose()
+    c = open_context(home)
+    assert c.db.current_revision() == c.db.head_revision()
+    assert len(list((home / "backups").glob("before-upgrade-*.sqlite3"))) == 1
+    q = bank.get_question(c, "Q1")
+    assert q["answer"] == "2" and q["issue"] == ""
+    c.close()

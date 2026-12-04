@@ -152,7 +152,7 @@ test('名簿: 1 名追加して無効にする・社員番号の重複はエラ�
   await page.click('tr[data-act=side-t]:has-text("追加 花子")');
   await page.click('[data-act=r-toggle]');
   await waitToast(/無効にしました/);
-  await page.click('[data-act=close]');
+  await page.click('#side [data-act=close]');
   await page.waitForFunction(() => /無効/.test([...document.querySelectorAll('#view tbody tr')].find(r => r.textContent.includes('追加 花子'))?.textContent || ''));
   await page.click('[data-act=r-new]');
   await page.fill('#e-name', '別の人');
@@ -160,7 +160,7 @@ test('名簿: 1 名追加して無効にする・社員番号の重複はエラ�
   await page.click('[data-act=r-save]');
   await page.waitForFunction(() => document.getElementById('toast').classList.contains('err'));
   assert.match(await toastText(), /社員番号/);
-  await page.click('[data-act=close]');
+  await page.click('#side [data-act=close]');
 });
 
 test('問題: 絞り込みと正解の訂正', async () => {
@@ -175,7 +175,57 @@ test('問題: 絞り込みと正解の訂正', async () => {
   await page.fill('#e-ans', '5');
   await page.click('[data-act=q-ans]');
   await page.waitForFunction(() => document.getElementById('toast').classList.contains('err'));
-  await page.click('[data-act=close]');
+  await page.click('#side [data-act=close]');
+});
+
+test('過去問: IPA の PDF を取り込み、確かめが必要な問題を直し、取り込み直すと差を確認してから反映する', async () => {
+  const dir = path.join(home, 'ipa');
+  const make = change => {
+    execFileSync(PY, [path.join(ROOT, 'tests', 'python', 'ipafake.py'), dir, String(change)], { env: ENV, cwd: ROOT });
+    return ['2024r06_ip_qs.pdf', '2024r06_ip_ans.pdf'].map(name => ({ name, mimeType: 'application/pdf', buffer: fs.readFileSync(path.join(dir, name)) }));
+  };
+  await go('data/questions');
+  await page.setInputFiles('#c-pdf', make(0));
+  await page.waitForSelector('#md-main .done-line', { timeout: 60000 });
+  assert.match(await text(page, '#md-main'), /令和6年度 ITパスポート試験 公開問題 14 問/);
+  assert.match(await text(page, '#md-main'), /確かめが必要 1・出題の対象外 1/);
+  // 確かめが必要な問題（問6: 解答例に正解がない）を開いて、正解を入れて出題の対象に戻す
+  await page.click('[data-act=c-issues]');
+  await page.waitForFunction(() => document.querySelectorAll('#q-table tbody tr').length === 1);
+  assert.match(await text(page, '#q-table tbody'), /公開問題 問6/);
+  await page.click('tr[data-act=side-q]');
+  await page.waitForSelector('#q-img img');
+  assert.match(await text(page, '#sd-body .alert'), /正解が見つかりません/);
+  assert.ok(await page.$eval('#q-img img', i => i.naturalWidth > 300));
+  await page.fill('#e-ans', 'ウ');
+  await page.click('[data-act=q-ans]');
+  await waitToast(/正解を 3 にしました/);
+  await page.click('[data-act=q-active]');
+  await waitToast(/出題の対象に戻しました/);
+  await page.click('#side [data-act=close]');
+  await page.selectOption('#qf-status', '');
+  await page.waitForFunction(() => /\d+ 問/.test(document.getElementById('qcount')?.textContent || ''));
+  await page.click('#view details.more summary');
+  assert.match(await text(page, '#view details.more'), /取り込んだ回 1.*令和6年度 ITパスポート試験 公開問題\s*14\/14/);
+  // 正解を 1 問変えた解答例で取り込み直す → 差を示し、「反映する」で反映
+  await page.setInputFiles('#c-pdf', make(2));
+  await page.waitForSelector('[data-act=c-confirm]', { timeout: 60000 });
+  assert.match(await text(page, '#md-main'), /取り込み済みの回です.*問2\s*正解 \d → \d/);
+  await page.click('[data-act=c-confirm]');
+  await page.waitForSelector('#md-main .done-line');
+  await page.click('#modal [data-act=close]');
+});
+
+test('過去問を更新: IPA のサイトにつながらないときは、そのことと手元の PDF での取込を案内する', async () => {
+  fs.writeFileSync(path.join(home, 'ipa_sources.json'), JSON.stringify({ sources: [{ name: 'IT パスポート 公開問題', page: 'http://127.0.0.1:9/none.html' }], publish_months: { IP: [4] } }));
+  await go('data/questions');
+  await page.click('[data-act=c-update]');
+  await page.waitForFunction(() => /取得できない/.test(document.getElementById('md-main')?.textContent || ''), null, { timeout: 60000 });
+  assert.match(await text(page, '#md-main'), /IT パスポート 公開問題：取得できない.*PDF を取り込む/);
+  await page.click('#modal [data-act=close]');
+  await page.reload();
+  await page.waitForFunction(() => document.getElementById('view').dataset.rendered === '#data/questions');
+  assert.match(await text(page, '#view details.more summary'), /最後の確認 \d{4}-\d\d-\d\d \d\d:\d\d/);
 });
 
 test('設定を保存できる', async () => {

@@ -43,10 +43,10 @@ class DesktopShell:
             subprocess.Popen(["xdg-open", str(path)])
         return {"opened": str(path)}
 
-    def pick_files(self) -> list[str]:
+    def pick_files(self, pdf_only: bool = False) -> list[str]:
         import webview
-        res = self.window.create_file_dialog(webview.OPEN_DIALOG, allow_multiple=True,
-                                             file_types=("スキャン (*.pdf;*.jpg;*.jpeg;*.png;*.tif;*.tiff)", "すべて (*.*)"))
+        types = ("PDF (*.pdf)",) if pdf_only else ("スキャン (*.pdf;*.jpg;*.jpeg;*.png;*.tif;*.tiff)", "すべて (*.*)")
+        res = self.window.create_file_dialog(webview.OPEN_DIALOG, allow_multiple=True, file_types=types)
         return list(res or [])
 
     def pick_folder(self) -> str | None:

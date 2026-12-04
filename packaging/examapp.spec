@@ -10,6 +10,7 @@ APP = ROOT / "src" / "examapp"
 datas = [
     (str(APP / "ui"), "examapp/ui"),
     (str(APP / "migrations"), "examapp/migrations"),
+    (str(APP / "data"), "examapp/data"),
 ]
 if (APP / "assets").exists():
     datas.append((str(APP / "assets"), "examapp/assets"))

@@ -27,6 +27,7 @@ python -m examapp --home ./demo --dev --port 8765         # 開発用: ブラウ
 | `services/` | 名簿（CSV 取込）・問題（両方の分野・正解の訂正）・テスト回（出題・冊子と解答用紙の PDF）・取込（QR で特定・二重・読めないページ）・結果（採点・修正・印刷・分析）・設定・バックアップ |
 | `sheets.py`・`recognize.py` | 解答用紙の配置と QR、スキャンの補正と読取（読取部分は差し替え可能。いまは字形の照合） |
 | `booklet.py`・`reports.py` | 問題冊子（IPA の PDF の問題はベクターのまま切り出して配置・各問に出典）、採点済み答案と個人成績表 |
+| `contentimport/` | IPA の過去問の取込: 回の判定（ファイル名）、問題冊子の切り出し（`問N` の並び・2 段組み・ページまたぎ・中問の文章）、解答例の読み取り（正解・分野・中分類）、分野の付与（解答例 → 問番号の範囲 `data/ipa_rules.json` → 本文の語）、同一問題の検出（MinHash） |
 | `desktop/` | アプリの外枠: 二重起動の防止、監視フォルダ、毎日のバックアップ、開発用サーバー |
 
 - データは `%LOCALAPPDATA%\過去問テスト採点`（`--home` か環境変数 `EXAMAPP_HOME` で変更）。DB・スキャン原本・作成した PDF・ログ・バックアップが入る
@@ -35,7 +36,14 @@ python -m examapp --home ./demo --dev --port 8765         # 開発用: ブラウ
 
 配布物は Windows で作る: `pip install ".[build]"` → `pyinstaller packaging/examapp.spec` → `iscc packaging/installer.iss`（Inno Setup）。日本語フォントは Windows の標準フォントを使う（`src/examapp/assets/fonts/ipaexg.ttf` を置くとそちらを優先）。
 
-まだないもの: IPA の PDF から問題を切り出して取り込む処理と、その年次更新の画面（いまは `tools/ipa_catalog.py` で回を探すところまで）、手書き数字の分類モデル。
+過去問の取込（名簿・問題 →「過去問を更新」または「PDF を取り込む」）:
+
+- IPA のページ（`src/examapp/data/ipa_sources.json`）を見て、まだ取り込んでいない回を示し、ダウンロードから取込までを続けて行う。つながらない場合は、IPA の PDF（問題冊子と解答例。ファイル名は IPA のまま）を選んで取り込む
+- 問題冊子から問題ごとの範囲を切り出し、冊子にはベクターのまま置く。元の問番号は隠してこの冊子の番号を印字し、出典に元の問番号を残す。中問の文章は続く問題に 1 回だけ置く
+- 切り出しや正解の読み取りで確かめが必要な問題は「確かめが必要」に出す（正解がない問題は出題の対象にしない）。取り込み直すと、正解と問題数の差を示し、確認してから反映する
+- **本物の IPA の PDF ではまだ試していない**（この開発環境からは IPA のサイトにつながらない）。テストは IPA の冊子に似せて作った PDF（`tests/python/ipafake.py`）で行っている。最初に本物を取り込んだら、「確かめが必要」の件数と切り出しの画像を確かめること
+
+まだないもの: 手書き数字の分類モデル、AI による分類（いまは解答例・問番号の範囲・本文の語で決める）。
 
 ## 見本とモック
 
@@ -69,10 +77,10 @@ python3 tools/build_mock.py               # モック用の画像とデータ
 
 ### 過去問の年次更新（要件 §2.5）
 
-IPA のページから、まだ取り込んでいない回（問題冊子と解答例の組）を探します。見に行くページの一覧は `samples/data/ipa_sources.json` で、アプリと別に更新できます。
+アプリの「過去問を更新」と同じ処理を手で試せます。見に行くページの一覧は `src/examapp/data/ipa_sources.json` で、アプリと別に更新できます。
 
 ```sh
-python3 tools/ipa_catalog.py --sources samples/data/ipa_sources.json --imported imported.json
+python3 tools/ipa_catalog.py --sources src/examapp/data/ipa_sources.json --imported imported.json
 python3 tools/ipa_catalog.py page.html --base <ページの URL>   # 保存したページで試す
 ```
 
@@ -100,6 +108,7 @@ npm run test:e2e                   # 画面テスト（本番のアプリとモ�
 | `tests/python/test_answers.py` ほか `test_grading`・`test_allocation`・`test_selection`・`test_analytics` | コアの関数。要件 §7.2.2 の例（50 問・混合 6:4・現行 → IP 11・6・13、FE 4・3・13）、年度の偏りがないこと、同一問題グループを 1 回のテストで重複させないこと など |
 | `tests/python/test_scan_pipeline.py` | 見本の答案レイアウトの形、取込結果の点数がコアの採点と一致すること、スキャン PDF を読み直して同じ受講者・同じ向き・同じ読取値になること、白紙や別の用紙を読まないこと |
 | `tests/python/test_ipa_catalog.py` | 年次更新で IPA のページから回を見つける処理（保存した HTML の代わりの文字列で） |
+| `tests/python/test_contentimport.py` | IPA の冊子に似せた PDF（表紙・柱とページ番号・ページまたぎ・図・表の選択肢・中問・2 段組み・暗号化）で: 全問を自分の本文だけで切り出す、解答例の読み取り（分野の語・記号と番号・複数正解・全員正解の注記）、分野、同一問題、取込と取り込み直し（差の確認・手で直した分野の保持）、冊子の番号の付け直しと出典、IPA 以外からのダウンロードの拒否、更新の確認 |
 | `tests/python/test_app.py` | 本番のアプリを一時フォルダで通す: DB の作成と更新前のバックアップ、名簿 CSV（UTF-8・Shift_JIS）、問題の取込と手で直した分野の保持、出題（出題済みを除く・不足時・取り消し）、記入してスキャンした PDF の取込（全欄の読取・上下逆・二重・白紙・別の用紙・画像ファイル）、点数がコアの採点と一致、修正と正解の訂正で採点し直し、印刷物、バックアップと復元、二重起動の防止、監視フォルダ、開発用サーバー |
-| `tests/e2e/app.test.cjs` | 本番のアプリの画面（開発用サーバーを起動して）: 作成 → スキャン取込 → 二重・読めないページの対応 → 結果 → 答案の修正（数字キー）→ 分析 → 名簿・問題・設定、スマホ幅 |
+| `tests/e2e/app.test.cjs` | 本番のアプリの画面（開発用サーバーを起動して）: 作成 → スキャン取込 → 二重・読めないページの対応 → 結果 → 答案の修正（数字キー）→ 分析 → 名簿・問題・設定、過去問の PDF の取込と取り込み直し、IPA につながらないときの案内、スマホ幅 |
 | `tests/e2e/*.test.cjs`（ほか） | モックの画面。結果の点数が見本ツールの取込結果と同じこと、割り振りがコアと同じこと、ページのエラーがないこと |

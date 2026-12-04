@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Protocol
 
 from .. import APP_NAME, __version__
-from ..services import backup, bank, results, roster, scanning, sessions, settings
+from ..services import backup, bank, content, results, roster, scanning, sessions, settings
 from ..services.context import Context, UserError
 
 log = logging.getLogger("examapp.api")
@@ -28,7 +28,7 @@ class Shell(Protocol):
     native: bool
 
     def open_document(self, path: Path) -> dict: ...
-    def pick_files(self) -> list[str]: ...
+    def pick_files(self, pdf_only: bool = False) -> list[str]: ...
     def pick_folder(self) -> str | None: ...
 
 
@@ -69,7 +69,7 @@ class Api:
         return {"app": APP_NAME, "version": __version__, "native": self._shell.native, "settings": settings.get_all(c),
                 "schemes": bank.schemes(c), "stats": bank.stats(c), "issues": len(scanning.issues(c)),
                 "trainees": len(roster.list_trainees(c, active_only=True)), "home": str(c.paths.home),
-                "last_backup": backup.last_backup(c)}
+                "last_backup": backup.last_backup(c), "update_hint": content.update_hint(c)}
 
     # --- テスト回 ---
     @_wrap
@@ -222,7 +222,7 @@ class Api:
     # --- 問題 ---
     @_wrap
     def questions(self, filters: dict):
-        f = {k: v for k, v in (filters or {}).items() if k in ("exam", "year", "scheme_key", "category", "text", "limit", "offset") and v not in ("", None)}
+        f = {k: v for k, v in (filters or {}).items() if k in ("exam", "year", "scheme_key", "category", "text", "limit", "offset", "status") and v not in ("", None)}
         return bank.list_questions(self._ctx, **f)
 
     @_wrap
@@ -240,6 +240,40 @@ class Api:
     @_wrap
     def bank_stats(self):
         return bank.stats(self._ctx)
+
+    @_wrap
+    def question_image(self, qid: str):
+        return content.question_image(self._ctx, qid)
+
+    @_wrap
+    def set_question_active(self, qid: str, active: bool):
+        return content.set_active(self._ctx, qid, active)
+
+    # --- 過去問の取込・年次更新 ---
+    @_wrap
+    def content_sets(self):
+        return content.exam_sets(self._ctx)
+
+    @_wrap
+    def content_check(self):
+        return content.check_updates(self._ctx)
+
+    @_wrap
+    def content_download(self, key: str, qs_url: str, ans_url: str):
+        return content.download(self._ctx, key, qs_url, ans_url)
+
+    @_wrap
+    def content_upload(self, files: list[dict]):
+        return content.stage_files(self._ctx, [(f["name"], base64.b64decode(f["b64"])) for f in files])
+
+    @_wrap
+    def content_pick(self):
+        paths = self._shell.pick_files(pdf_only=True)
+        return content.stage_files(self._ctx, [(Path(p).name, Path(p).read_bytes()) for p in paths]) if paths else {"sets": [], "errors": []}
+
+    @_wrap
+    def content_import(self, key: str, confirm: bool = False):
+        return content.import_staged(self._ctx, key, confirm)
 
     # --- 設定・保守 ---
     @_wrap

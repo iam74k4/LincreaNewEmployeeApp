@@ -31,7 +31,7 @@ class DevShell:
         self.opened.append(rel)
         return {"url": "/files/" + quote(rel), "rel": rel}
 
-    def pick_files(self) -> list[str]:
+    def pick_files(self, pdf_only: bool = False) -> list[str]:
         return []
 
     def pick_folder(self) -> str | None:
