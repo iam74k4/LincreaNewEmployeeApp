@@ -10,24 +10,21 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<div class="shell">
-  <aside class="side">
-    <a class="brand" href="#home"><span class="brand-mark">○×</span><span>過去問テスト採点</span></a>
-    <nav class="nav" id="nav">
-      <a href="#home">テスト回</a>
-      <a href="#create">テスト回を作成</a>
-      <a href="#scan">スキャン取込</a>
-      <a href="#results">結果と印刷</a>
-      <a href="#fix">読取の修正</a>
-      <a href="#analysis">分析</a>
-      <a href="#master">名簿と問題</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#home" aria-label="過去問テスト採点"><span class="brand-mark">○×</span><span class="brand-name">過去問テスト採点</span></a>
+    <nav class="nav" id="nav" aria-label="メイン">
+      <a href="#home" data-for="home results sheet">テスト</a>
+      <a href="#create" data-for="create">作成</a>
+      <a href="#scan" data-for="scan">取込</a>
+      <a href="#analysis" data-for="analysis">分析</a>
+      <a href="#data" data-for="data">名簿・問題</a>
     </nav>
-    <div class="side-foot">研修担当者 見本 一郎<br><span>モック（見本データ）</span></div>
-  </aside>
-  <main class="main" id="view" tabindex="-1">
-    <p class="loading">読み込み中…</p>
-  </main>
-</div>
+  </div>
+</header>
+<main class="main" id="view" tabindex="-1">
+  <p class="loading">読み込み中…</p>
+</main>
 
 <dialog id="preview" class="preview">
   <div class="pv-head">

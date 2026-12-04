@@ -60,6 +60,7 @@ RULE = colors.HexColor("#c8c8c8")
 GOOD = colors.HexColor("#0a7d1e")
 CRIT = colors.HexColor("#c62828")
 
+EXAM = {"IP": "ITパスポート", "FE": "基本情報"}
 OVERALL_TARGET = 0.60   # 総合の目安（1000 点中 600 点相当）
 CATEGORY_FLOOR = 0.30   # 分野別の下限の目安（1000 点中 300 点相当）
 
@@ -84,7 +85,7 @@ def simulate_answers(test, trainees, sim, rng):
             r = rng.random()
             if r < sim["blank_rate"]:
                 ans[q["no"]] = ""
-            elif rng.random() < prof[q["category"]]:
+            elif rng.random() < prof[q["category"]] * (0.85 if q["exam"] == "FE" else 1.0):  # 基本情報はやや難しい想定
                 ans[q["no"]] = str(q["answer"])
             else:
                 ans[q["no"]] = str(rng.choice([c for c in (1, 2, 3, 4) if c != q["answer"]]))
@@ -259,12 +260,16 @@ def read_cell(cell: np.ndarray, temps):
 def grade(test, answers):
     by_cat = {c: {"correct": 0, "total": 0} for c in CATS}
     by_sub = {}
+    by_exam = {}
     rows = []
     for q in test["questions"]:
         a = answers[q["no"]]
         ok = a["value"] == str(q["answer"])
         rows.append({**a, "q": q["no"], "answer": q["answer"], "correct": ok,
-                     "category": q["category"], "subcategory": q["subcategory"]})
+                     "category": q["category"], "subcategory": q["subcategory"], "exam": q["exam"]})
+        by_exam.setdefault(q["exam"], {"correct": 0, "total": 0})
+        by_exam[q["exam"]]["total"] += 1
+        by_exam[q["exam"]]["correct"] += ok
         by_cat[q["category"]]["total"] += 1
         by_cat[q["category"]]["correct"] += ok
         key = f"{q['category']}|{q['subcategory']}"
@@ -273,7 +278,7 @@ def grade(test, answers):
         by_sub[key]["correct"] += ok
     total = sum(r["correct"] for r in rows)
     return {"answers": rows, "score": total, "n": len(rows),
-            "by_category": by_cat, "by_subcategory": list(by_sub.values())}
+            "by_category": by_cat, "by_subcategory": list(by_sub.values()), "by_exam": by_exam}
 
 
 def fake_history(trainee_id, profile, sessions, rng):
@@ -328,6 +333,8 @@ def draw_graded_sheet(c: canvas.Canvas, img_path: Path, layout: dict, res: dict,
         c.drawString(72 * mm, y, cat)
         c.drawRightString(118 * mm, y, f"{v['correct']} / {v['total']}　{pct(v['correct'], v['total'])}%")
     c.setFillColor(SUB)
+    c.setFont(FONT, 7.5)
+    c.drawString(72 * mm, 202.5 * mm, "　".join(f"{EXAM[k]} {v['correct']}/{v['total']}" for k, v in res["by_exam"].items()))
     c.setFont(FONT, 7.5)
     c.drawString(128 * mm, 222 * mm, "○ 正解　× 不正解")
     c.drawString(128 * mm, 217.5 * mm, "「読取」は読み取った解答です。")
@@ -412,6 +419,14 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
     c.drawString(L, 236 * mm, "● 総合の目安 60% に到達" if ok else "▲ 総合の目安 60% 未満")
     if not ok:
         c.drawString(L + 3.5 * mm, 231.5 * mm, f"あと {max(0, round(OVERALL_TARGET * res['n']) - res['score'])} 問で到達")
+    # 試験別（混合出題のとき）
+    c.setFont(FONT, 8.5)
+    for i, (k, v) in enumerate(res["by_exam"].items()):
+        y = (224.5 - i * 4.6) * mm
+        c.setFillColor(SUB)
+        c.drawString(L, y, EXAM[k])
+        c.setFillColor(INK)
+        c.drawRightString(L + 44 * mm, y, f"{pct(v['correct'], v['total'])}%（{v['correct']}/{v['total']}）")
 
     # --- 3 分野の棒グラフ（横棒、目安の線つき） ---
     gx0, gx1 = 90 * mm, 158 * mm
@@ -453,7 +468,7 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
         c.drawCentredString(x, 230.5 * mm, lab)
 
     # --- 推移（折れ線） ---
-    top = 222
+    top = 211
     c.setFillColor(INK)
     c.setFont(FONT, 10)
     c.drawString(L, top * mm, "分野別の正答率の推移")
@@ -529,7 +544,7 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
         c.drawString(lx + 10 * mm, y, cat)
 
     # --- 中分類別 ---
-    top2 = 156
+    top2 = 145
     c.setFillColor(INK)
     c.setFont(FONT, 10)
     c.drawString(L, top2 * mm, "中分類別の正答数")

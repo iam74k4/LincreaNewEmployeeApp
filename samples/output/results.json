@@ -1,15 +1,29 @@
 {
  "test_session": {
   "id": "TS-SAMPLE-003",
-  "title": "IT パスポート 模擬テスト（見本）第3回",
-  "exam": "IP",
+  "title": "IT パスポート・基本情報 混合テスト（見本）第3回",
+  "exam": "MIXED",
   "date": "2026-12-10",
   "time_limit_minutes": 25,
-  "note": "見本用のオリジナル問題です（IPA の過去問ではありません）。"
+  "note": "見本用のオリジナル問題です（IPA の過去問ではありません）。試験区分・年度の表示は仮の値です。",
+  "scope": {
+   "exams": [
+    "IP",
+    "FE"
+   ],
+   "ratio": {
+    "IP": 6,
+    "FE": 4
+   },
+   "years": "all"
+  }
  },
  "questions": [
   {
    "no": 1,
+   "id": "IP-01",
+   "exam": "IP",
+   "year": 2023,
    "category": "ストラテジ",
    "subcategory": "企業と法務",
    "text": "プログラムの著作権に関する記述として、適切なものはどれか。",
@@ -23,6 +37,9 @@
   },
   {
    "no": 2,
+   "id": "IP-02",
+   "exam": "IP",
+   "year": 2024,
    "category": "ストラテジ",
    "subcategory": "企業と法務",
    "text": "個人情報保護法における個人情報に該当するものはどれか。",
@@ -36,6 +53,9 @@
   },
   {
    "no": 3,
+   "id": "IP-03",
+   "exam": "IP",
+   "year": 2025,
    "category": "ストラテジ",
    "subcategory": "経営戦略",
    "text": "SWOT 分析において、自社の「弱み（Weakness）」に分類されるものはどれか。",
@@ -49,6 +69,9 @@
   },
   {
    "no": 4,
+   "id": "IP-04",
+   "exam": "IP",
+   "year": 2023,
    "category": "ストラテジ",
    "subcategory": "経営戦略",
    "text": "PPM（プロダクトポートフォリオマネジメント）において、市場成長率が高く、市場占有率が低い事業はどれに分類されるか。",
@@ -62,19 +85,9 @@
   },
   {
    "no": 5,
-   "category": "ストラテジ",
-   "subcategory": "企業と法務",
-   "text": "売上高が 1,000 万円、売上原価が 600 万円、販売費及び一般管理費が 250 万円のとき、営業利益は何万円か。",
-   "choices": [
-    "150",
-    "250",
-    "400",
-    "750"
-   ],
-   "answer": 1
-  },
-  {
-   "no": 6,
+   "id": "IP-06",
+   "exam": "IP",
+   "year": 2025,
    "category": "ストラテジ",
    "subcategory": "システム戦略",
    "text": "既存の業務プロセスを根本的に見直し、抜本的に再設計する考え方はどれか。",
@@ -87,20 +100,42 @@
    "answer": 4
   },
   {
+   "no": 6,
+   "id": "FE-01",
+   "exam": "FE",
+   "year": 2023,
+   "category": "ストラテジ",
+   "subcategory": "企業と法務",
+   "text": "固定費が 400 万円、変動費率が 0.6 のとき、損益分岐点の売上高は何万円か。",
+   "choices": [
+    "240",
+    "640",
+    "1,000",
+    "1,600"
+   ],
+   "answer": 3
+  },
+  {
    "no": 7,
+   "id": "FE-02",
+   "exam": "FE",
+   "year": 2024,
    "category": "ストラテジ",
    "subcategory": "経営戦略",
-   "text": "マーケティングミックスの 4P に含まれないものはどれか。",
+   "text": "新しい製品が市場に普及する過程で、採用者をイノベーター、アーリーアダプター、アーリーマジョリティ、レイトマジョリティ、ラガードに分類する理論はどれか。",
    "choices": [
-    "Product",
-    "Price",
-    "Place",
-    "Profit"
+    "プロダクトライフサイクル",
+    "イノベーター理論",
+    "ランチェスター戦略",
+    "バリューチェーン"
    ],
-   "answer": 4
+   "answer": 2
   },
   {
    "no": 8,
+   "id": "IP-08",
+   "exam": "IP",
+   "year": 2024,
    "category": "マネジメント",
    "subcategory": "プロジェクトマネジメント",
    "text": "次の条件で作業を行うとき、全ての作業が完了するまでの最短の日数は何日か。\n・作業 A（3 日）の完了後に作業 B（4 日）を開始する。\n・作業 C（5 日）は作業 A と同時に開始できる。\n・作業 D（2 日）は作業 B と作業 C の両方が完了してから開始する。",
@@ -114,19 +149,9 @@
   },
   {
    "no": 9,
-   "category": "マネジメント",
-   "subcategory": "開発技術",
-   "text": "ウォーターフォールモデルの特徴として、適切なものはどれか。",
-   "choices": [
-    "要件定義から設計、実装、テストへと工程を順に進め、原則として前の工程には戻らない。",
-    "短い期間で設計、実装、テストを繰り返し、動くソフトウェアを段階的に増やしていく。",
-    "早い段階で試作品を作り、利用者に評価してもらいながら要件を固めていく。",
-    "2 人の開発者が 1 台のコンピュータを使い、共同でプログラムを作成する。"
-   ],
-   "answer": 1
-  },
-  {
-   "no": 10,
+   "id": "IP-10",
+   "exam": "IP",
+   "year": 2023,
    "category": "マネジメント",
    "subcategory": "サービスマネジメント",
    "text": "SLA（Service Level Agreement）の説明として、適切なものはどれか。",
@@ -139,20 +164,42 @@
    "answer": 3
   },
   {
+   "no": 10,
+   "id": "FE-03",
+   "exam": "FE",
+   "year": 2025,
+   "category": "マネジメント",
+   "subcategory": "開発技術",
+   "text": "ホワイトボックステストのテストケース設計で、プログラム中の全ての命令を少なくとも 1 回実行することを基準とするものはどれか。",
+   "choices": [
+    "命令網羅",
+    "判定条件網羅",
+    "条件網羅",
+    "複数条件網羅"
+   ],
+   "answer": 1
+  },
+  {
    "no": 11,
+   "id": "FE-04",
+   "exam": "FE",
+   "year": 2023,
    "category": "マネジメント",
    "subcategory": "サービスマネジメント",
-   "text": "IT サービスマネジメントにおけるインシデント管理の目的として、適切なものはどれか。",
+   "text": "システム監査人に求められる要件として、最も重要なものはどれか。",
    "choices": [
-    "インシデントの根本原因を特定し、再発を防止する。",
-    "中断したサービスを、できるだけ迅速に通常の状態へ回復させる。",
-    "システムへの変更を、承認された手順に従って管理する。",
-    "サービスを構成する機器やソフトウェアの情報を正確に維持する。"
+    "監査対象部門の業務に精通し、日常的にその業務を担当していること",
+    "監査対象から独立した立場で、客観的に監査を行えること",
+    "監査報告書を、監査対象部門の責任者の承認を得てから提出すること",
+    "監査対象のシステムを自ら開発した経験があること"
    ],
    "answer": 2
   },
   {
    "no": 12,
+   "id": "IP-12",
+   "exam": "IP",
+   "year": 2025,
    "category": "テクノロジ",
    "subcategory": "基礎理論",
    "text": "2 進数の 1011 を 10 進数で表したものはどれか。",
@@ -166,19 +213,9 @@
   },
   {
    "no": 13,
-   "category": "テクノロジ",
-   "subcategory": "基礎理論",
-   "text": "8 ビットで表現できる値は何通りか。",
-   "choices": [
-    "8",
-    "64",
-    "128",
-    "256"
-   ],
-   "answer": 4
-  },
-  {
-   "no": 14,
+   "id": "IP-14",
+   "exam": "IP",
+   "year": 2024,
    "category": "テクノロジ",
    "subcategory": "コンピュータシステム",
    "text": "キャッシュメモリを設ける目的として、適切なものはどれか。",
@@ -191,20 +228,10 @@
    "answer": 1
   },
   {
-   "no": 15,
-   "category": "テクノロジ",
-   "subcategory": "コンピュータシステム",
-   "text": "オープンソースソフトウェア（OSS）に該当するものはどれか。",
-   "choices": [
-    "Microsoft Windows",
-    "Microsoft Excel",
-    "Adobe Photoshop",
-    "Linux"
-   ],
-   "answer": 4
-  },
-  {
-   "no": 16,
+   "no": 14,
+   "id": "IP-16",
+   "exam": "IP",
+   "year": 2023,
    "category": "テクノロジ",
    "subcategory": "技術要素",
    "text": "ドメイン名と IP アドレスを対応付ける仕組みはどれか。",
@@ -217,7 +244,10 @@
    "answer": 2
   },
   {
-   "no": 17,
+   "no": 15,
+   "id": "IP-17",
+   "exam": "IP",
+   "year": 2024,
    "category": "テクノロジ",
    "subcategory": "技術要素",
    "text": "実在する企業を装った電子メールで偽の Web サイトへ誘導し、ID やパスワードを入力させて盗み取る攻撃はどれか。",
@@ -230,20 +260,10 @@
    "answer": 1
   },
   {
-   "no": 18,
-   "category": "テクノロジ",
-   "subcategory": "技術要素",
-   "text": "公開鍵暗号方式を用いて、送信者が受信者だけに読めるようにデータを暗号化して送るとき、暗号化に使う鍵はどれか。",
-   "choices": [
-    "送信者の公開鍵",
-    "送信者の秘密鍵",
-    "受信者の公開鍵",
-    "受信者の秘密鍵"
-   ],
-   "answer": 3
-  },
-  {
-   "no": 19,
+   "no": 16,
+   "id": "IP-19",
+   "exam": "IP",
+   "year": 2023,
    "category": "テクノロジ",
    "subcategory": "技術要素",
    "text": "関係データベースにおける主キーの説明として、適切なものはどれか。",
@@ -256,17 +276,68 @@
    "answer": 2
   },
   {
-   "no": 20,
+   "no": 17,
+   "id": "FE-06",
+   "exam": "FE",
+   "year": 2025,
    "category": "テクノロジ",
-   "subcategory": "技術要素",
-   "text": "情報セキュリティの 3 要素（機密性・完全性・可用性）に含まれないものはどれか。",
+   "subcategory": "基礎理論",
+   "text": "空のスタックにデータ A、B、C の順に格納（push）した後、データを 2 回取り出した（pop）。2 回目に取り出されるデータはどれか。",
    "choices": [
-    "機密性",
-    "完全性",
-    "可用性",
-    "否認防止"
+    "A",
+    "B",
+    "C",
+    "取り出すデータはない"
+   ],
+   "answer": 2
+  },
+  {
+   "no": 18,
+   "id": "FE-07",
+   "exam": "FE",
+   "year": 2023,
+   "category": "テクノロジ",
+   "subcategory": "コンピュータシステム",
+   "text": "稼働率 0.9 の装置を 2 台並列に接続し、どちらか 1 台が稼働していればシステムが稼働するとき、システム全体の稼働率はどれか。",
+   "choices": [
+    "0.81",
+    "0.90",
+    "0.95",
+    "0.99"
    ],
    "answer": 4
+  },
+  {
+   "no": 19,
+   "id": "FE-09",
+   "exam": "FE",
+   "year": 2025,
+   "category": "テクノロジ",
+   "subcategory": "技術要素",
+   "text": "サブネットマスクが 255.255.255.0 の IPv4 ネットワークで、ホストに割り当てることができるアドレスは最大幾つか。",
+   "choices": [
+    "254",
+    "255",
+    "256",
+    "512"
+   ],
+   "answer": 1
+  },
+  {
+   "no": 20,
+   "id": "FE-10",
+   "exam": "FE",
+   "year": 2023,
+   "category": "テクノロジ",
+   "subcategory": "技術要素",
+   "text": "デジタル署名において、送信者が署名を生成するときに使う鍵はどれか。",
+   "choices": [
+    "送信者の公開鍵",
+    "送信者の秘密鍵",
+    "受信者の公開鍵",
+    "受信者の秘密鍵"
+   ],
+   "answer": 2
   }
  ],
  "trainees": [
@@ -351,86 +422,86 @@
     "page": 1,
     "status": "ok",
     "rotated180": false,
-    "sheet_id": "TS-SAMPLE-003-TR-0011",
-    "trainee_id": "TR-0011"
-   },
-   {
-    "page": 2,
-    "status": "ok",
-    "rotated180": false,
-    "sheet_id": "TS-SAMPLE-003-TR-0002",
-    "trainee_id": "TR-0002"
-   },
-   {
-    "page": 3,
-    "status": "ok",
-    "rotated180": false,
-    "sheet_id": "TS-SAMPLE-003-TR-0006",
-    "trainee_id": "TR-0006"
-   },
-   {
-    "page": 4,
-    "status": "ok",
-    "rotated180": false,
     "sheet_id": "TS-SAMPLE-003-TR-0012",
     "trainee_id": "TR-0012"
    },
    {
-    "page": 5,
-    "status": "ok",
-    "rotated180": false,
-    "sheet_id": "TS-SAMPLE-003-TR-0004",
-    "trainee_id": "TR-0004"
-   },
-   {
-    "page": 6,
-    "status": "ok",
-    "rotated180": false,
-    "sheet_id": "TS-SAMPLE-003-TR-0010",
-    "trainee_id": "TR-0010"
-   },
-   {
-    "page": 7,
-    "status": "ok",
-    "rotated180": false,
-    "sheet_id": "TS-SAMPLE-003-TR-0001",
-    "trainee_id": "TR-0001"
-   },
-   {
-    "page": 8,
-    "status": "ok",
-    "rotated180": true,
-    "sheet_id": "TS-SAMPLE-003-TR-0007",
-    "trainee_id": "TR-0007"
-   },
-   {
-    "page": 9,
-    "status": "ok",
-    "rotated180": true,
-    "sheet_id": "TS-SAMPLE-003-TR-0003",
-    "trainee_id": "TR-0003"
-   },
-   {
-    "page": 10,
+    "page": 2,
     "status": "ok",
     "rotated180": false,
     "sheet_id": "TS-SAMPLE-003-TR-0008",
     "trainee_id": "TR-0008"
    },
    {
-    "page": 11,
+    "page": 3,
+    "status": "ok",
+    "rotated180": true,
+    "sheet_id": "TS-SAMPLE-003-TR-0007",
+    "trainee_id": "TR-0007"
+   },
+   {
+    "page": 4,
     "status": "ok",
     "rotated180": false,
     "sheet_id": "TS-SAMPLE-003-TR-0005",
     "trainee_id": "TR-0005"
    },
    {
-    "page": 12,
+    "page": 5,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0010",
+    "trainee_id": "TR-0010"
+   },
+   {
+    "page": 6,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0002",
+    "trainee_id": "TR-0002"
+   },
+   {
+    "page": 7,
     "status": "duplicate",
     "rotated180": false,
     "sheet_id": "TS-SAMPLE-003-TR-0010",
     "trainee_id": "TR-0010",
-    "duplicate_of_page": 6
+    "duplicate_of_page": 5
+   },
+   {
+    "page": 8,
+    "status": "ok",
+    "rotated180": true,
+    "sheet_id": "TS-SAMPLE-003-TR-0003",
+    "trainee_id": "TR-0003"
+   },
+   {
+    "page": 9,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0001",
+    "trainee_id": "TR-0001"
+   },
+   {
+    "page": 10,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0004",
+    "trainee_id": "TR-0004"
+   },
+   {
+    "page": 11,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0006",
+    "trainee_id": "TR-0006"
+   },
+   {
+    "page": 12,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0011",
+    "trainee_id": "TR-0011"
    }
   ],
   "recognized": 11,
@@ -439,12 +510,12 @@
   ],
   "duplicates": [
    {
-    "page": 12,
+    "page": 7,
     "status": "duplicate",
     "rotated180": false,
     "sheet_id": "TS-SAMPLE-003-TR-0010",
     "trainee_id": "TR-0010",
-    "duplicate_of_page": 6
+    "duplicate_of_page": 5
    }
   ],
   "unreadable": [],
@@ -459,155 +530,155 @@
   "TR-0001": [
    {
     "session": "第1回",
-    "ストラテジ": 0.53,
+    "ストラテジ": 0.55,
     "マネジメント": 0.05,
-    "テクノロジ": 0.68
+    "テクノロジ": 0.71
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.53,
-    "マネジメント": 0.25,
-    "テクノロジ": 0.87
+    "ストラテジ": 0.72,
+    "マネジメント": 0.11,
+    "テクノロジ": 0.81
    }
   ],
   "TR-0002": [
    {
     "session": "第1回",
-    "ストラテジ": 0.76,
-    "マネジメント": 0.79,
-    "テクノロジ": 0.58
+    "ストラテジ": 0.72,
+    "マネジメント": 0.82,
+    "テクノロジ": 0.57
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.75,
-    "マネジメント": 0.95,
-    "テクノロジ": 0.49
+    "ストラテジ": 0.7,
+    "マネジメント": 0.83,
+    "テクノロジ": 0.62
    }
   ],
   "TR-0003": [
    {
     "session": "第1回",
     "ストラテジ": 0.34,
-    "マネジメント": 0.41,
-    "テクノロジ": 0.39
+    "マネジメント": 0.47,
+    "テクノロジ": 0.37
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.38,
-    "マネジメント": 0.52,
-    "テクノロジ": 0.35
+    "ストラテジ": 0.51,
+    "マネジメント": 0.61,
+    "テクノロジ": 0.42
    }
   ],
   "TR-0004": [
    {
     "session": "第1回",
-    "ストラテジ": 0.76,
-    "マネジメント": 0.75,
-    "テクノロジ": 0.69
+    "ストラテジ": 0.73,
+    "マネジメント": 0.62,
+    "テクノロジ": 0.72
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.86,
-    "マネジメント": 0.74,
-    "テクノロジ": 0.84
+    "ストラテジ": 0.79,
+    "マネジメント": 0.83,
+    "テクノロジ": 0.75
    }
   ],
   "TR-0005": [
    {
     "session": "第1回",
-    "ストラテジ": 0.22,
-    "マネジメント": 0.33,
-    "テクノロジ": 0.56
+    "ストラテジ": 0.13,
+    "マネジメント": 0.41,
+    "テクノロジ": 0.63
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.27,
-    "マネジメント": 0.41,
-    "テクノロジ": 0.69
+    "ストラテジ": 0.25,
+    "マネジメント": 0.51,
+    "テクノロジ": 0.66
    }
   ],
   "TR-0006": [
    {
     "session": "第1回",
-    "ストラテジ": 0.62,
-    "マネジメント": 0.59,
+    "ストラテジ": 0.6,
+    "マネジメント": 0.66,
     "テクノロジ": 0.54
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.67,
-    "マネジメント": 0.6,
-    "テクノロジ": 0.49
+    "ストラテジ": 0.7,
+    "マネジメント": 0.58,
+    "テクノロジ": 0.46
    }
   ],
   "TR-0007": [
    {
     "session": "第1回",
-    "ストラテジ": 0.42,
-    "マネジメント": 0.17,
-    "テクノロジ": 0.36
+    "ストラテジ": 0.53,
+    "マネジメント": 0.16,
+    "テクノロジ": 0.19
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.45,
-    "マネジメント": 0.25,
-    "テクノロジ": 0.33
+    "ストラテジ": 0.59,
+    "マネジメント": 0.29,
+    "テクノロジ": 0.36
    }
   ],
   "TR-0008": [
    {
     "session": "第1回",
-    "ストラテジ": 0.68,
-    "マネジメント": 0.63,
-    "テクノロジ": 0.69
+    "ストラテジ": 0.6,
+    "マネジメント": 0.53,
+    "テクノロジ": 0.7
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.71,
-    "マネジメント": 0.67,
-    "テクノロジ": 0.83
+    "ストラテジ": 0.79,
+    "マネジメント": 0.63,
+    "テクノロジ": 0.82
    }
   ],
   "TR-0009": [
    {
     "session": "第1回",
     "ストラテジ": 0.54,
-    "マネジメント": 0.48,
-    "テクノロジ": 0.41
+    "マネジメント": 0.37,
+    "テクノロジ": 0.53
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.46,
-    "マネジメント": 0.6,
-    "テクノロジ": 0.48
+    "ストラテジ": 0.45,
+    "マネジメント": 0.5,
+    "テクノロジ": 0.58
    }
   ],
   "TR-0010": [
    {
     "session": "第1回",
-    "ストラテジ": 0.44,
-    "マネジメント": 0.77,
-    "テクノロジ": 0.57
+    "ストラテジ": 0.56,
+    "マネジメント": 0.66,
+    "テクノロジ": 0.52
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.61,
-    "マネジメント": 0.72,
-    "テクノロジ": 0.55
+    "ストラテジ": 0.68,
+    "マネジメント": 0.84,
+    "テクノロジ": 0.67
    }
   ],
   "TR-0011": [
    {
     "session": "第1回",
-    "ストラテジ": 0.4,
-    "マネジメント": 0.42,
-    "テクノロジ": 0.71
+    "ストラテジ": 0.45,
+    "マネジメント": 0.45,
+    "テクノロジ": 0.79
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.52,
-    "マネジメント": 0.51,
-    "テクノロジ": 0.74
+    "ストラテジ": 0.36,
+    "マネジメント": 0.43,
+    "テクノロジ": 0.92
    }
   ],
   "TR-0012": [
@@ -615,13 +686,13 @@
     "session": "第1回",
     "ストラテジ": 0.78,
     "マネジメント": 0.38,
-    "テクノロジ": 0.38
+    "テクノロジ": 0.47
    },
    {
     "session": "第2回",
-    "ストラテジ": 0.83,
-    "マネジメント": 0.58,
-    "テクノロジ": 0.43
+    "ストラテジ": 0.68,
+    "マネジメント": 0.48,
+    "テクノロジ": 0.48
    }
   ]
  },
@@ -629,13 +700,13 @@
   {
    "trainee_id": "TR-0001",
    "sheet_id": "TS-SAMPLE-003-TR-0001",
-   "scan_page": 7,
+   "scan_page": 9,
    "rotated180": false,
    "image": "scan/rectified/TS-SAMPLE-003-TR-0001.jpg",
    "answers": [
     {
      "value": "2",
-     "confidence": 0.857,
+     "confidence": 0.888,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -643,11 +714,12 @@
      "answer": 2,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.885,
+     "confidence": 0.874,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -655,11 +727,12 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.976,
+     "confidence": 0.99,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -667,11 +740,12 @@
      "answer": 1,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.884,
+     "confidence": 0.881,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -679,55 +753,8 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.981,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 5,
-     "answer": 1,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "4",
-     "confidence": 0.973,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 6,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.979,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 7,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "1",
-     "confidence": 0.971,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 8,
-     "answer": 2,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
@@ -735,23 +762,12 @@
      "kind": "digit",
      "method": "auto",
      "written": "3",
-     "q": 9,
-     "answer": 1,
+     "q": 5,
+     "answer": 4,
      "correct": false,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "2",
-     "confidence": 0.865,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 10,
-     "answer": 3,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
@@ -759,15 +775,81 @@
      "kind": "digit",
      "method": "auto",
      "written": "3",
+     "q": 6,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.872,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.977,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 8,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.865,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 9,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.89,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.856,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
      "q": 11,
      "answer": 2,
      "correct": false,
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
     },
     {
      "value": "3",
-     "confidence": 0.864,
+     "confidence": 0.897,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -775,47 +857,51 @@
      "answer": 3,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "基礎理論",
+     "exam": "IP"
     },
     {
-     "value": "4",
+     "value": "1",
+     "confidence": 0.982,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 13,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.993,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 14,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
      "confidence": 0.959,
      "kind": "digit",
      "method": "auto",
-     "written": "4",
-     "q": 13,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "2",
-     "confidence": 0.864,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 14,
-     "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "4",
-     "confidence": 0.989,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
+     "written": "1",
      "q": 15,
-     "answer": 4,
+     "answer": 1,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
      "value": "2",
-     "confidence": 0.889,
+     "confidence": 0.936,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -823,55 +909,60 @@
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "1",
-     "confidence": 0.948,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 17,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "3",
-     "confidence": 0.896,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 18,
-     "answer": 3,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
      "value": "2",
-     "confidence": 0.863,
+     "confidence": 0.931,
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 19,
+     "q": 17,
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "基礎理論",
+     "exam": "FE"
     },
     {
      "value": "4",
-     "confidence": 0.98,
+     "confidence": 0.956,
      "kind": "digit",
      "method": "auto",
      "written": "4",
-     "q": 20,
+     "q": 18,
      "answer": 4,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.985,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 19,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.897,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
     }
    ],
    "score": 14,
@@ -894,7 +985,7 @@
     {
      "category": "ストラテジ",
      "subcategory": "企業と法務",
-     "correct": 2,
+     "correct": 3,
      "total": 3
     },
     {
@@ -906,7 +997,7 @@
     {
      "category": "ストラテジ",
      "subcategory": "システム戦略",
-     "correct": 1,
+     "correct": 0,
      "total": 1
     },
     {
@@ -917,15 +1008,15 @@
     },
     {
      "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 0,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
      "subcategory": "サービスマネジメント",
      "correct": 0,
      "total": 2
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
     },
     {
      "category": "テクノロジ",
@@ -936,27 +1027,37 @@
     {
      "category": "テクノロジ",
      "subcategory": "コンピュータシステム",
-     "correct": 1,
+     "correct": 2,
      "total": 2
     },
     {
      "category": "テクノロジ",
      "subcategory": "技術要素",
-     "correct": 5,
+     "correct": 4,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 8,
+     "total": 12
+    },
+    "FE": {
+     "correct": 6,
+     "total": 8
+    }
+   }
   },
   {
    "trainee_id": "TR-0002",
    "sheet_id": "TS-SAMPLE-003-TR-0002",
-   "scan_page": 2,
+   "scan_page": 6,
    "rotated180": false,
    "image": "scan/rectified/TS-SAMPLE-003-TR-0002.jpg",
    "answers": [
     {
      "value": "2",
-     "confidence": 0.889,
+     "confidence": 0.888,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -964,11 +1065,12 @@
      "answer": 2,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.891,
+     "confidence": 0.882,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -976,11 +1078,12 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.998,
+     "confidence": 0.949,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -988,11 +1091,12 @@
      "answer": 1,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.908,
+     "confidence": 0.862,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1000,47 +1104,51 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
-     "value": "1",
-     "confidence": 0.975,
+     "value": "4",
+     "confidence": 0.968,
      "kind": "digit",
      "method": "auto",
-     "written": "1",
+     "written": "4",
      "q": 5,
-     "answer": 1,
+     "answer": 4,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "システム戦略",
+     "exam": "IP"
     },
     {
-     "value": "4",
-     "confidence": 0.979,
+     "value": "3",
+     "confidence": 0.854,
      "kind": "digit",
      "method": "auto",
-     "written": "4",
+     "written": "3",
      "q": 6,
-     "answer": 4,
+     "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.955,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 7,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "企業と法務",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.902,
+     "confidence": 0.883,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.883,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1048,35 +1156,38 @@
      "answer": 2,
      "correct": true,
      "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
-    },
-    {
-     "value": "1",
-     "confidence": 0.998,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 9,
-     "answer": 1,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.918,
+     "confidence": 0.896,
      "kind": "digit",
      "method": "auto",
      "written": "3",
-     "q": 10,
+     "q": 9,
      "answer": 3,
      "correct": true,
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.949,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 10,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.924,
+     "confidence": 0.869,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1084,11 +1195,12 @@
      "answer": 2,
      "correct": true,
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
     },
     {
      "value": "3",
-     "confidence": 0.894,
+     "confidence": 0.887,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1096,79 +1208,21 @@
      "answer": 3,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "1",
-     "confidence": 0.983,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 13,
-     "answer": 4,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "1",
-     "confidence": 0.981,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 14,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "4",
-     "confidence": 0.958,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 15,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "subcategory": "基礎理論",
+     "exam": "IP"
     },
     {
      "value": "2",
-     "confidence": 0.903,
+     "confidence": 0.869,
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 16,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "1",
-     "confidence": 0.976,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 17,
+     "q": 13,
      "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "4",
-     "confidence": 0.985,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 18,
-     "answer": 3,
      "correct": false,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
     },
     {
      "value": "2",
@@ -1176,23 +1230,90 @@
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 19,
+     "q": 14,
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
-     "value": "4",
-     "confidence": 0.989,
+     "value": "1",
+     "confidence": 0.981,
      "kind": "digit",
      "method": "auto",
-     "written": "4",
-     "q": 20,
-     "answer": 4,
+     "written": "1",
+     "q": 15,
+     "answer": 1,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.882,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.9,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 17,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.889,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.995,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 19,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.879,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
     }
    ],
    "score": 18,
@@ -1238,46 +1359,56 @@
     },
     {
      "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
      "subcategory": "サービスマネジメント",
      "correct": 2,
      "total": 2
     },
     {
-     "category": "テクノロジ",
-     "subcategory": "基礎理論",
+     "category": "マネジメント",
+     "subcategory": "開発技術",
      "correct": 1,
-     "total": 2
+     "total": 1
     },
     {
      "category": "テクノロジ",
-     "subcategory": "コンピュータシステム",
+     "subcategory": "基礎理論",
      "correct": 2,
      "total": 2
     },
     {
      "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
      "subcategory": "技術要素",
-     "correct": 4,
+     "correct": 5,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 11,
+     "total": 12
+    },
+    "FE": {
+     "correct": 7,
+     "total": 8
+    }
+   }
   },
   {
    "trainee_id": "TR-0003",
    "sheet_id": "TS-SAMPLE-003-TR-0003",
-   "scan_page": 9,
+   "scan_page": 8,
    "rotated180": true,
    "image": "scan/rectified/TS-SAMPLE-003-TR-0003.jpg",
    "answers": [
     {
      "value": "3",
-     "confidence": 0.893,
+     "confidence": 0.898,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1285,11 +1416,12 @@
      "answer": 2,
      "correct": false,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.888,
+     "confidence": 0.892,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1297,11 +1429,12 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.902,
+     "confidence": 0.962,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1309,11 +1442,12 @@
      "answer": 1,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.896,
+     "confidence": 0.878,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1321,31 +1455,21 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "1",
-     "confidence": 0.973,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 5,
-     "answer": 1,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "4",
-     "confidence": 0.965,
+     "confidence": 0.958,
      "kind": "digit",
      "method": "auto",
      "written": "4",
-     "q": 6,
+     "q": 5,
      "answer": 4,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "システム戦略"
+     "subcategory": "システム戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
@@ -1353,15 +1477,29 @@
      "kind": "digit",
      "method": "auto",
      "written": "3",
+     "q": 6,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.965,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
      "q": 7,
-     "answer": 4,
+     "answer": 2,
      "correct": false,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "FE"
     },
     {
      "value": "3",
-     "confidence": 0.9,
+     "confidence": 0.894,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1369,47 +1507,51 @@
      "answer": 2,
      "correct": false,
      "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
-    },
-    {
-     "value": "1",
-     "confidence": 0.974,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 9,
-     "answer": 1,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.881,
+     "confidence": 0.892,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 9,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.89,
      "kind": "digit",
      "method": "auto",
      "written": "3",
      "q": 10,
-     "answer": 3,
-     "correct": true,
+     "answer": 1,
+     "correct": false,
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
+     "subcategory": "開発技術",
+     "exam": "FE"
     },
     {
-     "value": "2",
-     "confidence": 0.87,
+     "value": "4",
+     "confidence": 0.966,
      "kind": "digit",
      "method": "auto",
-     "written": "2",
+     "written": "4",
      "q": 11,
      "answer": 2,
-     "correct": true,
+     "correct": false,
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
     },
     {
      "value": "3",
-     "confidence": 0.886,
+     "confidence": 0.893,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1417,79 +1559,60 @@
      "answer": 3,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "基礎理論",
+     "exam": "IP"
     },
     {
-     "value": "4",
-     "confidence": 0.94,
+     "value": "1",
+     "confidence": 0.966,
      "kind": "digit",
      "method": "auto",
-     "written": "4",
+     "written": "1",
      "q": 13,
-     "answer": 4,
+     "answer": 1,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
     },
     {
      "value": "2",
-     "confidence": 0.886,
+     "confidence": 0.876,
      "kind": "digit",
      "method": "auto",
      "written": "2",
      "q": 14,
-     "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "",
-     "confidence": 0.99,
-     "kind": "blank",
-     "method": "auto",
-     "written": "",
-     "q": 15,
-     "answer": 4,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "4",
-     "confidence": 0.968,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 16,
      "answer": 2,
-     "correct": false,
+     "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.965,
+     "confidence": 0.918,
      "kind": "digit",
      "method": "auto",
      "written": "1",
-     "q": 17,
+     "q": 15,
      "answer": 1,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
-     "value": "1",
-     "confidence": 0.92,
+     "value": "2",
+     "confidence": 0.879,
      "kind": "digit",
      "method": "auto",
-     "written": "1",
-     "q": 18,
-     "answer": 3,
-     "correct": false,
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
      "value": "2",
@@ -1497,26 +1620,54 @@
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 19,
+     "q": 17,
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "基礎理論",
+     "exam": "FE"
     },
     {
      "value": "1",
-     "confidence": 0.965,
+     "confidence": 0.906,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 18,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.971,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 19,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.948,
      "kind": "digit",
      "method": "auto",
      "written": "1",
      "q": 20,
-     "answer": 4,
+     "answer": 2,
      "correct": false,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "FE"
     }
    ],
-   "score": 12,
+   "score": 13,
    "n": 20,
    "by_category": {
     "ストラテジ": {
@@ -1524,11 +1675,11 @@
      "total": 7
     },
     "マネジメント": {
-     "correct": 3,
+     "correct": 1,
      "total": 4
     },
     "テクノロジ": {
-     "correct": 4,
+     "correct": 7,
      "total": 9
     }
    },
@@ -1559,15 +1710,15 @@
     },
     {
      "category": "マネジメント",
-     "subcategory": "開発技術",
+     "subcategory": "サービスマネジメント",
      "correct": 1,
-     "total": 1
+     "total": 2
     },
     {
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
-     "correct": 2,
-     "total": 2
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
     },
     {
      "category": "テクノロジ",
@@ -1578,27 +1729,37 @@
     {
      "category": "テクノロジ",
      "subcategory": "コンピュータシステム",
-     "correct": 0,
+     "correct": 1,
      "total": 2
     },
     {
      "category": "テクノロジ",
      "subcategory": "技術要素",
-     "correct": 2,
+     "correct": 4,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 10,
+     "total": 12
+    },
+    "FE": {
+     "correct": 3,
+     "total": 8
+    }
+   }
   },
   {
    "trainee_id": "TR-0004",
    "sheet_id": "TS-SAMPLE-003-TR-0004",
-   "scan_page": 5,
+   "scan_page": 10,
    "rotated180": false,
    "image": "scan/rectified/TS-SAMPLE-003-TR-0004.jpg",
    "answers": [
     {
      "value": "2",
-     "confidence": 0.893,
+     "confidence": 0.923,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1606,11 +1767,12 @@
      "answer": 2,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.918,
+     "confidence": 0.909,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1618,11 +1780,12 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.953,
+     "confidence": 0.933,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1630,11 +1793,12 @@
      "answer": 1,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.897,
+     "confidence": 0.902,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1642,47 +1806,51 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
-     "value": "1",
-     "confidence": 0.935,
+     "value": "4",
+     "confidence": 0.974,
      "kind": "digit",
      "method": "auto",
-     "written": "1",
+     "written": "4",
      "q": 5,
-     "answer": 1,
+     "answer": 4,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "システム戦略",
+     "exam": "IP"
     },
     {
-     "value": "4",
-     "confidence": 0.972,
+     "value": "3",
+     "confidence": 0.899,
      "kind": "digit",
      "method": "auto",
-     "written": "4",
+     "written": "3",
      "q": 6,
-     "answer": 4,
+     "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.951,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 7,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "企業と法務",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.865,
+     "confidence": 0.864,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.875,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1690,79 +1858,60 @@
      "answer": 2,
      "correct": true,
      "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.88,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 9,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.857,
+     "confidence": 0.896,
      "kind": "digit",
      "method": "auto",
      "written": "3",
-     "q": 9,
+     "q": 10,
      "answer": 1,
      "correct": false,
      "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "2",
-     "confidence": 0.869,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 10,
-     "answer": 3,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.869,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 11,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "3",
-     "confidence": 0.89,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 12,
-     "answer": 3,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "開発技術",
+     "exam": "FE"
     },
     {
      "value": "4",
-     "confidence": 0.978,
+     "confidence": 0.975,
      "kind": "digit",
      "method": "auto",
      "written": "4",
-     "q": 13,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "q": 11,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
     },
     {
-     "value": "1",
-     "confidence": 0.983,
+     "value": "2",
+     "confidence": 0.869,
      "kind": "digit",
      "method": "auto",
-     "written": "1",
-     "q": 14,
-     "answer": 1,
-     "correct": true,
+     "written": "2",
+     "q": 12,
+     "answer": 3,
+     "correct": false,
      "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "subcategory": "基礎理論",
+     "exam": "IP"
     },
     {
      "value": "",
@@ -1770,15 +1919,42 @@
      "kind": "blank",
      "method": "auto",
      "written": "",
-     "q": 15,
-     "answer": 4,
+     "q": 13,
+     "answer": 1,
      "correct": false,
      "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
     },
     {
      "value": "2",
-     "confidence": 0.851,
+     "confidence": 0.87,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 14,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.951,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 15,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.879,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1786,220 +1962,8 @@
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "1",
-     "confidence": 0.926,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 17,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "3",
-     "confidence": 0.86,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 18,
-     "answer": 3,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.858,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 19,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "4",
-     "confidence": 0.948,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 20,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    }
-   ],
-   "score": 17,
-   "n": 20,
-   "by_category": {
-    "ストラテジ": {
-     "correct": 7,
-     "total": 7
-    },
-    "マネジメント": {
-     "correct": 2,
-     "total": 4
-    },
-    "テクノロジ": {
-     "correct": 8,
-     "total": 9
-    }
-   },
-   "by_subcategory": [
-    {
-     "category": "ストラテジ",
-     "subcategory": "企業と法務",
-     "correct": 3,
-     "total": 3
-    },
-    {
-     "category": "ストラテジ",
-     "subcategory": "経営戦略",
-     "correct": 3,
-     "total": 3
-    },
-    {
-     "category": "ストラテジ",
-     "subcategory": "システム戦略",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 0,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
-     "correct": 1,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
-     "subcategory": "基礎理論",
-     "correct": 2,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム",
-     "correct": 1,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
      "subcategory": "技術要素",
-     "correct": 5,
-     "total": 5
-    }
-   ]
-  },
-  {
-   "trainee_id": "TR-0005",
-   "sheet_id": "TS-SAMPLE-003-TR-0005",
-   "scan_page": 11,
-   "rotated180": false,
-   "image": "scan/rectified/TS-SAMPLE-003-TR-0005.jpg",
-   "answers": [
-    {
-     "value": "3",
-     "confidence": 0.909,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 1,
-     "answer": 2,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "4",
-     "confidence": 0.953,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 2,
-     "answer": 3,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "1",
-     "confidence": 0.978,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 3,
-     "answer": 1,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "3",
-     "confidence": 0.909,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 4,
-     "answer": 3,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "3",
-     "confidence": 0.872,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 5,
-     "answer": 1,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "",
-     "confidence": 0.99,
-     "kind": "blank",
-     "method": "auto",
-     "written": "",
-     "q": 6,
-     "answer": 4,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "3",
-     "confidence": 0.89,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 7,
-     "answer": 4,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "exam": "IP"
     },
     {
      "value": "2",
@@ -2007,166 +1971,62 @@
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 8,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
-    },
-    {
-     "value": "1",
-     "confidence": 0.972,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 9,
-     "answer": 1,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "1",
-     "confidence": 0.942,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 10,
-     "answer": 3,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.893,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 11,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "複数",
-     "confidence": 0.55,
-     "kind": "multiple",
-     "method": "low_confidence",
-     "written": "23",
-     "q": 12,
-     "answer": 3,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "1",
-     "confidence": 0.969,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 13,
-     "answer": 4,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "1",
-     "confidence": 0.978,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 14,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "4",
-     "confidence": 0.951,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 15,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "2",
-     "confidence": 0.887,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 16,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "1",
-     "confidence": 0.977,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
      "q": 17,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.885,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 18,
-     "answer": 3,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.867,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 19,
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "基礎理論",
+     "exam": "FE"
     },
     {
      "value": "4",
-     "confidence": 0.969,
+     "confidence": 0.956,
      "kind": "digit",
      "method": "auto",
      "written": "4",
-     "q": 20,
+     "q": 18,
      "answer": 4,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.974,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 19,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.891,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
     }
    ],
-   "score": 11,
+   "score": 14,
    "n": 20,
    "by_category": {
     "ストラテジ": {
-     "correct": 2,
+     "correct": 7,
      "total": 7
     },
     "マネジメント": {
-     "correct": 3,
+     "correct": 1,
      "total": 4
     },
     "テクノロジ": {
@@ -2178,19 +2038,19 @@
     {
      "category": "ストラテジ",
      "subcategory": "企業と法務",
-     "correct": 0,
+     "correct": 3,
      "total": 3
     },
     {
      "category": "ストラテジ",
      "subcategory": "経営戦略",
-     "correct": 2,
+     "correct": 3,
      "total": 3
     },
     {
      "category": "ストラテジ",
      "subcategory": "システム戦略",
-     "correct": 0,
+     "correct": 1,
      "total": 1
     },
     {
@@ -2201,26 +2061,26 @@
     },
     {
      "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 1,
-     "total": 1
+     "subcategory": "サービスマネジメント",
+     "correct": 0,
+     "total": 2
     },
     {
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
-     "correct": 1,
-     "total": 2
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
     },
     {
      "category": "テクノロジ",
      "subcategory": "基礎理論",
-     "correct": 0,
+     "correct": 1,
      "total": 2
     },
     {
      "category": "テクノロジ",
      "subcategory": "コンピュータシステム",
-     "correct": 2,
+     "correct": 1,
      "total": 2
     },
     {
@@ -2229,30 +2089,41 @@
      "correct": 4,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 9,
+     "total": 12
+    },
+    "FE": {
+     "correct": 5,
+     "total": 8
+    }
+   }
   },
   {
-   "trainee_id": "TR-0006",
-   "sheet_id": "TS-SAMPLE-003-TR-0006",
-   "scan_page": 3,
+   "trainee_id": "TR-0005",
+   "sheet_id": "TS-SAMPLE-003-TR-0005",
+   "scan_page": 4,
    "rotated180": false,
-   "image": "scan/rectified/TS-SAMPLE-003-TR-0006.jpg",
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0005.jpg",
    "answers": [
     {
-     "value": "2",
-     "confidence": 0.874,
+     "value": "1",
+     "confidence": 0.97,
      "kind": "digit",
      "method": "auto",
-     "written": "2",
+     "written": "1",
      "q": 1,
      "answer": 2,
-     "correct": true,
+     "correct": false,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.895,
+     "confidence": 0.874,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2260,23 +2131,25 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
-     "value": "2",
-     "confidence": 0.88,
+     "value": "3",
+     "confidence": 0.901,
      "kind": "digit",
      "method": "auto",
-     "written": "2",
+     "written": "3",
      "q": 3,
      "answer": 1,
      "correct": false,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.881,
+     "confidence": 0.898,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2284,115 +2157,203 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "2",
-     "confidence": 0.88,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 5,
-     "answer": 1,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "1",
-     "confidence": 0.973,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 6,
-     "answer": 4,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "4",
-     "confidence": 0.961,
+     "confidence": 0.948,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 5,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.907,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 6,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.971,
      "kind": "digit",
      "method": "auto",
      "written": "4",
      "q": 7,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "2",
-     "confidence": 0.861,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 8,
      "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
     },
     {
      "value": "1",
-     "confidence": 0.943,
+     "confidence": 0.987,
      "kind": "digit",
      "method": "auto",
      "written": "1",
-     "q": 9,
-     "answer": 1,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "3",
-     "confidence": 0.882,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 10,
-     "answer": 3,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "3",
-     "confidence": 0.896,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 11,
+     "q": 8,
      "answer": 2,
      "correct": false,
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.844,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 9,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.953,
+     "confidence": 0.984,
      "kind": "digit",
      "method": "auto",
      "written": "1",
+     "q": 10,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.845,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
+    },
+    {
+     "value": "複数",
+     "confidence": 0.55,
+     "kind": "multiple",
+     "method": "low_confidence",
+     "written": "23",
      "q": 12,
      "answer": 3,
      "correct": false,
      "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "基礎理論",
+     "exam": "IP"
     },
     {
-     "value": "4",
-     "confidence": 0.942,
+     "value": "3",
+     "confidence": 0.889,
      "kind": "digit",
      "method": "auto",
-     "written": "4",
+     "written": "3",
      "q": 13,
-     "answer": 4,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.99,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 14,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.904,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 15,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.902,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.892,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 17,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.911,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.932,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
     },
     {
      "value": "",
@@ -2400,404 +2361,12 @@
      "kind": "blank",
      "method": "auto",
      "written": "",
-     "q": 14,
-     "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "1",
-     "confidence": 0.936,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 15,
-     "answer": 4,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "2",
-     "confidence": 0.893,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 16,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.858,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 17,
-     "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "4",
-     "confidence": 0.949,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 18,
-     "answer": 3,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.882,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 19,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.867,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
      "q": 20,
-     "answer": 4,
+     "answer": 2,
      "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    }
-   ],
-   "score": 10,
-   "n": 20,
-   "by_category": {
-    "ストラテジ": {
-     "correct": 4,
-     "total": 7
-    },
-    "マネジメント": {
-     "correct": 3,
-     "total": 4
-    },
-    "テクノロジ": {
-     "correct": 3,
-     "total": 9
-    }
-   },
-   "by_subcategory": [
-    {
-     "category": "ストラテジ",
-     "subcategory": "企業と法務",
-     "correct": 2,
-     "total": 3
-    },
-    {
-     "category": "ストラテジ",
-     "subcategory": "経営戦略",
-     "correct": 2,
-     "total": 3
-    },
-    {
-     "category": "ストラテジ",
-     "subcategory": "システム戦略",
-     "correct": 0,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
-     "correct": 1,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
-     "subcategory": "基礎理論",
-     "correct": 1,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム",
-     "correct": 0,
-     "total": 2
-    },
-    {
      "category": "テクノロジ",
      "subcategory": "技術要素",
-     "correct": 2,
-     "total": 5
-    }
-   ]
-  },
-  {
-   "trainee_id": "TR-0007",
-   "sheet_id": "TS-SAMPLE-003-TR-0007",
-   "scan_page": 8,
-   "rotated180": true,
-   "image": "scan/rectified/TS-SAMPLE-003-TR-0007.jpg",
-   "answers": [
-    {
-     "value": "2",
-     "confidence": 0.867,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 1,
-     "answer": 2,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "3",
-     "confidence": 0.884,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 2,
-     "answer": 3,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "4",
-     "confidence": 0.951,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 3,
-     "answer": 1,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "3",
-     "confidence": 0.894,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 4,
-     "answer": 3,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.964,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 5,
-     "answer": 1,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "4",
-     "confidence": 0.958,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 6,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "1",
-     "confidence": 0.942,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 7,
-     "answer": 4,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.913,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 8,
-     "answer": 2,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
-    },
-    {
-     "value": "3",
-     "confidence": 0.892,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 9,
-     "answer": 1,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "3",
-     "confidence": 0.89,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 10,
-     "answer": 3,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.877,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 11,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.873,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 12,
-     "answer": 3,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "3",
-     "confidence": 0.88,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 13,
-     "answer": 4,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "3",
-     "confidence": 0.897,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 14,
-     "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "1",
-     "confidence": 0.947,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 15,
-     "answer": 4,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "4",
-     "confidence": 0.954,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 16,
-     "answer": 2,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "1",
-     "confidence": 0.949,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 17,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.866,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 18,
-     "answer": 3,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "4",
-     "confidence": 0.958,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 19,
-     "answer": 2,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "4",
-     "confidence": 0.975,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 20,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "exam": "FE"
     }
    ],
    "score": 8,
@@ -2843,20 +2412,20 @@
     },
     {
      "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 0,
-     "total": 1
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
     },
     {
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
-     "correct": 2,
-     "total": 2
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
     },
     {
      "category": "テクノロジ",
      "subcategory": "基礎理論",
-     "correct": 0,
+     "correct": 1,
      "total": 2
     },
     {
@@ -2868,209 +2437,53 @@
     {
      "category": "テクノロジ",
      "subcategory": "技術要素",
-     "correct": 2,
+     "correct": 1,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 4,
+     "total": 12
+    },
+    "FE": {
+     "correct": 4,
+     "total": 8
+    }
+   }
   },
   {
-   "trainee_id": "TR-0008",
-   "sheet_id": "TS-SAMPLE-003-TR-0008",
-   "scan_page": 10,
+   "trainee_id": "TR-0006",
+   "sheet_id": "TS-SAMPLE-003-TR-0006",
+   "scan_page": 11,
    "rotated180": false,
-   "image": "scan/rectified/TS-SAMPLE-003-TR-0008.jpg",
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0006.jpg",
    "answers": [
     {
-     "value": "2",
-     "confidence": 0.896,
+     "value": "1",
+     "confidence": 0.987,
      "kind": "digit",
      "method": "auto",
-     "written": "2",
+     "written": "1",
      "q": 1,
      "answer": 2,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "2",
-     "confidence": 0.883,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 2,
-     "answer": 3,
      "correct": false,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "1",
-     "confidence": 0.993,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 3,
-     "answer": 1,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "2",
-     "confidence": 0.898,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 4,
-     "answer": 3,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "1",
-     "confidence": 0.973,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 5,
-     "answer": 1,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "4",
-     "confidence": 0.971,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 6,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.97,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 7,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "2",
-     "confidence": 0.862,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 8,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
-    },
-    {
-     "value": "1",
-     "confidence": 0.984,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 9,
-     "answer": 1,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "1",
-     "confidence": 0.991,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 10,
-     "answer": 3,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.889,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 11,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "4",
-     "confidence": 0.961,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 12,
-     "answer": 3,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "4",
-     "confidence": 0.963,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 13,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "4",
-     "confidence": 0.959,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 14,
-     "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.893,
+     "confidence": 0.894,
      "kind": "digit",
      "method": "auto",
      "written": "3",
-     "q": 15,
-     "answer": 4,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "2",
-     "confidence": 0.89,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 16,
-     "answer": 2,
+     "q": 2,
+     "answer": 3,
      "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "1",
@@ -3078,168 +2491,16 @@
      "kind": "digit",
      "method": "auto",
      "written": "1",
-     "q": 17,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "3",
-     "confidence": 0.888,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 18,
-     "answer": 3,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "2",
-     "confidence": 0.898,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 19,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "4",
-     "confidence": 0.94,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 20,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    }
-   ],
-   "score": 14,
-   "n": 20,
-   "by_category": {
-    "ストラテジ": {
-     "correct": 5,
-     "total": 7
-    },
-    "マネジメント": {
-     "correct": 3,
-     "total": 4
-    },
-    "テクノロジ": {
-     "correct": 6,
-     "total": 9
-    }
-   },
-   "by_subcategory": [
-    {
-     "category": "ストラテジ",
-     "subcategory": "企業と法務",
-     "correct": 2,
-     "total": 3
-    },
-    {
-     "category": "ストラテジ",
-     "subcategory": "経営戦略",
-     "correct": 2,
-     "total": 3
-    },
-    {
-     "category": "ストラテジ",
-     "subcategory": "システム戦略",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 1,
-     "total": 1
-    },
-    {
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
-     "correct": 1,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
-     "subcategory": "基礎理論",
-     "correct": 1,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム",
-     "correct": 0,
-     "total": 2
-    },
-    {
-     "category": "テクノロジ",
-     "subcategory": "技術要素",
-     "correct": 5,
-     "total": 5
-    }
-   ]
-  },
-  {
-   "trainee_id": "TR-0010",
-   "sheet_id": "TS-SAMPLE-003-TR-0010",
-   "scan_page": 6,
-   "rotated180": false,
-   "image": "scan/rectified/TS-SAMPLE-003-TR-0010.jpg",
-   "answers": [
-    {
-     "value": "2",
-     "confidence": 0.867,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 1,
-     "answer": 2,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "1",
-     "confidence": 0.966,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 2,
-     "answer": 3,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "1",
-     "confidence": 0.971,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
      "q": 3,
      "answer": 1,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "3",
-     "confidence": 0.89,
+     "confidence": 0.899,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3247,47 +2508,51 @@
      "answer": 3,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
-     "value": "4",
-     "confidence": 0.983,
+     "value": "1",
+     "confidence": 0.972,
      "kind": "digit",
      "method": "auto",
-     "written": "4",
+     "written": "1",
      "q": 5,
-     "answer": 1,
+     "answer": 4,
      "correct": false,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "システム戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.878,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 6,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.86,
+     "confidence": 0.848,
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 6,
-     "answer": 4,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "",
-     "confidence": 0.99,
-     "kind": "blank",
-     "method": "auto",
-     "written": "",
      "q": 7,
-     "answer": 4,
-     "correct": false,
+     "answer": 2,
+     "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.856,
+     "confidence": 0.896,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3295,55 +2560,47 @@
      "answer": 2,
      "correct": true,
      "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.877,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 9,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.964,
+     "confidence": 0.993,
      "kind": "digit",
      "method": "auto",
      "written": "1",
-     "q": 9,
+     "q": 10,
      "answer": 1,
      "correct": true,
      "category": "マネジメント",
-     "subcategory": "開発技術"
+     "subcategory": "開発技術",
+     "exam": "FE"
     },
     {
-     "value": "3",
-     "confidence": 0.855,
-     "kind": "digit",
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
      "method": "auto",
-     "written": "3",
-     "q": 10,
-     "answer": 3,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.883,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
+     "written": "",
      "q": 11,
      "answer": 2,
-     "correct": true,
+     "correct": false,
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "3",
-     "confidence": 0.871,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 12,
-     "answer": 3,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
     },
     {
      "value": "1",
@@ -3351,39 +2608,55 @@
      "kind": "digit",
      "method": "auto",
      "written": "1",
-     "q": 13,
-     "answer": 4,
+     "q": 12,
+     "answer": 3,
      "correct": false,
      "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "4",
-     "confidence": 0.957,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 14,
-     "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "subcategory": "基礎理論",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.964,
+     "confidence": 0.953,
      "kind": "digit",
      "method": "auto",
      "written": "1",
-     "q": 15,
-     "answer": 4,
+     "q": 13,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.991,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 14,
+     "answer": 2,
      "correct": false,
      "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.951,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 15,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
      "value": "2",
-     "confidence": 0.87,
+     "confidence": 0.864,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3391,7 +2664,268 @@
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.858,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 17,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.971,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 18,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.959,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 19,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.975,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    }
+   ],
+   "score": 12,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 5,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 3,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 4,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 3,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 2,
+     "total": 5
+    }
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 7,
+     "total": 12
+    },
+    "FE": {
+     "correct": 5,
+     "total": 8
+    }
+   }
+  },
+  {
+   "trainee_id": "TR-0007",
+   "sheet_id": "TS-SAMPLE-003-TR-0007",
+   "scan_page": 3,
+   "rotated180": true,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0007.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.869,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.983,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 2,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.941,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.97,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 4,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.911,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 5,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.877,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 6,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.867,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.898,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.912,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 9,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
     },
     {
      "value": "4",
@@ -3399,50 +2933,145 @@
      "kind": "digit",
      "method": "auto",
      "written": "4",
-     "q": 17,
+     "q": 10,
      "answer": 1,
      "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
     },
     {
      "value": "3",
-     "confidence": 0.889,
+     "confidence": 0.898,
      "kind": "digit",
      "method": "auto",
      "written": "3",
-     "q": 18,
+     "q": 11,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.944,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 12,
      "answer": 3,
-     "correct": true,
+     "correct": false,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "基礎理論",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.975,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 13,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
     },
     {
      "value": "2",
-     "confidence": 0.852,
+     "confidence": 0.882,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 14,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.913,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 15,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.984,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 16,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.882,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 17,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.954,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 18,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.916,
      "kind": "digit",
      "method": "auto",
      "written": "2",
      "q": 19,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "3",
-     "confidence": 0.88,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 20,
-     "answer": 4,
+     "answer": 1,
      "correct": false,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.939,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
     }
    ],
-   "score": 11,
+   "score": 6,
    "n": 20,
    "by_category": {
     "ストラテジ": {
@@ -3450,11 +3079,11 @@
      "total": 7
     },
     "マネジメント": {
-     "correct": 4,
+     "correct": 1,
      "total": 4
     },
     "テクノロジ": {
-     "correct": 4,
+     "correct": 2,
      "total": 9
     }
    },
@@ -3485,15 +3114,15 @@
     },
     {
      "category": "マネジメント",
-     "subcategory": "開発技術",
-     "correct": 1,
-     "total": 1
+     "subcategory": "サービスマネジメント",
+     "correct": 0,
+     "total": 2
     },
     {
      "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
-     "correct": 2,
-     "total": 2
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
     },
     {
      "category": "テクノロジ",
@@ -3510,21 +3139,31 @@
     {
      "category": "テクノロジ",
      "subcategory": "技術要素",
-     "correct": 3,
+     "correct": 1,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 4,
+     "total": 12
+    },
+    "FE": {
+     "correct": 2,
+     "total": 8
+    }
+   }
   },
   {
-   "trainee_id": "TR-0011",
-   "sheet_id": "TS-SAMPLE-003-TR-0011",
-   "scan_page": 1,
+   "trainee_id": "TR-0008",
+   "sheet_id": "TS-SAMPLE-003-TR-0008",
+   "scan_page": 2,
    "rotated180": false,
-   "image": "scan/rectified/TS-SAMPLE-003-TR-0011.jpg",
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0008.jpg",
    "answers": [
     {
      "value": "2",
-     "confidence": 0.903,
+     "confidence": 0.887,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3532,23 +3171,25 @@
      "answer": 2,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
-     "value": "1",
-     "confidence": 0.948,
+     "value": "3",
+     "confidence": 0.872,
      "kind": "digit",
      "method": "auto",
-     "written": "1",
+     "written": "3",
      "q": 2,
      "answer": 3,
-     "correct": false,
+     "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.985,
+     "confidence": 0.981,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3556,43 +3197,21 @@
      "answer": 1,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
-     "value": "2",
-     "confidence": 0.888,
+     "value": "3",
+     "confidence": 0.91,
      "kind": "digit",
      "method": "auto",
-     "written": "2",
+     "written": "3",
      "q": 4,
      "answer": 3,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "1",
-     "confidence": 0.97,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 5,
-     "answer": 1,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "4",
-     "confidence": 0.962,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 6,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
+     "subcategory": "経営戦略",
+     "exam": "IP"
     },
     {
      "value": "4",
@@ -3600,15 +3219,42 @@
      "kind": "digit",
      "method": "auto",
      "written": "4",
-     "q": 7,
+     "q": 5,
      "answer": 4,
      "correct": true,
      "category": "ストラテジ",
-     "subcategory": "経営戦略"
+     "subcategory": "システム戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.868,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 6,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.887,
+     "confidence": 0.876,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.879,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3616,95 +3262,103 @@
      "answer": 2,
      "correct": true,
      "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.881,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 9,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
     },
     {
      "value": "1",
-     "confidence": 0.953,
+     "confidence": 0.958,
      "kind": "digit",
      "method": "auto",
      "written": "1",
-     "q": 9,
-     "answer": 1,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "3",
-     "confidence": 0.875,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
      "q": 10,
-     "answer": 3,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "",
-     "confidence": 0.99,
-     "kind": "blank",
-     "method": "auto",
-     "written": "",
-     "q": 11,
-     "answer": 2,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "3",
-     "confidence": 0.895,
-     "kind": "digit",
-     "method": "auto",
-     "written": "3",
-     "q": 12,
-     "answer": 3,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "4",
-     "confidence": 0.972,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 13,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
-    },
-    {
-     "value": "4",
-     "confidence": 0.947,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 14,
      "answer": 1,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "4",
-     "confidence": 0.972,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 15,
-     "answer": 4,
      "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.926,
+     "confidence": 0.824,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.974,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 12,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.956,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 13,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.853,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 14,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.986,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 15,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.873,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3712,66 +3366,71 @@
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
     },
     {
-     "value": "1",
-     "confidence": 0.982,
+     "value": "2",
+     "confidence": 0.902,
      "kind": "digit",
      "method": "auto",
-     "written": "1",
+     "written": "2",
      "q": 17,
-     "answer": 1,
+     "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "基礎理論",
+     "exam": "FE"
     },
     {
      "value": "4",
-     "confidence": 0.975,
+     "confidence": 0.988,
      "kind": "digit",
      "method": "auto",
      "written": "4",
      "q": 18,
-     "answer": 3,
-     "correct": false,
+     "answer": 4,
+     "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
     },
     {
      "value": "2",
-     "confidence": 0.891,
+     "confidence": 0.817,
      "kind": "digit",
      "method": "auto",
      "written": "2",
      "q": 19,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.875,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "4",
-     "confidence": 0.972,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 20,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "FE"
     }
    ],
-   "score": 15,
+   "score": 18,
    "n": 20,
    "by_category": {
     "ストラテジ": {
-     "correct": 5,
+     "correct": 7,
      "total": 7
     },
     "マネジメント": {
-     "correct": 3,
+     "correct": 4,
      "total": 4
     },
     "テクノロジ": {
@@ -3783,13 +3442,13 @@
     {
      "category": "ストラテジ",
      "subcategory": "企業と法務",
-     "correct": 2,
+     "correct": 3,
      "total": 3
     },
     {
      "category": "ストラテジ",
      "subcategory": "経営戦略",
-     "correct": 2,
+     "correct": 3,
      "total": 3
     },
     {
@@ -3806,15 +3465,366 @@
     },
     {
      "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "マネジメント",
      "subcategory": "開発技術",
      "correct": 1,
      "total": 1
     },
     {
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント",
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
      "correct": 1,
      "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 4,
+     "total": 5
+    }
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 11,
+     "total": 12
+    },
+    "FE": {
+     "correct": 7,
+     "total": 8
+    }
+   }
+  },
+  {
+   "trainee_id": "TR-0010",
+   "sheet_id": "TS-SAMPLE-003-TR-0010",
+   "scan_page": 5,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0010.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.882,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.959,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 2,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.879,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 3,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 4,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.973,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 5,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.956,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.874,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 8,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.902,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 9,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.899,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 10,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.885,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.873,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.974,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 13,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.841,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 14,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.974,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 15,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.872,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.879,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 17,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.873,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.962,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 19,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.891,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    }
+   ],
+   "score": 12,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 3,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 2,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 7,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 1,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 1,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
     },
     {
      "category": "テクノロジ",
@@ -3834,158 +3844,37 @@
      "correct": 4,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 7,
+     "total": 12
+    },
+    "FE": {
+     "correct": 5,
+     "total": 8
+    }
+   }
   },
   {
-   "trainee_id": "TR-0012",
-   "sheet_id": "TS-SAMPLE-003-TR-0012",
-   "scan_page": 4,
+   "trainee_id": "TR-0011",
+   "sheet_id": "TS-SAMPLE-003-TR-0011",
+   "scan_page": 12,
    "rotated180": false,
-   "image": "scan/rectified/TS-SAMPLE-003-TR-0012.jpg",
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0011.jpg",
    "answers": [
     {
-     "value": "2",
-     "confidence": 0.857,
+     "value": "3",
+     "confidence": 0.898,
      "kind": "digit",
      "method": "auto",
-     "written": "2",
+     "written": "3",
      "q": 1,
      "answer": 2,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "1",
-     "confidence": 0.918,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 2,
-     "answer": 3,
      "correct": false,
      "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "1",
-     "confidence": 0.989,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 3,
-     "answer": 1,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "1",
-     "confidence": 0.916,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 4,
-     "answer": 3,
-     "correct": false,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "1",
-     "confidence": 0.959,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 5,
-     "answer": 1,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "企業と法務"
-    },
-    {
-     "value": "4",
-     "confidence": 0.97,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 6,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "システム戦略"
-    },
-    {
-     "value": "4",
-     "confidence": 0.953,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 7,
-     "answer": 4,
-     "correct": true,
-     "category": "ストラテジ",
-     "subcategory": "経営戦略"
-    },
-    {
-     "value": "2",
-     "confidence": 0.87,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 8,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "プロジェクトマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.87,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 9,
-     "answer": 1,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "開発技術"
-    },
-    {
-     "value": "4",
-     "confidence": 0.97,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 10,
-     "answer": 3,
-     "correct": false,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.888,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 11,
-     "answer": 2,
-     "correct": true,
-     "category": "マネジメント",
-     "subcategory": "サービスマネジメント"
-    },
-    {
-     "value": "2",
-     "confidence": 0.881,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 12,
-     "answer": 3,
-     "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "subcategory": "企業と法務",
+     "exam": "IP"
     },
     {
      "value": "2",
@@ -3993,11 +3882,90 @@
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 13,
-     "answer": 4,
+     "q": 2,
+     "answer": 3,
      "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "基礎理論"
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.975,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.896,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.969,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 5,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.901,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 6,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.858,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.853,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
     },
     {
      "value": "",
@@ -4005,47 +3973,12 @@
      "kind": "blank",
      "method": "auto",
      "written": "",
-     "q": 14,
-     "answer": 1,
+     "q": 9,
+     "answer": 3,
      "correct": false,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "4",
-     "confidence": 0.963,
-     "kind": "digit",
-     "method": "auto",
-     "written": "4",
-     "q": 15,
-     "answer": 4,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "コンピュータシステム"
-    },
-    {
-     "value": "2",
-     "confidence": 0.869,
-     "kind": "digit",
-     "method": "auto",
-     "written": "2",
-     "q": 16,
-     "answer": 2,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
-    },
-    {
-     "value": "1",
-     "confidence": 0.932,
-     "kind": "digit",
-     "method": "auto",
-     "written": "1",
-     "q": 17,
-     "answer": 1,
-     "correct": true,
-     "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
     },
     {
      "value": "3",
@@ -4053,11 +3986,51 @@
      "kind": "digit",
      "method": "auto",
      "written": "3",
-     "q": 18,
+     "q": 10,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.867,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.898,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
      "answer": 3,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "基礎理論",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.959,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 13,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
     },
     {
      "value": "2",
@@ -4065,26 +4038,93 @@
      "kind": "digit",
      "method": "auto",
      "written": "2",
-     "q": 19,
+     "q": 14,
      "answer": 2,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.927,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 15,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.856,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.871,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 17,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "FE"
     },
     {
      "value": "4",
-     "confidence": 0.97,
+     "confidence": 0.939,
      "kind": "digit",
      "method": "auto",
      "written": "4",
-     "q": 20,
+     "q": 18,
      "answer": 4,
      "correct": true,
      "category": "テクノロジ",
-     "subcategory": "技術要素"
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.959,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 19,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.867,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
     }
    ],
-   "score": 13,
+   "score": 16,
    "n": 20,
    "by_category": {
     "ストラテジ": {
@@ -4096,7 +4136,7 @@
      "total": 4
     },
     "テクノロジ": {
-     "correct": 6,
+     "correct": 9,
      "total": 9
     }
    },
@@ -4104,13 +4144,13 @@
     {
      "category": "ストラテジ",
      "subcategory": "企業と法務",
-     "correct": 2,
+     "correct": 1,
      "total": 3
     },
     {
      "category": "ストラテジ",
      "subcategory": "経営戦略",
-     "correct": 2,
+     "correct": 3,
      "total": 3
     },
     {
@@ -4127,20 +4167,371 @@
     },
     {
      "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "マネジメント",
      "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 5,
+     "total": 5
+    }
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 9,
+     "total": 12
+    },
+    "FE": {
+     "correct": 7,
+     "total": 8
+    }
+   }
+  },
+  {
+   "trainee_id": "TR-0012",
+   "sheet_id": "TS-SAMPLE-003-TR-0012",
+   "scan_page": 1,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0012.jpg",
+   "answers": [
+    {
+     "value": "4",
+     "confidence": 0.992,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 1,
+     "answer": 2,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.923,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 2,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.974,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.899,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.963,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 5,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.919,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 6,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.923,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 7,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.975,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 8,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "4",
+     "confidence": 0.987,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 9,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "IP"
+    },
+    {
+     "value": "3",
+     "confidence": 0.899,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.877,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 11,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "exam": "FE"
+    },
+    {
+     "value": "3",
+     "confidence": 0.892,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.896,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 13,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.919,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 14,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "1",
+     "confidence": 0.988,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 15,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.889,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "IP"
+    },
+    {
+     "value": "2",
+     "confidence": 0.87,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 17,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "exam": "FE"
+    },
+    {
+     "value": "4",
+     "confidence": 0.964,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 18,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "exam": "FE"
+    },
+    {
+     "value": "1",
+     "confidence": 0.937,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 19,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    },
+    {
+     "value": "2",
+     "confidence": 0.887,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "exam": "FE"
+    }
+   ],
+   "score": 14,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 6,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 0,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 8,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 3,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
      "correct": 0,
      "total": 1
     },
     {
      "category": "マネジメント",
      "subcategory": "サービスマネジメント",
-     "correct": 1,
+     "correct": 0,
      "total": 2
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
     },
     {
      "category": "テクノロジ",
      "subcategory": "基礎理論",
-     "correct": 0,
+     "correct": 2,
      "total": 2
     },
     {
@@ -4155,7 +4546,17 @@
      "correct": 5,
      "total": 5
     }
-   ]
+   ],
+   "by_exam": {
+    "IP": {
+     "correct": 8,
+     "total": 12
+    },
+    "FE": {
+     "correct": 6,
+     "total": 8
+    }
+   }
   }
  ]
 }

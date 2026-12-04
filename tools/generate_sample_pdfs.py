@@ -58,6 +58,14 @@ MARKER_MARGIN = 8
 # 問題冊子
 # ---------------------------------------------------------------------------
 
+def exam_mix_text(test: dict) -> str:
+    """表紙に載せる出題範囲（例: ITパスポート 12 問・基本情報 8 問）。"""
+    counts: dict[str, int] = {}
+    for q in test["questions"]:
+        counts[q["exam"]] = counts.get(q["exam"], 0) + 1
+    return "　".join(f"{test['exam_labels'][k]} {v} 問" for k, v in counts.items())
+
+
 def build_booklet(test: dict, path: Path) -> None:
     ts = test["test_session"]
     labels = test["choice_labels"]
@@ -80,7 +88,9 @@ def build_booklet(test: dict, path: Path) -> None:
         Paragraph(ts["title"], sub_style),
         Spacer(1, 3 * mm),
         Paragraph(f"実施日 {ts['date']}　／　問題数 {len(questions)} 問　／　制限時間 {ts['time_limit_minutes']} 分", sub_style),
-        Spacer(1, 18 * mm),
+        Spacer(1, 3 * mm),
+        Paragraph(exam_mix_text(test), sub_style),
+        Spacer(1, 15 * mm),
     ]
 
     notes = [
@@ -119,7 +129,7 @@ def build_booklet(test: dict, path: Path) -> None:
             ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
         ]))
         block = [
-            Paragraph(f"<b>問{q['no']}</b>", q_head),
+            Paragraph(f"<b>問{q['no']}</b>　<font size=8.5 color='#666666'>{test['exam_labels'][q['exam']]}・{q['year']}年度</font>", q_head),
             Spacer(1, 1 * mm),
             Paragraph(text, body),
             Spacer(1, 2 * mm),

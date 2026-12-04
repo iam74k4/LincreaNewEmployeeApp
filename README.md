@@ -4,18 +4,20 @@
 
 - 要件定義: [`docs/requirements.md`](docs/requirements.md)
 - 運用: 研修担当者がテスト回を作成して印刷 → 新人が紙で解く → 回収した解答用紙をまとめてスキャン → 丸つけ済み答案と個人成績表を印刷して返却
+- 出題: IT パスポートと基本情報（科目A）の問題を混ぜて出すのが既定。IT パスポートのみ・基本情報のみ、年度を指定した出題もできる
 
 ## 見本とモック
 
 | パス | 内容 |
 |---|---|
-| `samples/output/question_booklet.pdf` | 問題冊子（全員共通） |
+| `samples/data/question_bank.json` | 見本の問題（IT パスポート 20 問・基本情報 10 問、試験・年度・分野つき） |
+| `samples/output/question_booklet.pdf` | 問題冊子（全員共通・混合出題。各問題に試験と年度を表示） |
 | `samples/output/answer_sheets.pdf` | 解答用紙（受講者ごとに氏名・QR 入り） |
 | `samples/output/scan/scanned_batch.pdf` | まとめてスキャンした PDF の見本（順不同・上下逆・二重スキャンを含む） |
 | `samples/output/graded_results.pdf` | 丸つけ済み答案＋個人成績表（1 人 2 ページ） |
-| `mock/index.html` | 研修担当者向け画面のモック（ブラウザで開く） |
+| `mock/index.html` | 研修担当者向け画面のモック（ブラウザで開く）。テスト／作成（出題範囲・年度の指定）／取込／分析／名簿・問題 |
 
-見本の問題はオリジナル問題（IPA の過去問ではありません）、受講者は架空です。
+見本の問題はオリジナル問題（IPA の過去問ではありません）、受講者は架空です。試験区分と年度は見本用の仮の値です。
 
 ### 再生成
 

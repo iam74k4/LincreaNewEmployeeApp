@@ -33,6 +33,7 @@ def render(pdf: Path, dpi: int, dest: Path, prefix: str, quality: int = 72) -> l
 
 def main() -> None:
     res = json.loads((OUT / "results.json").read_text(encoding="utf-8"))
+    bank = json.loads((ROOT / "samples" / "data" / "question_bank.json").read_text(encoding="utf-8"))
     layout = json.loads((OUT / "answer_sheet_layout_20q.json").read_text(encoding="utf-8"))[0]
 
     # 補正後の答案画像（画面表示・修正画面用）
@@ -52,7 +53,10 @@ def main() -> None:
 
     data = {
         "testSession": res["test_session"],
-        "questions": [{k: q[k] for k in ("no", "category", "subcategory", "text", "answer")} for q in res["questions"]],
+        "questions": [{k: q[k] for k in ("no", "id", "exam", "year", "category", "subcategory", "text", "answer")}
+                      for q in res["questions"]],
+        "bank": [{k: q[k] for k in ("id", "exam", "year", "category", "subcategory", "text", "answer")}
+                 for q in bank["questions"]],
         "trainees": res["trainees"],
         "history": res["history"],
         "scanBatch": {**res["scan_batch"], "thumbs": scans},
