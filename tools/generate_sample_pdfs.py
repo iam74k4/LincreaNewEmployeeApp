@@ -264,7 +264,7 @@ def draw_answer_sheet(c: canvas.Canvas, ts: dict, trainee: dict, n_questions: in
 
     # 記入例
     ex_y = top - 24
-    examples = [("3", "良い例", 13), ("23", "2 つ書かない", 11), ("ウ", "カナで書かない", 13)]
+    examples = [("3", "良い例", 13), ("23", "2 つ書くと無効", 11), ("ウ", "カナで書かない", 13)]
     for i, (txt, cap, fs) in enumerate(examples):
         bx = 120 + i * 22
         draw_box(c, bx, ex_y, 9, txt, fs)

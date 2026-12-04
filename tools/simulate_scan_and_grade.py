@@ -142,40 +142,115 @@ def scan_effect(img: Image.Image, rng, upside_down: bool) -> Image.Image:
 # 2. 取込処理（補正・特定・読取）
 # ---------------------------------------------------------------------------
 
-def find_markers(gray: np.ndarray, dpi: int):
-    """四隅の位置合わせマーカー（黒い正方形）の中心を探す。"""
+CORNERS = ("top_left", "top_right", "bottom_right", "bottom_left")
+
+
+def find_markers(gray: np.ndarray, dpi: int) -> dict:
+    """四隅の位置合わせマーカー（黒く塗りつぶした 7mm の正方形）の中心を探す。
+
+    戻り値: {角の名前: (x, y)}。見つからない角は含めない。
+    QR の位置検出パターン（約 4.6mm・中が白抜き）や汚れを拾わないよう、
+    大きさ・塗りつぶしの割合・角からの距離で絞り込む。"""
     _, th = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
     cnts, _ = cv2.findContours(th, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
     expect = mm2px(7, dpi)
     cands = []
     for c in cnts:
         x, y, w, h = cv2.boundingRect(c)
-        if not (0.6 * expect < w < 1.5 * expect and 0.6 * expect < h < 1.5 * expect):
+        if not (0.8 * expect < w < 1.25 * expect and 0.8 * expect < h < 1.25 * expect):
             continue
-        if cv2.contourArea(c) / (w * h) < 0.75:
+        if th[y:y + h, x:x + w].mean() / 255 < 0.85:  # 実際に黒い画素の割合（白抜きの模様を除く）
             continue
         cands.append((x + w / 2, y + h / 2))
-    if len(cands) < 4:
-        return None
     Hh, Ww = gray.shape
-    corners = [(0, 0), (Ww, 0), (Ww, Hh), (0, Hh)]  # TL, TR, BR, BL
-    return [min(cands, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2) for cx, cy in corners]
+    reach = mm2px(40, dpi)  # 角から 40mm 以内（マーカーの中心は本来 11.5mm）
+    corner_xy = {"top_left": (0, 0), "top_right": (Ww, 0), "bottom_right": (Ww, Hh), "bottom_left": (0, Hh)}
+    found = {}
+    for name, (cx, cy) in corner_xy.items():
+        near = [p for p in cands if abs(p[0] - cx) < reach and abs(p[1] - cy) < reach]
+        if near:
+            found[name] = min(near, key=lambda p: (p[0] - cx) ** 2 + (p[1] - cy) ** 2)
+    return found
+
+
+def _marker_targets(layout: dict, dpi: int) -> dict:
+    H = mm2px(layout["page"]["h"], dpi)
+    return {mk["name"]: (mm2px(mk["x"] + mk["size"] / 2, dpi), H - mm2px(mk["y"] + mk["size"] / 2, dpi))
+            for mk in layout["markers"]}
+
+
+def _shape_ok(src: dict, dst: dict, names) -> bool:
+    """見つけた点の並びが、印刷したマーカーの並びと同じ形か（拡大縮小・回転・少しの傾きは許す）。"""
+    ps = [np.float64(src[n]) for n in names]
+    pd = [np.float64(dst[n]) for n in names]
+    scales = []
+    for i in range(len(names)):
+        for j in range(i + 1, len(names)):
+            ds = np.linalg.norm(ps[i] - ps[j])
+            dd = np.linalg.norm(pd[i] - pd[j])
+            if ds < 1:
+                return False  # 同じ点を 2 回使っている
+            scales.append(ds / dd)
+    s = np.median(scales)
+    # 印刷の拡大縮小（「用紙に合わせる」など）は 0.85〜1.15 倍まで。点どうしの距離の比が 2% 以上ずれたら形が違う
+    return 0.85 < s < 1.15 and all(abs(x / s - 1) < 0.02 for x in scales)
+
+
+def frame_score(rect: np.ndarray, layout: dict, dpi: int) -> float:
+    """補正後の画像で、印刷した解答欄の枠線が予定の位置にあるかを測る（0〜1）。"""
+    H = rect.shape[0]
+    band = max(2, int(mm2px(0.4, dpi)))
+    scores = []
+    for b in layout["answer_boxes"]:
+        x0, x1 = int(mm2px(b["x"], dpi)), int(mm2px(b["x"] + b["w"], dpi))
+        y0, y1 = int(H - mm2px(b["y"] + b["h"], dpi)), int(H - mm2px(b["y"], dpi))
+        edges = [rect[max(0, y0 - band):y0 + band + 1, x0:x1].min(axis=0),   # 上
+                 rect[max(0, y1 - band):y1 + band + 1, x0:x1].min(axis=0),   # 下
+                 rect[y0:y1, max(0, x0 - band):x0 + band + 1].min(axis=1),   # 左
+                 rect[y0:y1, max(0, x1 - band):x1 + band + 1].min(axis=1)]   # 右
+        scores.append(float(np.mean([(e < 128).mean() for e in edges])))
+    return float(np.median(scores))
+
+
+FRAME_MIN = 0.8  # 枠線の一致度がこれ未満なら補正に失敗したとみなす
+
+
+def rectify_checked(gray: np.ndarray, layout: dict, dpi: int):
+    """マーカーで用紙の座標にそろえ、結果を検証する。
+
+    戻り値: (補正後の画像 または None, 情報 dict)。
+    情報: markers（使ったマーカーの数）、frame（枠線の一致度）、reason（失敗の理由）。
+    4 点の形が合わなければ、形の合う 3 点でアフィン変換を試す。
+    補正後に枠線が予定の位置になければ失敗とし、読取不能ページとして担当者に回す。"""
+    found = find_markers(gray, dpi)
+    dst = _marker_targets(layout, dpi)
+    W, H = int(mm2px(layout["page"]["w"], dpi)), int(mm2px(layout["page"]["h"], dpi))
+    tries = []
+    if len(found) == 4 and _shape_ok(found, dst, CORNERS):
+        tries.append(CORNERS)
+    if len(found) >= 3:
+        tries += [t for t in ((a, b, c) for a, b, c in
+                              [CORNERS[:3], CORNERS[1:], (CORNERS[2], CORNERS[3], CORNERS[0]), (CORNERS[3], CORNERS[0], CORNERS[1])])
+                  if all(n in found for n in t) and _shape_ok(found, dst, t)]
+    best = (None, {"markers": len(found), "frame": 0.0, "reason": "マーカーが 3 つ未満、または配置が用紙と合わない"})
+    for names in tries:
+        src = np.float32([found[n] for n in names])
+        dpts = np.float32([dst[n] for n in names])
+        if len(names) == 4:
+            img = cv2.warpPerspective(gray, cv2.getPerspectiveTransform(src, dpts), (W, H), borderValue=255)
+        else:
+            img = cv2.warpAffine(gray, cv2.getAffineTransform(src, dpts), (W, H), borderValue=255)
+        # 上下逆のページは、マーカーの配置が対称なので逆さのまま補正される。枠線は両方の向きで確かめる
+        score = max(frame_score(img, layout, dpi), frame_score(cv2.rotate(img, cv2.ROTATE_180), layout, dpi))
+        if score >= FRAME_MIN:
+            return img, {"markers": len(names), "frame": round(score, 3), "reason": ""}
+        if score > best[1]["frame"]:
+            best = (None, {"markers": len(names), "frame": round(score, 3), "reason": "補正後の枠線の位置が合わない"})
+    return best
 
 
 def rectify(gray: np.ndarray, layout: dict, dpi: int):
-    pts = find_markers(gray, dpi)
-    if pts is None:
-        return None
-    W, H = int(mm2px(210, dpi)), int(mm2px(297, dpi))
-    m = {mk["name"]: mk for mk in layout["markers"]}
-
-    def center(name):
-        mk = m[name]
-        return (mm2px(mk["x"] + mk["size"] / 2, dpi), H - mm2px(mk["y"] + mk["size"] / 2, dpi))
-
-    dst = [center(n) for n in ("top_left", "top_right", "bottom_right", "bottom_left")]
-    M = cv2.getPerspectiveTransform(np.float32(pts), np.float32(dst))
-    return cv2.warpPerspective(gray, M, (W, H), borderValue=255)
+    return rectify_checked(gray, layout, dpi)[0]
 
 
 def read_qr(img: np.ndarray):
@@ -352,10 +427,10 @@ def draw_graded_sheet(c: canvas.Canvas, img_path: Path, layout: dict, res: dict,
             c.setLineWidth(1.6)
             c.circle(cx, cy, w * 0.64 * mm, stroke=1, fill=0)
         else:
-            c.setLineWidth(1.5)
-            e = 1.6
-            c.line((x - e) * mm, (y - e) * mm, (x + w + e) * mm, (y + h + e) * mm)
-            c.line((x - e) * mm, (y + h + e) * mm, (x + w + e) * mm, (y - e) * mm)
+            # × は中央を空けて四隅だけに描き、本人の筆跡（枠の中央）を隠さない（レビュー指摘 D-3）
+            c.setLineWidth(1.8)
+            for (x0, y0, x1, y1) in x_mark_segments(x, y, w, h):
+                c.line(x0 * mm, y0 * mm, x1 * mm, y1 * mm)
         # 問番号の左に、読み取った解答と正解を印字
         tx = (x - 11) * mm
         read = {"": "無解答"}.get(a["value"], a["value"])
@@ -368,6 +443,18 @@ def draw_graded_sheet(c: canvas.Canvas, img_path: Path, layout: dict, res: dict,
             c.setFillColor(RED)
             c.setFont(FONT, 8.5)
             c.drawRightString(tx, cy - 3.2 * mm, f"正解 {a['answer']}")
+
+
+def x_mark_segments(x: float, y: float, w: float, h: float, out: float = 2.2, inner: float = 0.24):
+    """中央を空けた × の 4 本の線分（mm）。枠の角の外側 out mm から、枠の内側 inner の割合までを結ぶ。"""
+    segs = []
+    for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        ox = x - out if sx < 0 else x + w + out
+        oy = y - out if sy < 0 else y + h + out
+        ix = x + w * inner if sx < 0 else x + w * (1 - inner)
+        iy = y + h * inner if sy < 0 else y + h * (1 - inner)
+        segs.append((ox, oy, ix, iy))
+    return segs
 
 
 def marker(c, kind, x, y, r=1.5 * mm):
@@ -658,10 +745,11 @@ def main():
     seen, sheets, log = {}, {}, []
     for pno, page in enumerate(pages, 1):
         gray = np.asarray(page)
-        rect = rectify(gray, any_layout, dpi)
-        entry = {"page": pno, "status": "", "rotated180": False}
+        rect, info = rectify_checked(gray, any_layout, dpi)
+        entry = {"page": pno, "status": "", "rotated180": False, "markers": info["markers"], "frame": info["frame"]}
         if rect is None:
             entry["status"] = "unreadable"
+            entry["reason"] = info["reason"]
             log.append(entry)
             continue
         text, flipped = read_qr_region(rect, any_layout, dpi)

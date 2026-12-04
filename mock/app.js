@@ -7,6 +7,7 @@ const EX = { IP: "ITパスポート", FE: "基本情報" };
 const EXAMS = ["IP", "FE"];
 const KANA = { 1: "ア", 2: "イ", 3: "ウ", 4: "エ" };
 const FLOOR = 0.30, TARGET = 0.60;
+const XO = 2.2, XI = 0.24;  // × は中央を空けて四隅だけに描く（筆跡を隠さない）。印刷物と同じ値
 const YEARS = [2021, 2022, 2023, 2024, 2025];
 // 登録済み問題数（1 年度あたり・見本の値）と、出題時の分野の比率
 const BANKN = { IP: { "ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45 }, FE: { "ストラテジ": 12, "マネジメント": 9, "テクノロジ": 39 } };
@@ -116,7 +117,7 @@ function paperSVG(s, opts = {}) {
     const read = a.value === "" ? "無解答" : a.value;
     const mark = a.ok
       ? `<circle class="mark" cx="${cx}" cy="${cy}" r="${w * 0.64}" stroke-width=".56"/>`
-      : `<path class="mark" stroke-width=".53" d="M${x - e} ${y - e}L${x + w + e} ${y + h + e}M${x - e} ${y + h + e}L${x + w + e} ${y - e}"/>`;
+      : `<path class="mark" stroke-width=".64" stroke-linecap="round" d="${[[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => `M${sx < 0 ? x - XO : x + w + XO} ${sy < 0 ? y - XO : y + h + XO}L${sx < 0 ? x + w * XI : x + w * (1 - XI)} ${sy < 0 ? y + h * XI : y + h * (1 - XI)}`).join("")}"/>`;
     const ann = a.ok
       ? `<text class="ann" x="${x - 11}" y="${cy + 1}" text-anchor="end">読取 ${esc(read)}</text>`
       : `<text class="ann" x="${x - 11}" y="${cy - .4}" text-anchor="end">読取 ${esc(read)}</text><text class="ann red" x="${x - 11}" y="${cy + 3.4}" text-anchor="end">正解 ${a.answer}</text>`;
