@@ -16,31 +16,40 @@
     <a class="brand" href="#home" aria-label="過去問テスト採点"><span class="brand-mark">○×</span><span class="brand-name">過去問テスト採点</span></a>
     <nav class="nav" id="nav" aria-label="メイン">
       <a href="#home" data-for="home results sheet">テスト</a>
-      <a href="#create" data-for="create">テスト作成</a>
-      <a href="#scan" data-for="scan">スキャン取込</a>
       <a href="#analysis" data-for="analysis">分析</a>
       <a href="#data" data-for="data">名簿・問題</a>
     </nav>
+    <div class="top-act" id="top-act">
+      <a class="btn small line" href="#create" data-for="create">＋ テストを作成</a>
+      <a class="btn small line" href="#scan" data-for="scan">スキャンを取り込む</a>
+    </div>
   </div>
 </header>
 <main class="main" id="view" tabindex="-1">
   <p class="loading">読み込み中…</p>
 </main>
 
-<dialog id="preview" class="preview">
-  <div class="pv-head">
-    <div><strong id="pv-title">印刷プレビュー</strong><span id="pv-sub" class="muted"></span></div>
-    <div class="pv-actions">
-      <div class="pv-ctrl" id="pv-ctrl"></div>
+<!-- 印刷プレビュー -->
+<dialog id="preview" class="preview" aria-labelledby="pv-title">
+  <div class="dhead">
+    <div><strong id="pv-title">印刷プレビュー</strong><span id="pv-sub" class="sub"></span></div>
+    <div class="acts">
+      <span id="pv-ctrl" class="acts"></span>
       <button class="btn primary" id="pv-print" type="button">印刷する</button>
       <button class="btn" id="pv-close" type="button">閉じる</button>
     </div>
   </div>
-  <p class="pv-note" id="pv-note"></p>
-  <p class="pv-msg" id="pv-msg" role="status" aria-live="polite"></p>
+  <p class="dnote" id="pv-note"></p>
   <div class="pv-pages" id="pv-pages"></div>
 </dialog>
-<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+
+<!-- 確認画面（CSV の取込など） -->
+<dialog id="modal" class="modal" aria-labelledby="md-title"><div id="md-body"></div></dialog>
+
+<!-- 右から出る詳細パネル（名簿の編集など） -->
+<dialog id="side" class="drawer" aria-labelledby="sd-title"><div id="sd-body"></div></dialog>
+
+<div class="tip" id="tip" role="tooltip"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data.js"></script>
