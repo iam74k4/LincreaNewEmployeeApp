@@ -41,6 +41,8 @@ button,input,select{font:inherit;color:inherit}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current=page]{color:var(--ink);font-weight:700;border-bottom-color:var(--ink)}
 .top-act{display:flex;gap:8px}
+.demo-tag{border:0;cursor:help;font-size:11px;margin-left:-16px}
+.demo-tag:hover{color:var(--ink)}
 .top-act a[aria-current=page]{background:var(--hover)}
 
 /* ---------- page ---------- */
