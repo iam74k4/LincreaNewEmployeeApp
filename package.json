@@ -1,0 +1,13 @@
+{
+  "name": "past-exam-trainer",
+  "private": true,
+  "description": "過去問テスト（紙）の作成・採点・分析。モックの画面テスト",
+  "scripts": {
+    "test:e2e": "node --test --test-concurrency=1 \"tests/e2e/*.test.cjs\"",
+    "test:py": "python3 -m pytest -q",
+    "test": "npm run test:py && npm run test:e2e"
+  },
+  "devDependencies": {
+    "playwright": "^1.47.0"
+  }
+}

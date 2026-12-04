@@ -1,9 +1,10 @@
 # LincreaNewEmployeeApp
 
-新入社員向けの IT パスポート／基本情報技術者試験の過去問テストを、紙で実施して OCR で採点する Web アプリ（研修担当者向け）。
+新入社員向けの IT パスポート／基本情報技術者試験の過去問テストを、紙で実施して OCR で採点する Windows アプリ（研修担当者 1 名で使う。スタンドアロン）。
 
 - 要件定義: [`docs/requirements.md`](docs/requirements.md)
-- 技術検討: [`docs/technical-study.md`](docs/technical-study.md)（推奨構成・読取方式・PoC 計画）
+- 技術検討: [`docs/technical-study.md`](docs/technical-study.md)（読取方式・PoC 計画）
+- 構成案: [`docs/architecture-proposal.md`](docs/architecture-proposal.md)（Windows のスタンドアロン構成）
 - レビュー記録: [`docs/review-2026-12.md`](docs/review-2026-12.md)（デザインと技術検討の指摘と対応状況）
 - デザインレビュー（簡素化）: [`docs/design-review-simplicity.md`](docs/design-review-simplicity.md)（モダンでシンプルな画面にする提案）
 - 運用: 研修担当者がテスト回を作成して印刷 → 新人が紙で解く → 回収した解答用紙をまとめてスキャン → 丸つけ済み答案と個人成績表を印刷して返却
@@ -46,5 +47,30 @@ IPA のページから、まだ取り込んでいない回（問題冊子と解�
 ```sh
 python3 tools/ipa_catalog.py --sources samples/data/ipa_sources.json --imported imported.json
 python3 tools/ipa_catalog.py page.html --base <ページの URL>   # 保存したページで試す
-python3 -m pytest tests/python                                 # 通信なしのテスト
 ```
+
+## コアとテスト
+
+採点・出題数の割り振り・問題の選択・分野別の分析は、画面やデータベースに依存しない関数として `src/examcore` にあります（本番のアプリもこれを使う）。
+
+| モジュール | 内容 |
+|---|---|
+| `answers.py` | 読取値の正規化（全角・カタカナ ア〜エ → 1〜4、複数記入、読めない字） |
+| `grading.py` | 採点と分野別・試験別の集計。分野の体系（現行・新制度）を選んで集計する。複数正解・全員正解に対応 |
+| `allocation.py` | 出題数の割り振り（最大剰余法）。混合の比率、基本情報のみは 60 問まで |
+| `selection.py` | 問題の選択。対象の年度から均等に（開始の年度は毎回ランダム）、出題済み・予約済みと同一問題グループを除く |
+| `analytics.py` | 下限 30% 未満の分野、目安 60% の到達、同期の平均、弱い分野 |
+
+```sh
+python3 -m pytest                  # Python のテスト（コア・見本ツールの回帰・年次更新）。通信なし
+python3 -m pytest -m "not slow"    # スキャン PDF の読み直しを除く
+npm install && npx playwright install chromium   # 初回のみ
+npm run test:e2e                   # モックの画面テスト（主な操作・体系の切り替え・画面幅 360〜1440px）
+```
+
+| テスト | 確かめること |
+|---|---|
+| `tests/python/test_answers.py` ほか `test_grading`・`test_allocation`・`test_selection`・`test_analytics` | コアの関数。要件 §7.2.2 の例（50 問・混合 6:4・現行 → IP 11・6・13、FE 4・3・13）、年度の偏りがないこと、同一問題グループを 1 回のテストで重複させないこと など |
+| `tests/python/test_scan_pipeline.py` | 見本の答案レイアウトの形、取込結果の点数がコアの採点と一致すること、スキャン PDF を読み直して同じ受講者・同じ向き・同じ読取値になること、白紙や別の用紙を読まないこと |
+| `tests/python/test_ipa_catalog.py` | 年次更新で IPA のページから回を見つける処理（保存した HTML の代わりの文字列で） |
+| `tests/e2e/*.test.cjs` | モックの画面。結果の点数が見本ツールの取込結果と同じこと、割り振りがコアと同じこと、ページのエラーがないこと |

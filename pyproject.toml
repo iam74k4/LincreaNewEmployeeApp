@@ -1,0 +1,12 @@
+[project]
+name = "past-exam-trainer"
+version = "0.1.0"
+description = "新入社員向け 過去問テスト採点（研修担当者向け Windows アプリ）"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests/python"]
+pythonpath = ["src", "tools"]
+markers = [
+  "slow: 見本の PDF を画像にするなど、数秒以上かかるテスト（-m 'not slow' で外せる）",
+]
