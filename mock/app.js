@@ -475,11 +475,12 @@ function drawTrend(el) {
 /* 名簿・問題: 行ボタンをなくし、行を押すと右から詳細パネル */
 TITLE.data = "名簿・問題";
 const RESERVED_IDS = new Set(D.bank.filter(q => !D.questions.some(x => x.id === q.id)).slice(0, 4).map(q => q.id));
-// IPA の公表 PDF（問題冊子＋解答例）の取り込み結果（見本）。問題の切り出し・正解・出典・分野は自動
+// 過去問の更新（見本）: IPA のページで見つけた、まだ取り込んでいない回と、取り込みの結果
+const LATEST = { label: "令和7年度", checked: "2026-05-12" };
 const IMPORT = [
-  { label: "令和7年度 ITパスポート試験 公開問題", files: "2025r07_ip_qs.pdf ＋ 2025r07_ip_ans.pdf", n: 100, ok: 99, dup: 3, msg: "問57 の切り出しに失敗" },
-  { label: "令和8年度 基本情報技術者試験 科目A 公開問題", files: "2026r08_fe_kamoku_a_qs.pdf ＋ 2026r08_fe_kamoku_a_ans.pdf", n: 20, ok: 20, dup: 0 },
-  { label: "令和元年度 秋期 基本情報技術者試験 午前", files: "2019r01a_fe_am_qs.pdf", n: 80, ok: 0, dup: 0, err: "解答例の PDF がありません" },
+  { key: "2026r08_ip", label: "令和8年度 ITパスポート試験 公開問題", files: "2026r08_ip_qs.pdf ＋ 2026r08_ip_ans.pdf", n: 100, ok: 99, dup: 3, msg: "問57 の切り出しに失敗" },
+  { key: "2026r08_fe_kamoku_a", label: "令和8年度 基本情報技術者試験 科目A 公開問題", files: "2026r08_fe_kamoku_a_qs.pdf ＋ 2026r08_fe_kamoku_a_ans.pdf", n: 20, ok: 20, dup: 0 },
+  { key: "2019r01a_fe_am", label: "令和元年度 秋期 基本情報技術者試験 午前", files: "2019r01a_fe_am_qs.pdf", n: 80, ok: 0, dup: 0, err: "解答例の PDF がありません" },
 ];
 const remain = id => { const k = SH[id] ? 3 : 2; return { IP: BANK_TOTAL.IP - 12 * k - 12, FE: BANK_TOTAL.FE - 8 * k - 8, k }; };
 V.data = () => {
@@ -487,8 +488,8 @@ V.data = () => {
   const list = D.bank.filter(q => (!qf.exam || q.exam === qf.exam) && (!qf.year || q.year === +qf.year) && (!qf.cat || catOf(q) === qf.cat));
   const sel = (id, label, cur, opts) => `<select id="${id}" aria-label="${label}">${opts.map(([v, t]) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select>`;
   const status = q => D.questions.some(x => x.id === q.id) ? `${sheets.length}/${NT} 名に出題済み` : RESERVED_IDS.has(q.id) ? `第4回に予約` : `<span class="sub">未出題</span>`;
-  const action = tab === "roster" ? `<button class="btn line" data-act="toast" data-msg="取り込みません（モック）">CSV で登録</button>` : `<button class="btn line" data-act="q-import">IPA の PDF を取り込む</button>`;
-  return `<div class="head"><div><h1>名簿・問題</h1></div>${action}</div>
+  const action = tab === "roster" ? `<button class="btn line" data-act="toast" data-msg="取り込みません（モック）">CSV で登録</button>` : `<button class="btn line" data-act="q-import">過去問を更新</button>`;
+  return `<div class="head"><div><h1>名簿・問題</h1>${tab === "questions" ? `<p class="meta" id="latest">最新 ${esc(LATEST.label)}・確認 ${esc(LATEST.checked)}</p>` : ""}</div>${action}</div>
   ${tabsHTML("data", tab, [["questions", `問題 ${D.bank.length}`], ["roster", `受講者 ${NT}`]])}
   <div role="tabpanel" id="panel-data" aria-labelledby="tab-data-${tab}">
   ${tab === "roster" ? `<table><thead><tr><th>氏名</th><th class="m-hide">社員番号</th><th class="num m-hide">受けた回数</th><th class="num">残り ${EX.IP}${info("その受講者にとって未出題で、実施前のテストにも予約されていない問題の数／登録済みの全問題数。")}</th><th class="num">残り ${EX.FE}</th></tr></thead><tbody>
@@ -513,14 +514,23 @@ function sideHTML(id) {
     <button class="btn line" data-act="r-toggle" data-t="${id}">${tr.active ? "無効にする" : "有効に戻す"}</button>
   </div>`;
 }
-function importHTML() {
-  const total = IMPORT.reduce((a, r) => a + r.ok, 0);
-  return `<div class="dhead"><div><strong id="md-title">IPA の PDF を取り込む</strong><span class="sub">${IMPORT.length} 回分</span></div><button class="btn" data-act="close" data-d="modal">閉じる</button></div>
-  <div class="dbody"><table><thead><tr><th>試験</th><th class="num">取り込み</th><th>確認</th></tr></thead><tbody>
-    ${IMPORT.map(r => `<tr><td>${esc(r.label)}<span class="line2">${esc(r.files)}</span></td><td class="num">${r.err ? "―" : `${r.ok} <span class="sub">/ ${r.n}</span>`}</td><td>${r.err ? `<span class="flag">▲ ${esc(r.err)}</span>` : `${r.msg ? `<span class="flag">▲ ${esc(r.msg)}</span>` : "OK"}${r.dup ? `<span class="line2">同一問題 ${r.dup}</span>` : ""}`}</td></tr>`).join("")}
+function importHTML(step = "check") {
+  const total = IMPORT.reduce((a, r) => a + r.ok, 0), can = IMPORT.filter(r => !r.err);
+  const head = (t, sub) => `<div class="dhead"><div><strong id="md-title">${t}</strong><span class="sub">${sub}</span></div><button class="btn" data-act="close" data-d="modal">閉じる</button></div>`;
+  if (step === "check") return `${head("過去問を更新", "IPA のサイトを確認しました")}
+  <div class="dbody"><p style="margin:0 0 12px">まだ取り込んでいない回が <b>${IMPORT.length} 回分</b>あります</p>
+  <table><thead><tr><th>回</th><th>状態</th></tr></thead><tbody>
+    ${IMPORT.map(r => `<tr><td>${esc(r.label)}<span class="line2">${esc(r.files)}</span></td><td class="nowrap">${r.err ? `<span class="flag">▲ ${esc(r.err)}</span>` : "取り込める"}</td></tr>`).join("")}
   </tbody></table>
-  <p class="foot" style="margin-top:8px">問題は画像のまま切り出し、正解・出典・分野（現行と新制度）は自動で付けます${info("現行の分野は問番号の範囲から、新制度の分野と中分類は AI がシラバスに照らして付けます。誤りがあったときだけ個別に直します。")}　▲ は取り込みません</p>
-  <div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="close" data-d="modal">取り消す</button><button class="btn primary" data-act="q-import-do">${total} 問を取り込む</button></div></div>`;
+  <p class="foot" style="margin-top:8px">▲ は解答例が出てから、次の更新で取り込みます</p>
+  <div class="acts" style="margin-top:16px;justify-content:space-between"><span class="acts"><button class="btn line" data-act="toast" data-msg="PDF を選んで取り込みます（モック）">手元の PDF から</button>${info("IPA のサイトにつながらないときは、ダウンロード済みの問題冊子と解答例の PDF を選ぶか、この画面にドロップします。")}</span>
+    <span class="acts"><button class="btn" data-act="close" data-d="modal">取り消す</button><button class="btn primary" data-act="q-import-do">${can.length} 回分を取り込む</button></span></div></div>`;
+  return `${head("取り込みました", `${can.length} 回分・${total} 問`)}
+  <div class="dbody"><table><thead><tr><th>回</th><th class="num">問題</th><th>確認</th></tr></thead><tbody>
+    ${can.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${r.ok} <span class="sub">/ ${r.n}</span></td><td>${r.msg ? `<span class="flag">▲ ${esc(r.msg)}</span>` : "OK"}${r.dup ? `<span class="line2">同一問題 ${r.dup}</span>` : ""}</td></tr>`).join("")}
+  </tbody></table>
+  <p class="foot" style="margin-top:8px">問題は画像のまま切り出し、正解・出典・分野（現行と新制度）を自動で付けました${info("現行の分野は問番号の範囲から、新制度の分野と中分類は AI がシラバスに照らして付けます。誤りがあったときだけ個別に直します。")}　▲ の問題は出題しません</p>
+  <div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn primary" data-act="close" data-d="modal">閉じる</button></div></div>`;
 }
 
 // 表は横にはみ出したら、その表だけを横にスクロールさせる（スマホ）
@@ -655,7 +665,7 @@ document.addEventListener("click", e => {
   if (act === "create-can") { if (!cwOk(state.f)) return; doCreate(plan(state.f).can); toast("作成しました"); }
   if (act === "create-again") { state.created = null; state.f = newForm(); render(); view.focus(); }
   if (act === "q-import") { const b = document.getElementById("md-body"); b.innerHTML = importHTML(); wrapTables(b); modal.showModal(); }
-  if (act === "q-import-do") { modal.close(); toast(`${IMPORT.reduce((a, r) => a + r.ok, 0)} 問を取り込みました（モック）`); }
+  if (act === "q-import-do") { const b = document.getElementById("md-body"); b.innerHTML = importHTML("done"); wrapTables(b); Object.assign(LATEST, { label: "令和8年度", checked: "2026-12-04" }); render(); b.querySelector("[data-act=close].primary")?.focus(); }
   if (act === "close") DLG[el.dataset.d].close();
   if (act === "side") openSide(el.dataset.t);
   if (act === "r-save") {

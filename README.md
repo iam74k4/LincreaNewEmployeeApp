@@ -38,3 +38,13 @@ python3 tools/build_mock.py               # モック用の画像とデータ
 スマホで撮影した写真の補正と読取（技術検討 §5.5）: `python3 tools/spikes/photo_spike.py`（1 分ほどかかります）。
 
 見本の読取は、手書きの代わりにフォントの数字を使い、字形の照合で読んでいます。実際の手書きを読むには、手書き数字で学習した分類モデルが必要です（要件定義書 §8・フェーズ 0 の PoC）。
+
+### 過去問の年次更新（要件 §2.5）
+
+IPA のページから、まだ取り込んでいない回（問題冊子と解答例の組）を探します。見に行くページの一覧は `samples/data/ipa_sources.json` で、アプリと別に更新できます。
+
+```sh
+python3 tools/ipa_catalog.py --sources samples/data/ipa_sources.json --imported imported.json
+python3 tools/ipa_catalog.py page.html --base <ページの URL>   # 保存したページで試す
+python3 -m pytest tests/python                                 # 通信なしのテスト
+```

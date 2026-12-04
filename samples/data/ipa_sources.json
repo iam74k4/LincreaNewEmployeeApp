@@ -1,0 +1,29 @@
+{
+  "_note": "年に 1 回の更新で見に行く IPA のページ。アプリとは別に更新できる（URL が変わったらこのファイルだけ直す）。verified は 2026-12-04 に Web 検索で存在を確認したもの。false は実際に開いて確かめること。",
+  "version": "2026-12-04",
+  "sources": [
+    {
+      "name": "基本情報（科目A）公開問題",
+      "exam": "FE",
+      "page": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/index.html",
+      "follow_year_pages": true,
+      "verified": true
+    },
+    {
+      "name": "過去問題（紙の時代の試験。基本情報の午前など）",
+      "exam": "FE",
+      "page": "https://www.ipa.go.jp/shiken/mondai-kaiotu/index.html",
+      "follow_year_pages": true,
+      "verified": true
+    },
+    {
+      "name": "IT パスポート 公開問題",
+      "exam": "IP",
+      "page": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/questions.html",
+      "follow_year_pages": false,
+      "verified": false,
+      "_note": "解答例の PDF が https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2025r07_ip_ans.pdf の形で公開されていることは確認済み。一覧ページの URL は未確認"
+    }
+  ],
+  "publish_months": { "IP": [4, 5], "FE": [4, 5, 6] }
+}
