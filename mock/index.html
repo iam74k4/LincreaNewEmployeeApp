@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>過去問テスト採点 モック</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,12 +16,13 @@
     <a class="brand" href="#home" aria-label="過去問テスト採点"><span class="brand-mark">○×</span><span class="brand-name">過去問テスト採点</span></a>
     <nav class="nav" id="nav" aria-label="メイン">
       <a href="#home" data-for="home results sheet">テスト</a>
+      <a href="#scan" data-for="scan" class="m-only">取込</a>
       <a href="#analysis" data-for="analysis">分析</a>
       <a href="#data" data-for="data">名簿・問題</a>
     </nav>
     <div class="top-act" id="top-act">
-      <a class="btn small line" href="#create" data-for="create">＋ テストを作成</a>
-      <a class="btn small line" href="#scan" data-for="scan">スキャンを取り込む</a>
+      <a class="btn small line" href="#create" data-for="create">＋ <span class="d-only">テストを</span>作成</a>
+      <a class="btn small line d-only" href="#scan" data-for="scan">スキャンを取り込む</a>
     </div>
   </div>
 </header>

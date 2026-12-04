@@ -19,7 +19,7 @@
 | `samples/output/scan/scanned_batch.pdf` | まとめてスキャンした PDF の見本（順不同・上下逆・二重スキャンを含む） |
 | `samples/output/graded_results.pdf` | 丸つけ済み答案＋個人成績表（1 人 2 ページ） |
 | `samples/output/graded_sample_100q.pdf` | 100 問用の丸つけ見本（小さな枠で ○×・読取・正解が重ならないかの確認用） |
-| `mock/index.html` | 研修担当者向け画面のモック（ブラウザで開く）。ナビは テスト／分析／名簿・問題 の 3 つ、右上に「テストを作成」「スキャンを取り込む」。[シンプル化の提案](docs/design-review-simplicity.md)を反映済み |
+| `mock/index.html` | 研修担当者向け画面のモック（ブラウザで開く）。ナビは テスト／分析／名簿・問題 の 3 つ、右上に「テストを作成」「スキャンを取り込む」。[シンプル化の提案](docs/design-review-simplicity.md)を反映済み。スマホ（360px〜）にもレスポンシブ対応し、カメラでの撮影から取り込める |
 
 見本の問題はオリジナル問題（IPA の過去問ではありません）、受講者は架空です。試験区分と年度は見本用の仮の値です。
 
@@ -33,6 +33,8 @@ python3 tools/build_mock.py               # モック用の画像とデータ
 
 必要なもの: Python 3、reportlab、Pillow、numpy、opencv-python-headless、poppler-utils（pdftoppm）、IPA ゴシックフォント。
 
-取込処理の速度と QR 読取の比較（技術検討 §5.3）: `pip install pypdfium2 zxing-cpp` のあと `python3 tools/spikes/bench_ingest.py`。
+取込処理の速度と QR 読取の比較（技術検討 §5.4）: `pip install pypdfium2 zxing-cpp` のあと `python3 tools/spikes/bench_ingest.py`。
+
+スマホで撮影した写真の補正と読取（技術検討 §5.5）: `python3 tools/spikes/photo_spike.py`（1 分ほどかかります）。
 
 見本の読取は、手書きの代わりにフォントの数字を使い、字形の照合で読んでいます。実際の手書きを読むには、手書き数字で学習した分類モデルが必要です（要件定義書 §8・フェーズ 0 の PoC）。

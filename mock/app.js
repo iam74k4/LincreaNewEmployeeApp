@@ -35,7 +35,7 @@ const newForm = () => ({ name: "", nameEdited: false, date: "2027-01-14", scope:
   cmode: "trend", cw: { "ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45 } });
 const state = {
   tid: null, q: null, sheetTab: "fix", sort: { key: "name", dir: 1 },
-  scan: "idle", scanCase: "ok", dupReplace: false, assigned: "",
+  scan: "idle", scanCase: "ok", dupReplace: false, assigned: "", shots: [],
   created: null, newSess: [], dataTab: "questions", qf: { exam: "", year: "", cat: "" },
   ana: "第3回", anaTab: "people", order: "roster", f: newForm(),
 };
@@ -161,15 +161,15 @@ const V = {}, TITLE = {};
 /* テスト一覧: 一覧だけ。行を押すとその回へ */
 TITLE.home = "テスト";
 V.home = () => `<div class="head"><div><h1>テスト</h1><p class="meta">2026年度入社 ${NT} 名</p></div></div>
-  <table><thead><tr><th>回</th><th>出題範囲</th><th>状態</th><th class="num">平均正答率</th><th><span class="sr">操作</span></th></tr></thead><tbody>
+  <table><thead><tr><th>回</th><th class="m-hide">出題範囲</th><th>状態</th><th class="num">平均正答率</th><th><span class="sr">操作</span></th></tr></thead><tbody>
   ${SESS().map(s => {
     const go = s.status !== "graded" ? "" : s.cur ? "results" : `ana:${s.name}`;
     return `<tr${go ? ` class="rowlink" tabindex="0" data-act="go" data-go="${go}"` : ""}>
-      <td class="nowrap"><b>${esc(s.name)}</b>　<span class="sub">${esc(s.date)}</span></td>
-      <td>${esc(s.scope)}・${s.n} 問${s.odd ? info("この回だけ出題範囲が違います。ほかの回との比較は参考にしてください。") : ""}</td>
+      <td class="nowrap"><b>${esc(s.name)}</b>　<span class="sub">${esc(s.date)}</span><span class="line2 m-only">${esc(s.scope)}</span></td>
+      <td class="m-hide">${esc(s.scope)}・${s.n} 問${s.odd ? info("この回だけ出題範囲が違います。ほかの回との比較は参考にしてください。") : ""}</td>
       <td>${s.status === "new" ? `<span class="sub">作成済み</span>` : s.status === "ready" ? `<span class="sub">実施前</span>` : `採点済み <span class="sub">${s.got}/${NT} 名</span>`}</td>
       <td class="num">${s.avg != null ? `<b>${pc(s.avg)}%</b>` : `<span class="sub">―</span>`}</td>
-      <td style="text-align:right">${s.status !== "graded" ? `<a class="btn small line" href="#scan">スキャンを取り込む</a>` : ""}</td></tr>`;
+      <td style="text-align:right">${s.status !== "graded" ? `<a class="btn small line" href="#scan"><span class="d-only">スキャンを</span>取り込む</a>` : ""}</td></tr>`;
   }).join("")}
   </tbody></table>
   <p class="foot">見本データです（オリジナル問題・架空の受講者。試験区分・年度は仮の値）。</p>`;
@@ -191,7 +191,7 @@ V.results = () => {
       <button class="btn primary" data-act="pv-all">全員分を印刷</button></div></div>
   <table><thead><tr>${th("name", "氏名")}${th("total", "総合", 1)}${CATS.map(c => th(c, c, 1)).join("")}</tr></thead><tbody>
   ${rows.map(({ t, g }) => `<tr class="rowlink" tabindex="0" data-act="open-row" data-t="${t.id}">
-      <td><b class="nowrap">${esc(TR[t.id].name)}</b> <span class="sub">${esc(TR[t.id].employee_no)}</span>${aiCount(SH[t.id]) ? ` <span class="chip">AI で判定 ${aiCount(SH[t.id])}</span>` : ""}</td>
+      <td><b class="nowrap">${esc(TR[t.id].name)}</b> <span class="sub m-hide">${esc(TR[t.id].employee_no)}</span>${aiCount(SH[t.id]) ? ` <span class="chip">AI で判定 ${aiCount(SH[t.id])}</span>` : ""}</td>
       <td class="num" data-tip="${g.score}/${g.n} 問"><b>${pc(g.score / g.n)}%</b><span class="sr">（${g.score}/${g.n} 問）</span></td>
       ${CATS.map(c => pctTd(rate(g.byCat[c]), g.byCat[c].c, g.byCat[c].t, rate(g.byCat[c]) < FLOOR)).join("")}</tr>`).join("")}
   </tbody></table>
@@ -216,7 +216,7 @@ V.sheet = () => {
           <p style="margin:6px 0 0">${cur.ok ? "○ 正解" : `<span class="red">× 不正解</span>`}　<span class="sub">正解 ${cur.answer}（${KANA[cur.answer]}）${cur.value !== cur.original ? `・元の読取 ${esc(lab(cur.original))}` : ""}</span></p></div></div>
       <div class="keypad" role="group" aria-label="読取を修正">${["1", "2", "3", "4"].map(v => `<button class="btn line ${cur.value === v ? "on" : ""}" data-act="set" data-v="${v}" aria-pressed="${cur.value === v}" aria-label="${v} に修正">${v}</button>`).join("")}</div>
       <div class="acts"><button class="btn small line ${cur.value === "" ? "on" : ""}" data-act="set" data-v="" aria-pressed="${cur.value === ""}">無解答</button><button class="btn small line ${cur.value === "複数" ? "on" : ""}" data-act="set" data-v="複数" aria-pressed="${cur.value === "複数"}">複数記入（無効）</button></div>
-      <div class="qnav"><button class="btn" data-act="step" data-d="-1" ${i === 0 ? "disabled" : ""}>← 前の問題</button><span class="sub" style="font-size:13px">${i + 1} / ${g.n}　<kbd>←</kbd> <kbd>→</kbd> でも移動</span><button class="btn" data-act="step" data-d="1" ${i === g.n - 1 ? "disabled" : ""}>次の問題 →</button></div>
+      <div class="qnav"><button class="btn" data-act="step" data-d="-1" ${i === 0 ? "disabled" : ""}>← 前<span class="m-hide">の問題</span></button><span class="sub" style="font-size:13px">${i + 1} / ${g.n}<span class="m-hide">　<kbd>←</kbd> <kbd>→</kbd> でも移動</span></span><button class="btn" data-act="step" data-d="1" ${i === g.n - 1 ? "disabled" : ""}>次<span class="m-hide">の問題</span> →</button></div>
       ${nextAI ? `<button class="btn small" data-act="pick" data-q="${nextAI.q}" style="margin-top:8px">次の AI で判定の欄（問${nextAI.q}）へ</button>` : ""}
       ${mine.length ? `<ul class="log">${mine.map(c => `<li>${esc(c.time)}　問${c.q}：${esc(lab(c.from))} → ${esc(lab(c.to))}（${esc(c.by)}）</li>`).join("")}</ul>` : ""}`;
   const score = `<table><thead><tr><th></th><th class="num">今回</th>${hist.map(h => `<th class="num">${esc(h.session)}</th>`).join("")}</tr></thead><tbody>
@@ -297,7 +297,7 @@ function createdView() {
 
 /* スキャン取込: アップロード前 → 処理中 → 結果。例外だけを帯で出す */
 TITLE.scan = "スキャンを取り込む";
-const CASES = { ok: "通常", unreadable: "QR を読めないページ", other: "別のテスト回の用紙", lowres: "解像度が低い", badfile: "取り込めないファイル", empty: "解答用紙が見つからない" };
+const CASES = { ok: "通常", photo: "スマホの写真（撮り直し 2 枚）", unreadable: "QR を読めないページ", other: "別のテスト回の用紙", lowres: "解像度が低い", badfile: "取り込めないファイル", empty: "解答用紙が見つからない" };
 function scanModel() {
   const B = D.scanBatch, c = state.scanCase;
   const log = B.log.map(e => ({ ...e }));
@@ -315,16 +315,30 @@ function scanModel() {
   if (state.dupReplace) log.forEach(e => { if (e.status === "duplicate") e.replaced = true; });
   return { B, log, recognized, absent, unread, other };
 }
-const fileInput = `<input id="s-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff" hidden>`;
+const fileInput = `<input id="s-file" type="file" accept=".pdf,.jpg,.jpeg,.png,.tif,.tiff,.heic,image/*" hidden>`;
+// スマホではカメラを直接開く（capture）。1 枚ずつ撮って、最後にまとめて取り込む
+const camInput = `<input id="s-cam" type="file" accept="image/*" capture="environment" hidden>`;
+const SHOT_TIP = `<p class="hint"><svg width="36" height="48" viewBox="0 0 36 48" aria-hidden="true"><rect x="1" y="1" width="34" height="46" rx="2" fill="none" stroke="currentColor"/><rect x="3" y="3" width="5" height="5"/><rect x="28" y="3" width="5" height="5"/><rect x="3" y="40" width="5" height="5"/><rect x="28" y="40" width="5" height="5"/></svg>
+  <span>四隅の ■ が 4 つとも写るように、明るい場所で真上から撮影してください。少し斜めでも自動で補正します。</span></p>`;
+const demoShots = () => D.scanBatch.thumbs.slice(0, 6).map((src, i) => ({ src, bad: i === 2 ? "手ぶれでぼけています" : i === 4 ? "四隅の ■ が写っていません" : "" }));
 V.scan = () => {
   const st = state.scan, c = state.scanCase, m = scanModel(), B = m.B;
   const demo = `<label class="demo-fab">モックの表示例 <select id="s-case">${Object.entries(CASES).map(([k, v]) => `<option value="${k}" ${k === c ? "selected" : ""}>${v}</option>`).join("")}</select></label>`;
-  const head = `<div class="head"><div><h1>スキャンを取り込む</h1><p class="meta">回収した解答用紙を束のままスキャンした PDF。テスト回と受講者は QR で判別します</p></div></div>`;
-  if (st === "idle") return head + `<div class="drop" id="drop">${fileInput}
-      <p style="margin:0 0 4px"><b>スキャンした PDF をここにドロップ</b></p>
-      <p class="sub" style="margin:0 0 20px;font-size:14px">何人分でも 1 ファイルで。順番・上下の向きはそろえなくてかまいません</p>
-      <div class="acts" style="justify-content:center"><label class="btn primary" for="s-file">ファイルを選ぶ</label><button class="btn" data-act="scan-run">見本の PDF（${B.pages} ページ）で試す</button></div>
-      <p class="sub" style="margin:20px 0 0;font-size:12px">PDF・JPEG・PNG・TIFF。推奨は 300dpi・グレー</p></div>` + demo;
+  const head = `<div class="head"><div><h1>スキャンを取り込む</h1><p class="meta"><span class="d-only">回収した解答用紙を束のままスキャンした PDF。</span><span class="m-only">撮影した写真かスキャンした PDF から。</span>テスト回と受講者は QR で判別します</p></div></div>`;
+  if (st === "idle") return head + `<div class="drop" id="drop">${fileInput}${camInput}
+      <p style="margin:0 0 4px"><b class="d-only">スキャンした PDF をここにドロップ</b><b class="m-only">解答用紙を取り込む</b></p>
+      <p class="sub d-only" style="margin:0 0 20px;font-size:14px">何人分でも 1 ファイルで。順番・上下の向きはそろえなくてかまいません</p>
+      <p class="sub m-only" style="margin:0 0 20px;font-size:14px">カメラで 1 枚ずつ撮影するか、複合機でスキャンした PDF を選びます</p>
+      <div class="acts" style="justify-content:center"><label class="btn primary m-only" for="s-cam">カメラで撮影</label><label class="btn primary d-only" for="s-file">ファイルを選ぶ</label><label class="btn line m-only" for="s-file">ファイルを選ぶ</label><button class="btn" data-act="scan-run">見本の PDF（${B.pages} ページ）で試す</button></div>
+      <p class="sub" style="margin:20px 0 0;font-size:12px">PDF・JPEG・PNG・TIFF・スマホの写真。複合機は 300dpi・グレーを推奨</p></div>` + demo;
+  if (st === "shots") {
+    const bad = state.shots.filter(x => x.bad).length, good = state.shots.length - bad;
+    return head + camInput + `<p class="done-line">撮影した解答用紙 ${state.shots.length} 枚</p>${SHOT_TIP}
+      ${bad ? `<div class="alert"><p><b>撮り直しが必要な写真が ${bad} 枚あります</b>。この写真は取り込みません。削除して撮り直してください。</p></div>` : ""}
+      <div class="shots">${state.shots.map((x, i) => `<figure class="shot ${x.bad ? "bad" : ""}"><img src="${esc(x.src)}" alt="${i + 1} 枚目"><button class="del" data-act="shot-del" data-i="${i}" aria-label="${i + 1} 枚目を削除">×</button>
+        <figcaption>${x.bad ? `<span class="red">${esc(x.bad)}</span>` : `${i + 1} 枚目`}</figcaption></figure>`).join("")}</div>
+      <div class="acts"><button class="btn primary" data-act="shots-run" ${good ? "" : "disabled"}>${good} 枚を取り込む</button><label class="btn line" for="s-cam">続けて撮影</label></div>` + demo;
+  }
   const pages = c === "badfile" ? "" : `<div class="pages" id="scan-pages">${m.log.map((e, i) => pageHTML(e, i, st === "done")).join("")}</div>`;
   if (st === "run") return head + `<p class="done-line" id="scan-status" role="status" aria-live="polite">処理しています…</p><div class="progress"><i id="prog"></i></div>${pages}` + demo;
   if (c === "badfile" || c === "empty") return head + `${fileInput}<div class="alert"><p><b>取り込めませんでした</b></p>
@@ -448,11 +462,11 @@ V.data = () => {
   return `<div class="head"><div><h1>名簿・問題</h1></div>${action}</div>
   ${tabsHTML("data", tab, [["questions", `問題 ${D.bank.length}`], ["roster", `受講者 ${NT}`]])}
   <div role="tabpanel" id="panel-data" aria-labelledby="tab-data-${tab}">
-  ${tab === "roster" ? `<table><thead><tr><th>氏名</th><th>社員番号</th><th class="num">受けた回数</th><th class="num">残り ${EX.IP}${info("その受講者にとって未出題で、実施前のテスト（第4回）にも予約されていない問題の数／登録済みの全問題数（見本の値）。")}</th><th class="num">残り ${EX.FE}</th></tr></thead><tbody>
-    ${D.trainees.map(t => { const r = remain(t.id), tr = TR[t.id]; return `<tr class="rowlink ${tr.active ? "" : "off"}" tabindex="0" data-act="side" data-t="${t.id}"><td><b>${esc(tr.name)}</b>${tr.active ? "" : ` <span class="chip">無効</span>`}</td><td>${esc(tr.employee_no)}</td><td class="num">${r.k} 回</td><td class="num">${r.IP} <span class="sub">/ ${BANK_TOTAL.IP}</span></td><td class="num">${r.FE} <span class="sub">/ ${BANK_TOTAL.FE}</span></td></tr>`; }).join("")}</tbody></table>`
+  ${tab === "roster" ? `<table><thead><tr><th>氏名</th><th class="m-hide">社員番号</th><th class="num m-hide">受けた回数</th><th class="num">残り ${EX.IP}${info("その受講者にとって未出題で、実施前のテスト（第4回）にも予約されていない問題の数／登録済みの全問題数（見本の値）。")}</th><th class="num">残り ${EX.FE}</th></tr></thead><tbody>
+    ${D.trainees.map(t => { const r = remain(t.id), tr = TR[t.id]; return `<tr class="rowlink ${tr.active ? "" : "off"}" tabindex="0" data-act="side" data-t="${t.id}"><td><b>${esc(tr.name)}</b>${tr.active ? "" : ` <span class="chip">無効</span>`}</td><td class="m-hide">${esc(tr.employee_no)}</td><td class="num m-hide">${r.k} 回</td><td class="num">${r.IP} <span class="sub">/ ${BANK_TOTAL.IP}</span></td><td class="num">${r.FE} <span class="sub">/ ${BANK_TOTAL.FE}</span></td></tr>`; }).join("")}</tbody></table>`
   : `<div class="acts" style="margin-bottom:12px">${sel("qf-exam", "試験", qf.exam, [["", "すべての試験"], ["IP", EX.IP], ["FE", EX.FE]])}${sel("qf-year", "年度", qf.year, [["", "すべての年度"], ...[...new Set(D.bank.map(q => q.year))].sort().map(y => [y, `${y}年度`])])}${sel("qf-cat", "分野", qf.cat, [["", "すべての分野"], ...CATS.map(c => [c, c])])}<span class="sub" style="font-size:14px">${list.length} 問</span></div>
-    <table><thead><tr><th>ID</th><th>試験・年度</th><th>問題</th><th>出題状況</th></tr></thead><tbody>
-    ${list.map(q => `<tr><td class="nowrap sub">${esc(q.id)}</td><td class="nowrap">${esc(EX[q.exam])}・${q.year}</td><td>${esc(q.text.split("\n")[0])}<span class="line2"><i class="dot" style="background:${CV[q.category]}"></i>${esc(q.category)}／${esc(q.subcategory)}・正解 ${q.answer}</span></td><td class="nowrap">${status(q)}</td></tr>`).join("") || `<tr><td colspan="4" class="sub">条件に合う問題はありません。</td></tr>`}</tbody></table>
+    <table><thead><tr><th class="m-hide">ID</th><th>試験・年度</th><th>問題</th><th>出題状況</th></tr></thead><tbody>
+    ${list.map(q => `<tr><td class="nowrap sub m-hide">${esc(q.id)}</td><td class="nowrap">${esc(EX[q.exam])}・${q.year}</td><td>${esc(q.text.split("\n")[0])}<span class="line2"><i class="dot" style="background:${CV[q.category]}"></i>${esc(q.category)}／${esc(q.subcategory)}・正解 ${q.answer}</span></td><td class="nowrap">${status(q)}</td></tr>`).join("") || `<tr><td colspan="4" class="sub">条件に合う問題はありません。</td></tr>`}</tbody></table>
     <p class="foot">見本用のオリジナル問題だけを表示しています（IPA の過去問ではありません。年度は仮の値）。</p>`}
   </div>`;
 };
@@ -480,6 +494,12 @@ function importHTML() {
   <div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="close" data-d="modal">取り消す</button><button class="btn primary" data-act="q-import-do">${IMPORT.filter(r => r.st !== "err").length} 問を取り込む</button></div></div>`;
 }
 
+// 表は横にはみ出したら、その表だけを横にスクロールさせる（スマホ）
+const wrapTables = root => root.querySelectorAll("table").forEach(t => {
+  if (t.parentElement.classList.contains("scroll")) return;
+  const w = document.createElement("div"); w.className = "scroll"; t.before(w); w.append(t);
+});
+
 /* ---------- ダイアログ ---------- */
 const dlg = document.getElementById("preview"), modal = document.getElementById("modal"), side = document.getElementById("side");
 const DLG = { preview: dlg, modal, side };
@@ -492,7 +512,7 @@ function openPreview(title, sub, note, pages, ctrl = "") {
   document.getElementById("pv-pages").innerHTML = pages.map((p, i) => `<figure>${p.html || `<img src="${esc(p.img)}" alt="${esc(p.cap || `${i + 1} ページ目`)}" loading="lazy">`}<figcaption>${esc(p.cap || `${i + 1} ページ`)}</figcaption></figure>`).join("");
   if (!dlg.open) dlg.showModal();
 }
-const openSide = id => { document.getElementById("sd-body").innerHTML = sideHTML(id); if (!side.open) side.showModal(); };
+const openSide = id => { const b = document.getElementById("sd-body"); b.innerHTML = sideHTML(id); wrapTables(b); if (!side.open) side.showModal(); };
 document.getElementById("pv-close").addEventListener("click", () => dlg.close());
 document.getElementById("pv-print").addEventListener("click", () => toast("モックのため印刷はしません。実際のアプリでは、この PDF を複合機で印刷します。"));
 Object.values(DLG).forEach(d => {
@@ -584,6 +604,8 @@ document.addEventListener("click", e => {
   if (act === "go") { e.preventDefault(); go(el.dataset.go); }
   if (act === "scan-run") runScan();
   if (act === "scan-new") { state.scan = "idle"; render(); }
+  if (act === "shot-del") { const [x] = state.shots.splice(+el.dataset.i, 1); if (x.src.startsWith("blob:")) URL.revokeObjectURL(x.src); state.scan = state.shots.length ? "shots" : "idle"; render(); }
+  if (act === "shots-run") { state.shots.forEach(x => { if (x.src.startsWith("blob:")) URL.revokeObjectURL(x.src); }); state.shots = []; toast("モックでは見本のスキャンで処理します。"); runScan(); }
   if (act === "sort") { const k = el.dataset.k; state.sort = { key: k, dir: state.sort.key === k ? -state.sort.dir : (k === "name" ? 1 : -1) }; render(); refocus(`[data-act=sort][data-k="${k}"]`); }
   if (act === "open-row") { state.tid = el.dataset.t; state.q = null; state.sheetTab = "fix"; location.hash = "#sheet"; }
   if (act === "pick") { state.q = +el.dataset.q; render(); refocus("[data-act=set]"); }
@@ -603,7 +625,7 @@ document.addEventListener("click", e => {
   if (act === "assign") { const v = document.getElementById("s-assign").value; if (!v) { toast("受講者を選んでください。"); return; } state.assigned = v; toast(`${TR[v].name} さんに割り当てて採点しました。`); render(); }
   if (act === "create-can") { if (!cwOk(state.f)) return; doCreate(plan(state.f).can); toast("出題できる数でテストを作成しました。"); }
   if (act === "create-again") { state.created = null; state.f = newForm(); render(); view.focus(); }
-  if (act === "q-import") { document.getElementById("md-body").innerHTML = importHTML(); modal.showModal(); }
+  if (act === "q-import") { const b = document.getElementById("md-body"); b.innerHTML = importHTML(); wrapTables(b); modal.showModal(); }
   if (act === "q-import-do") { modal.close(); toast(`${IMPORT.filter(r => r.st !== "err").length} 問を取り込みました（モックのため一覧には追加しません）。`); }
   if (act === "close") DLG[el.dataset.d].close();
   if (act === "side") openSide(el.dataset.t);
@@ -640,8 +662,13 @@ document.addEventListener("keydown", e => {
 view.addEventListener("change", e => {
   const t = e.target, f = state.f;
   if (t.id === "f-tid") { state.tid = t.value; state.q = null; render(); refocus("#f-tid"); return; }
+  if (t.id === "s-case" && t.value === "photo") { state.scanCase = "photo"; state.shots = demoShots(); state.scan = "shots"; render(); refocus("#s-case"); return; }  // 取込後の表示は「通常」と同じ
   if (t.id === "s-case") { state.scanCase = t.value; state.scan = "done"; state.assigned = ""; state.dupReplace = false; render(); refocus("#s-case"); return; }
   if (t.id === "a-sess") { state.ana = t.value; render(); refocus("#a-sess"); return; }
+  if (t.id === "s-cam" && t.files.length) {  // 実際のアプリでは 1 枚ごとにサーバーで四隅・ぼけを確かめ、撮り直しを促す
+    [...t.files].forEach(f => state.shots.push({ src: URL.createObjectURL(f), bad: "" }));
+    state.scan = "shots"; render(); toast(`${state.shots.length} 枚目を撮影しました。`); return;
+  }
   if (t.id === "s-file" && t.files.length) { toast(`「${t.files[0].name}」を受け付けました。モックでは見本のスキャンで処理します。`); runScan(); return; }
   if (t.id.startsWith("qf-")) { state.qf[t.id.slice(3)] = t.value; render(); refocus(`#${t.id}`); return; }
   if (t.closest("#create-form")) {
@@ -686,12 +713,13 @@ function render() {
   });
   hideTip();
   view.innerHTML = V[name]();
+  wrapTables(view);
   const page = name === "sheet" && SH[state.tid] ? `${TR[state.tid].name} さんの答案` : name === "create" && state.created ? `第${state.created.no}回を作成しました` : TITLE[name];
   document.title = `${page} — ${APP}`;
   const t = document.getElementById("trend");
   if (t) drawTrend(t);
 }
-window.addEventListener("hashchange", () => { if (location.hash === "#scan") state.scan = "idle";  // 別の画面から来たら、いつもアップロード前から
+window.addEventListener("hashchange", () => { if (location.hash === "#scan") state.scan = state.shots.length ? "shots" : "idle";  // 別の画面から来たら、アップロード前（撮影の途中ならその続き）から
   render(); window.scrollTo(0, 0); view.focus({ preventScroll: true }); });
 render();
 }
