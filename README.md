@@ -4,6 +4,7 @@
 
 - 要件定義: [`docs/requirements.md`](docs/requirements.md)
 - 技術検討: [`docs/technical-study.md`](docs/technical-study.md)（推奨構成・読取方式・PoC 計画）
+- レビュー記録: [`docs/review-2026-12.md`](docs/review-2026-12.md)（デザインと技術検討の指摘と修正の進め方）
 - 運用: 研修担当者がテスト回を作成して印刷 → 新人が紙で解く → 回収した解答用紙をまとめてスキャン → 丸つけ済み答案と個人成績表を印刷して返却
 - 出題: IT パスポートと基本情報（科目A）の問題を混ぜて出すのが既定。IT パスポートのみ・基本情報のみ、年度を指定した出題もできる
 
