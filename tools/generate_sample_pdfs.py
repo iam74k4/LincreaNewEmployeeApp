@@ -6,7 +6,7 @@
 入力:  samples/data/sample_test.json, samples/data/trainees.json
 出力:  samples/output/
   - question_booklet.pdf        問題冊子（全員共通・個人情報なし）
-  - answer_sheets.pdf           解答用紙（受講者ごとに氏名・QR を印字。全員分を 1 ファイル）
+  - answer_sheets.pdf           解答用紙（受講者ごとに氏名・QR を印字。名簿の全員分を 1 ファイル）
   - answer_sheet_100q.pdf       100 問（IP 本番形式）の解答用紙のレイアウト見本
   - answer_sheet_layout_*.json  OCR 用の座標データ（マーカー・QR・解答欄の位置）
 """
@@ -296,7 +296,8 @@ def draw_answer_sheet(c: canvas.Canvas, ts: dict, trainee: dict, n_questions: in
         c.setFont(FONT, 10 if box >= 9 else 8.5)
         c.drawRightString((bx - 2.5) * mm, (by + box / 2 - 1.3) * mm, f"問{q}")
         draw_box(c, bx, by, box)
-        boxes.append({"question": q, "x": round(bx, 2), "y": round(by, 2), "w": box, "h": box})
+        boxes.append({"question": q, "x": round(bx, 2), "y": round(by, 2), "w": box, "h": box,
+                      "col_x": round(x0, 2), "cell_h": round(cell_h, 2)})
 
     # 列の区切り
     c.setStrokeColor(LIGHT)

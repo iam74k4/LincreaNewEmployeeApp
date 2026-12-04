@@ -1,0 +1,4161 @@
+{
+ "test_session": {
+  "id": "TS-SAMPLE-003",
+  "title": "IT パスポート 模擬テスト（見本）第3回",
+  "exam": "IP",
+  "date": "2026-12-10",
+  "time_limit_minutes": 25,
+  "note": "見本用のオリジナル問題です（IPA の過去問ではありません）。"
+ },
+ "questions": [
+  {
+   "no": 1,
+   "category": "ストラテジ",
+   "subcategory": "企業と法務",
+   "text": "プログラムの著作権に関する記述として、適切なものはどれか。",
+   "choices": [
+    "プログラムのアイデアやアルゴリズムも、著作権によって保護される。",
+    "著作権は、登録などの手続をしなくても、創作した時点で発生する。",
+    "業務で作成したプログラムの著作権は、常に作成した従業員個人に帰属する。",
+    "著作権の保護期間は、特許権と同じく出願日から 20 年である。"
+   ],
+   "answer": 2
+  },
+  {
+   "no": 2,
+   "category": "ストラテジ",
+   "subcategory": "企業と法務",
+   "text": "個人情報保護法における個人情報に該当するものはどれか。",
+   "choices": [
+    "店舗別に集計され、個人を識別できない売上データ",
+    "氏名を含まない商品ごとの在庫数",
+    "社員番号と氏名が記載された社員名簿",
+    "証券取引所で公開されている企業の株価"
+   ],
+   "answer": 3
+  },
+  {
+   "no": 3,
+   "category": "ストラテジ",
+   "subcategory": "経営戦略",
+   "text": "SWOT 分析において、自社の「弱み（Weakness）」に分類されるものはどれか。",
+   "choices": [
+    "自社の営業担当者が不足している。",
+    "競合他社が同じ市場に新規参入した。",
+    "対象とする市場の規模が拡大している。",
+    "業界に対する法規制が緩和された。"
+   ],
+   "answer": 1
+  },
+  {
+   "no": 4,
+   "category": "ストラテジ",
+   "subcategory": "経営戦略",
+   "text": "PPM（プロダクトポートフォリオマネジメント）において、市場成長率が高く、市場占有率が低い事業はどれに分類されるか。",
+   "choices": [
+    "花形",
+    "金のなる木",
+    "問題児",
+    "負け犬"
+   ],
+   "answer": 3
+  },
+  {
+   "no": 5,
+   "category": "ストラテジ",
+   "subcategory": "企業と法務",
+   "text": "売上高が 1,000 万円、売上原価が 600 万円、販売費及び一般管理費が 250 万円のとき、営業利益は何万円か。",
+   "choices": [
+    "150",
+    "250",
+    "400",
+    "750"
+   ],
+   "answer": 1
+  },
+  {
+   "no": 6,
+   "category": "ストラテジ",
+   "subcategory": "システム戦略",
+   "text": "既存の業務プロセスを根本的に見直し、抜本的に再設計する考え方はどれか。",
+   "choices": [
+    "CRM",
+    "ERP",
+    "SFA",
+    "BPR"
+   ],
+   "answer": 4
+  },
+  {
+   "no": 7,
+   "category": "ストラテジ",
+   "subcategory": "経営戦略",
+   "text": "マーケティングミックスの 4P に含まれないものはどれか。",
+   "choices": [
+    "Product",
+    "Price",
+    "Place",
+    "Profit"
+   ],
+   "answer": 4
+  },
+  {
+   "no": 8,
+   "category": "マネジメント",
+   "subcategory": "プロジェクトマネジメント",
+   "text": "次の条件で作業を行うとき、全ての作業が完了するまでの最短の日数は何日か。\n・作業 A（3 日）の完了後に作業 B（4 日）を開始する。\n・作業 C（5 日）は作業 A と同時に開始できる。\n・作業 D（2 日）は作業 B と作業 C の両方が完了してから開始する。",
+   "choices": [
+    "7",
+    "9",
+    "11",
+    "14"
+   ],
+   "answer": 2
+  },
+  {
+   "no": 9,
+   "category": "マネジメント",
+   "subcategory": "開発技術",
+   "text": "ウォーターフォールモデルの特徴として、適切なものはどれか。",
+   "choices": [
+    "要件定義から設計、実装、テストへと工程を順に進め、原則として前の工程には戻らない。",
+    "短い期間で設計、実装、テストを繰り返し、動くソフトウェアを段階的に増やしていく。",
+    "早い段階で試作品を作り、利用者に評価してもらいながら要件を固めていく。",
+    "2 人の開発者が 1 台のコンピュータを使い、共同でプログラムを作成する。"
+   ],
+   "answer": 1
+  },
+  {
+   "no": 10,
+   "category": "マネジメント",
+   "subcategory": "サービスマネジメント",
+   "text": "SLA（Service Level Agreement）の説明として、適切なものはどれか。",
+   "choices": [
+    "ソフトウェアの利用者に対して、使用条件を許諾する契約",
+    "取引で知り得た相手の秘密情報を、第三者に漏らさないことを約束する契約",
+    "サービスの提供者と利用者の間で、サービスの品質の水準を合意したもの",
+    "システム開発の作業範囲と成果物を定めて、外部に委託する契約"
+   ],
+   "answer": 3
+  },
+  {
+   "no": 11,
+   "category": "マネジメント",
+   "subcategory": "サービスマネジメント",
+   "text": "IT サービスマネジメントにおけるインシデント管理の目的として、適切なものはどれか。",
+   "choices": [
+    "インシデントの根本原因を特定し、再発を防止する。",
+    "中断したサービスを、できるだけ迅速に通常の状態へ回復させる。",
+    "システムへの変更を、承認された手順に従って管理する。",
+    "サービスを構成する機器やソフトウェアの情報を正確に維持する。"
+   ],
+   "answer": 2
+  },
+  {
+   "no": 12,
+   "category": "テクノロジ",
+   "subcategory": "基礎理論",
+   "text": "2 進数の 1011 を 10 進数で表したものはどれか。",
+   "choices": [
+    "9",
+    "10",
+    "11",
+    "13"
+   ],
+   "answer": 3
+  },
+  {
+   "no": 13,
+   "category": "テクノロジ",
+   "subcategory": "基礎理論",
+   "text": "8 ビットで表現できる値は何通りか。",
+   "choices": [
+    "8",
+    "64",
+    "128",
+    "256"
+   ],
+   "answer": 4
+  },
+  {
+   "no": 14,
+   "category": "テクノロジ",
+   "subcategory": "コンピュータシステム",
+   "text": "キャッシュメモリを設ける目的として、適切なものはどれか。",
+   "choices": [
+    "CPU と主記憶装置の処理速度の差を埋め、処理を高速化する。",
+    "電源を切っても、データを長期間保存できるようにする。",
+    "主記憶装置の容量を見かけ上大きくし、大きなプログラムを実行できるようにする。",
+    "複数のハードディスクにデータを分散し、障害に備える。"
+   ],
+   "answer": 1
+  },
+  {
+   "no": 15,
+   "category": "テクノロジ",
+   "subcategory": "コンピュータシステム",
+   "text": "オープンソースソフトウェア（OSS）に該当するものはどれか。",
+   "choices": [
+    "Microsoft Windows",
+    "Microsoft Excel",
+    "Adobe Photoshop",
+    "Linux"
+   ],
+   "answer": 4
+  },
+  {
+   "no": 16,
+   "category": "テクノロジ",
+   "subcategory": "技術要素",
+   "text": "ドメイン名と IP アドレスを対応付ける仕組みはどれか。",
+   "choices": [
+    "DHCP",
+    "DNS",
+    "NAT",
+    "SMTP"
+   ],
+   "answer": 2
+  },
+  {
+   "no": 17,
+   "category": "テクノロジ",
+   "subcategory": "技術要素",
+   "text": "実在する企業を装った電子メールで偽の Web サイトへ誘導し、ID やパスワードを入力させて盗み取る攻撃はどれか。",
+   "choices": [
+    "フィッシング",
+    "DoS 攻撃",
+    "ブルートフォース攻撃",
+    "SQL インジェクション"
+   ],
+   "answer": 1
+  },
+  {
+   "no": 18,
+   "category": "テクノロジ",
+   "subcategory": "技術要素",
+   "text": "公開鍵暗号方式を用いて、送信者が受信者だけに読めるようにデータを暗号化して送るとき、暗号化に使う鍵はどれか。",
+   "choices": [
+    "送信者の公開鍵",
+    "送信者の秘密鍵",
+    "受信者の公開鍵",
+    "受信者の秘密鍵"
+   ],
+   "answer": 3
+  },
+  {
+   "no": 19,
+   "category": "テクノロジ",
+   "subcategory": "技術要素",
+   "text": "関係データベースにおける主キーの説明として、適切なものはどれか。",
+   "choices": [
+    "他の表の列を参照し、表同士を関連付けるための列",
+    "表の中の行を一意に識別するための列",
+    "検索を高速にするために作成する索引",
+    "表の中で最初に定義された列"
+   ],
+   "answer": 2
+  },
+  {
+   "no": 20,
+   "category": "テクノロジ",
+   "subcategory": "技術要素",
+   "text": "情報セキュリティの 3 要素（機密性・完全性・可用性）に含まれないものはどれか。",
+   "choices": [
+    "機密性",
+    "完全性",
+    "可用性",
+    "否認防止"
+   ],
+   "answer": 4
+  }
+ ],
+ "trainees": [
+  {
+   "id": "TR-0001",
+   "name": "見本 太郎",
+   "employee_no": "2026001",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0002",
+   "name": "見本 花子",
+   "employee_no": "2026002",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0003",
+   "name": "青木 翔",
+   "employee_no": "2026003",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0004",
+   "name": "石川 美咲",
+   "employee_no": "2026004",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0005",
+   "name": "上田 拓海",
+   "employee_no": "2026005",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0006",
+   "name": "遠藤 結衣",
+   "employee_no": "2026006",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0007",
+   "name": "小川 大輝",
+   "employee_no": "2026007",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0008",
+   "name": "加藤 葵",
+   "employee_no": "2026008",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0009",
+   "name": "木村 蓮",
+   "employee_no": "2026009",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0010",
+   "name": "小林 陽菜",
+   "employee_no": "2026010",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0011",
+   "name": "佐藤 悠真",
+   "employee_no": "2026011",
+   "cohort": "2026年度入社"
+  },
+  {
+   "id": "TR-0012",
+   "name": "鈴木 さくら",
+   "employee_no": "2026012",
+   "cohort": "2026年度入社"
+  }
+ ],
+ "scan_batch": {
+  "file": "scan/scanned_batch.pdf",
+  "pages": 12,
+  "log": [
+   {
+    "page": 1,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0011",
+    "trainee_id": "TR-0011"
+   },
+   {
+    "page": 2,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0002",
+    "trainee_id": "TR-0002"
+   },
+   {
+    "page": 3,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0006",
+    "trainee_id": "TR-0006"
+   },
+   {
+    "page": 4,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0012",
+    "trainee_id": "TR-0012"
+   },
+   {
+    "page": 5,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0004",
+    "trainee_id": "TR-0004"
+   },
+   {
+    "page": 6,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0010",
+    "trainee_id": "TR-0010"
+   },
+   {
+    "page": 7,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0001",
+    "trainee_id": "TR-0001"
+   },
+   {
+    "page": 8,
+    "status": "ok",
+    "rotated180": true,
+    "sheet_id": "TS-SAMPLE-003-TR-0007",
+    "trainee_id": "TR-0007"
+   },
+   {
+    "page": 9,
+    "status": "ok",
+    "rotated180": true,
+    "sheet_id": "TS-SAMPLE-003-TR-0003",
+    "trainee_id": "TR-0003"
+   },
+   {
+    "page": 10,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0008",
+    "trainee_id": "TR-0008"
+   },
+   {
+    "page": 11,
+    "status": "ok",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0005",
+    "trainee_id": "TR-0005"
+   },
+   {
+    "page": 12,
+    "status": "duplicate",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0010",
+    "trainee_id": "TR-0010",
+    "duplicate_of_page": 6
+   }
+  ],
+  "recognized": 11,
+  "absent": [
+   "TR-0009"
+  ],
+  "duplicates": [
+   {
+    "page": 12,
+    "status": "duplicate",
+    "rotated180": false,
+    "sheet_id": "TS-SAMPLE-003-TR-0010",
+    "trainee_id": "TR-0010",
+    "duplicate_of_page": 6
+   }
+  ],
+  "unreadable": [],
+  "rotated180": 2
+ },
+ "ocr_check": {
+  "cells": 220,
+  "misread": 0,
+  "low_confidence": 1
+ },
+ "history": {
+  "TR-0001": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.53,
+    "マネジメント": 0.05,
+    "テクノロジ": 0.68
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.53,
+    "マネジメント": 0.25,
+    "テクノロジ": 0.87
+   }
+  ],
+  "TR-0002": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.76,
+    "マネジメント": 0.79,
+    "テクノロジ": 0.58
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.75,
+    "マネジメント": 0.95,
+    "テクノロジ": 0.49
+   }
+  ],
+  "TR-0003": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.34,
+    "マネジメント": 0.41,
+    "テクノロジ": 0.39
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.38,
+    "マネジメント": 0.52,
+    "テクノロジ": 0.35
+   }
+  ],
+  "TR-0004": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.76,
+    "マネジメント": 0.75,
+    "テクノロジ": 0.69
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.86,
+    "マネジメント": 0.74,
+    "テクノロジ": 0.84
+   }
+  ],
+  "TR-0005": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.22,
+    "マネジメント": 0.33,
+    "テクノロジ": 0.56
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.27,
+    "マネジメント": 0.41,
+    "テクノロジ": 0.69
+   }
+  ],
+  "TR-0006": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.62,
+    "マネジメント": 0.59,
+    "テクノロジ": 0.54
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.67,
+    "マネジメント": 0.6,
+    "テクノロジ": 0.49
+   }
+  ],
+  "TR-0007": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.42,
+    "マネジメント": 0.17,
+    "テクノロジ": 0.36
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.45,
+    "マネジメント": 0.25,
+    "テクノロジ": 0.33
+   }
+  ],
+  "TR-0008": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.68,
+    "マネジメント": 0.63,
+    "テクノロジ": 0.69
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.71,
+    "マネジメント": 0.67,
+    "テクノロジ": 0.83
+   }
+  ],
+  "TR-0009": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.54,
+    "マネジメント": 0.48,
+    "テクノロジ": 0.41
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.46,
+    "マネジメント": 0.6,
+    "テクノロジ": 0.48
+   }
+  ],
+  "TR-0010": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.44,
+    "マネジメント": 0.77,
+    "テクノロジ": 0.57
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.61,
+    "マネジメント": 0.72,
+    "テクノロジ": 0.55
+   }
+  ],
+  "TR-0011": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.4,
+    "マネジメント": 0.42,
+    "テクノロジ": 0.71
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.52,
+    "マネジメント": 0.51,
+    "テクノロジ": 0.74
+   }
+  ],
+  "TR-0012": [
+   {
+    "session": "第1回",
+    "ストラテジ": 0.78,
+    "マネジメント": 0.38,
+    "テクノロジ": 0.38
+   },
+   {
+    "session": "第2回",
+    "ストラテジ": 0.83,
+    "マネジメント": 0.58,
+    "テクノロジ": 0.43
+   }
+  ]
+ },
+ "sheets": [
+  {
+   "trainee_id": "TR-0001",
+   "sheet_id": "TS-SAMPLE-003-TR-0001",
+   "scan_page": 7,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0001.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.857,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "3",
+     "confidence": 0.885,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 2,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.976,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.884,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.981,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 5,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.973,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.979,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 7,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.971,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 8,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.89,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 9,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "2",
+     "confidence": 0.865,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 10,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.873,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 11,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.864,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.959,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 13,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "2",
+     "confidence": 0.864,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "4",
+     "confidence": 0.989,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 15,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.889,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.948,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "3",
+     "confidence": 0.896,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.863,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.98,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 14,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 6,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 0,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 8,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 3,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 5,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0002",
+   "sheet_id": "TS-SAMPLE-003-TR-0002",
+   "scan_page": 2,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0002.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.889,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "3",
+     "confidence": 0.891,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 2,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.998,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.908,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.975,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 5,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.979,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.955,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 7,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.902,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.998,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 9,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "3",
+     "confidence": 0.918,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.924,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.894,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "1",
+     "confidence": 0.983,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 13,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "1",
+     "confidence": 0.981,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 14,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "4",
+     "confidence": 0.958,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 15,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.903,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.976,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.985,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 18,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.887,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.989,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 18,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 7,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 4,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 7,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 3,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 3,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 4,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0003",
+   "sheet_id": "TS-SAMPLE-003-TR-0003",
+   "scan_page": 9,
+   "rotated180": true,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0003.jpg",
+   "answers": [
+    {
+     "value": "3",
+     "confidence": 0.893,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 1,
+     "answer": 2,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "3",
+     "confidence": 0.888,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 2,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.902,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.896,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.973,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 5,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.965,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.896,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 7,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.9,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 8,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.974,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 9,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "3",
+     "confidence": 0.881,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.87,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.886,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.94,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 13,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "2",
+     "confidence": 0.886,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 15,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "4",
+     "confidence": 0.968,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 16,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.965,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.92,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 18,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.88,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.965,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 20,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 12,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 5,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 3,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 4,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 2,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0004",
+   "sheet_id": "TS-SAMPLE-003-TR-0004",
+   "scan_page": 5,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0004.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.893,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "3",
+     "confidence": 0.918,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 2,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.953,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.897,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.935,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 5,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.972,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.951,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 7,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.865,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.857,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 9,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "2",
+     "confidence": 0.869,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 10,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.869,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.89,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.978,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 13,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "1",
+     "confidence": 0.983,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 14,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 15,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.851,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.926,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "3",
+     "confidence": 0.86,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.858,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.948,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 17,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 7,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 2,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 8,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 3,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 3,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 5,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0005",
+   "sheet_id": "TS-SAMPLE-003-TR-0005",
+   "scan_page": 11,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0005.jpg",
+   "answers": [
+    {
+     "value": "3",
+     "confidence": 0.909,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 1,
+     "answer": 2,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.953,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 2,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.978,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.909,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.872,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 5,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 6,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.89,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 7,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.891,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.972,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 9,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "1",
+     "confidence": 0.942,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 10,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.893,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "複数",
+     "confidence": 0.55,
+     "kind": "multiple",
+     "method": "low_confidence",
+     "written": "23",
+     "q": 12,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "1",
+     "confidence": 0.969,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 13,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "1",
+     "confidence": 0.978,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 14,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "4",
+     "confidence": 0.951,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 15,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.887,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.977,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.885,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 18,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.867,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.969,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 11,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 2,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 3,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 6,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 0,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 4,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0006",
+   "sheet_id": "TS-SAMPLE-003-TR-0006",
+   "scan_page": 3,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0006.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.874,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "3",
+     "confidence": 0.895,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 2,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "2",
+     "confidence": 0.88,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 3,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.881,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.88,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 5,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.973,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 6,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.961,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 7,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.861,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.943,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 9,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "3",
+     "confidence": 0.882,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.896,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 11,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.953,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 12,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.942,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 13,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "1",
+     "confidence": 0.936,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 15,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.893,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.858,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 17,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.949,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 18,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.882,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.867,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 20,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 10,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 4,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 3,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 3,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 2,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0007",
+   "sheet_id": "TS-SAMPLE-003-TR-0007",
+   "scan_page": 8,
+   "rotated180": true,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0007.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.867,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "3",
+     "confidence": 0.884,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 2,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.951,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 3,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.894,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.964,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 5,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.958,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.942,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 7,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.913,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 8,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.892,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 9,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "3",
+     "confidence": 0.89,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.877,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.873,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 12,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "3",
+     "confidence": 0.88,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 13,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "3",
+     "confidence": 0.897,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "1",
+     "confidence": 0.947,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 15,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "4",
+     "confidence": 0.954,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 16,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.949,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.866,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 18,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.958,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 19,
+     "answer": 2,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.975,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 8,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 4,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 2,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 2,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 1,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 2,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0008",
+   "sheet_id": "TS-SAMPLE-003-TR-0008",
+   "scan_page": 10,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0008.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.896,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "2",
+     "confidence": 0.883,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 2,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.993,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.898,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 4,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.973,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 5,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.971,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.97,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 7,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.862,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.984,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 9,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "1",
+     "confidence": 0.991,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 10,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.889,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "4",
+     "confidence": 0.961,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 12,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.963,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 13,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.959,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "3",
+     "confidence": 0.893,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 15,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.89,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.988,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "3",
+     "confidence": 0.888,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.898,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.94,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 14,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 5,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 3,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 6,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 5,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0010",
+   "sheet_id": "TS-SAMPLE-003-TR-0010",
+   "scan_page": 6,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0010.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.867,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.966,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 2,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.971,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "3",
+     "confidence": 0.89,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 4,
+     "answer": 3,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.983,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 5,
+     "answer": 1,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "2",
+     "confidence": 0.86,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 6,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 7,
+     "answer": 4,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.856,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.964,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 9,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "3",
+     "confidence": 0.855,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.883,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.871,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "1",
+     "confidence": 0.934,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 13,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.957,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "1",
+     "confidence": 0.964,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 15,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.87,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.973,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 17,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "3",
+     "confidence": 0.889,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.852,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "3",
+     "confidence": 0.88,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 20,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 11,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 3,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 4,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 4,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 1,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 3,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0011",
+   "sheet_id": "TS-SAMPLE-003-TR-0011",
+   "scan_page": 1,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0011.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.903,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.948,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 2,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.985,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.888,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 4,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.97,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 5,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.962,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.965,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 7,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.887,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "1",
+     "confidence": 0.953,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 9,
+     "answer": 1,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "3",
+     "confidence": 0.875,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 10,
+     "answer": 3,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 11,
+     "answer": 2,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "3",
+     "confidence": 0.895,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 12,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.972,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 13,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "4",
+     "confidence": 0.947,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "4",
+     "confidence": 0.972,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 15,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.926,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.982,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.975,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 18,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.891,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.972,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 15,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 5,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 3,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 7,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 2,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 4,
+     "total": 5
+    }
+   ]
+  },
+  {
+   "trainee_id": "TR-0012",
+   "sheet_id": "TS-SAMPLE-003-TR-0012",
+   "scan_page": 4,
+   "rotated180": false,
+   "image": "scan/rectified/TS-SAMPLE-003-TR-0012.jpg",
+   "answers": [
+    {
+     "value": "2",
+     "confidence": 0.857,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 1,
+     "answer": 2,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.918,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 2,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "1",
+     "confidence": 0.989,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 3,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.916,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 4,
+     "answer": 3,
+     "correct": false,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "1",
+     "confidence": 0.959,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 5,
+     "answer": 1,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "企業と法務"
+    },
+    {
+     "value": "4",
+     "confidence": 0.97,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 6,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "システム戦略"
+    },
+    {
+     "value": "4",
+     "confidence": 0.953,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 7,
+     "answer": 4,
+     "correct": true,
+     "category": "ストラテジ",
+     "subcategory": "経営戦略"
+    },
+    {
+     "value": "2",
+     "confidence": 0.87,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 8,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.87,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 9,
+     "answer": 1,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "開発技術"
+    },
+    {
+     "value": "4",
+     "confidence": 0.97,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 10,
+     "answer": 3,
+     "correct": false,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.888,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 11,
+     "answer": 2,
+     "correct": true,
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント"
+    },
+    {
+     "value": "2",
+     "confidence": 0.881,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 12,
+     "answer": 3,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "2",
+     "confidence": 0.868,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 13,
+     "answer": 4,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "基礎理論"
+    },
+    {
+     "value": "",
+     "confidence": 0.99,
+     "kind": "blank",
+     "method": "auto",
+     "written": "",
+     "q": 14,
+     "answer": 1,
+     "correct": false,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "4",
+     "confidence": 0.963,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 15,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム"
+    },
+    {
+     "value": "2",
+     "confidence": 0.869,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 16,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "1",
+     "confidence": 0.932,
+     "kind": "digit",
+     "method": "auto",
+     "written": "1",
+     "q": 17,
+     "answer": 1,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "3",
+     "confidence": 0.865,
+     "kind": "digit",
+     "method": "auto",
+     "written": "3",
+     "q": 18,
+     "answer": 3,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "2",
+     "confidence": 0.873,
+     "kind": "digit",
+     "method": "auto",
+     "written": "2",
+     "q": 19,
+     "answer": 2,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    },
+    {
+     "value": "4",
+     "confidence": 0.97,
+     "kind": "digit",
+     "method": "auto",
+     "written": "4",
+     "q": 20,
+     "answer": 4,
+     "correct": true,
+     "category": "テクノロジ",
+     "subcategory": "技術要素"
+    }
+   ],
+   "score": 13,
+   "n": 20,
+   "by_category": {
+    "ストラテジ": {
+     "correct": 5,
+     "total": 7
+    },
+    "マネジメント": {
+     "correct": 2,
+     "total": 4
+    },
+    "テクノロジ": {
+     "correct": 6,
+     "total": 9
+    }
+   },
+   "by_subcategory": [
+    {
+     "category": "ストラテジ",
+     "subcategory": "企業と法務",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "経営戦略",
+     "correct": 2,
+     "total": 3
+    },
+    {
+     "category": "ストラテジ",
+     "subcategory": "システム戦略",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "プロジェクトマネジメント",
+     "correct": 1,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "開発技術",
+     "correct": 0,
+     "total": 1
+    },
+    {
+     "category": "マネジメント",
+     "subcategory": "サービスマネジメント",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "基礎理論",
+     "correct": 0,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "コンピュータシステム",
+     "correct": 1,
+     "total": 2
+    },
+    {
+     "category": "テクノロジ",
+     "subcategory": "技術要素",
+     "correct": 5,
+     "total": 5
+    }
+   ]
+  }
+ ]
+}
