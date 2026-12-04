@@ -1,0 +1,40 @@
+"""設定（監視フォルダ・バックアップ先など）。DB の setting に JSON で持つ。"""
+
+from __future__ import annotations
+
+from ..db import Setting
+from .context import Context
+
+DEFAULTS = {
+    "watch_folder": "",        # 複合機の「スキャン to フォルダ」の保存先
+    "backup_folder": "",       # 毎日のバックアップ先（社内ファイルサーバーなど）
+    "backup_keep": 30,         # バックアップの世代
+    "scheme": "new",           # 画面の既定の分野の体系
+    "accept_kana": True,       # 解答欄のカタカナ（ア〜エ）を数字として採点する（F-306a）
+    "time_limit": 0,           # 既定の制限時間（分。0 は書かない）
+}
+
+
+def get_all(ctx: Context) -> dict:
+    with ctx.db.session() as s:
+        stored = {r.key: r.value.get("v") for r in s.query(Setting).all()}
+    return {**DEFAULTS, **{k: v for k, v in stored.items() if k in DEFAULTS}}
+
+
+def get(ctx: Context, key: str):
+    return get_all(ctx)[key]
+
+
+def update(ctx: Context, values: dict) -> dict:
+    unknown = set(values) - set(DEFAULTS)
+    if unknown:
+        raise KeyError(f"不明な設定: {', '.join(sorted(unknown))}")
+    with ctx.db.session() as s:
+        for k, v in values.items():
+            row = s.get(Setting, k)
+            if row:
+                row.value = {"v": v}
+            else:
+                s.add(Setting(key=k, value={"v": v}))
+        ctx.audit(s, "settings", "app", **values)
+    return get_all(ctx)

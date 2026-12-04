@@ -1,8 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "past-exam-trainer"
 version = "0.1.0"
 description = "新入社員向け 過去問テスト採点（研修担当者向け Windows アプリ）"
 requires-python = ">=3.11"
+dependencies = [
+  "pywebview>=5",          # 画面（Windows は WebView2）
+  "SQLAlchemy>=2.0",
+  "alembic>=1.13",         # DB の更新（起動時に自動・更新前にバックアップ）
+  "watchdog>=4",           # 監視フォルダ
+  "reportlab>=4",          # 冊子・解答用紙・採点済み答案の PDF
+  "pypdf>=4",              # IPA の PDF の切り出し・重ね合わせ
+  "pypdfium2>=4",          # PDF を画像に（取込）
+  "opencv-python-headless>=4.8",
+  "numpy>=1.26",
+  "Pillow>=10",
+  "zxing-cpp>=2.2",        # QR の読取
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+build = ["pyinstaller>=6"]
+
+[project.scripts]
+examapp = "examapp.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["examapp*", "examcore*"]
+
+[tool.setuptools.package-data]
+examapp = ["ui/*", "migrations/*.py", "migrations/*.mako", "migrations/versions/*.py", "assets/fonts/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]

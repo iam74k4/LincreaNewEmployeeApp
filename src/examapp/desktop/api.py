@@ -1,0 +1,259 @@
+"""画面（JS）から呼ぶ関数の一覧。画面はこの関数だけを使う（コアは画面のことを知らない）。
+
+戻り値は {"ok": true, "data": ...} か {"ok": false, "error": "担当者に見せる文"}。
+pywebview（js_api）でも、開発用の HTTP サーバーでも、同じ Api をそのまま使う。
+"""
+
+from __future__ import annotations
+
+import base64
+import functools
+import inspect
+import logging
+import tempfile
+import threading
+import time
+from pathlib import Path
+from typing import Protocol
+
+from .. import APP_NAME, __version__
+from ..services import backup, bank, results, roster, scanning, sessions, settings
+from ..services.context import Context, UserError
+
+log = logging.getLogger("examapp.api")
+
+
+class Shell(Protocol):
+    """外枠（Windows アプリ・開発用サーバー）ごとに違う処理。"""
+    native: bool
+
+    def open_document(self, path: Path) -> dict: ...
+    def pick_files(self) -> list[str]: ...
+    def pick_folder(self) -> str | None: ...
+
+
+def _wrap(fn):
+    @functools.wraps(fn)
+    def inner(*a, **kw):
+        try:
+            return {"ok": True, "data": fn(*a, **kw)}
+        except UserError as e:
+            return {"ok": False, "error": str(e)}
+        except Exception as e:  # noqa: BLE001
+            log.exception("API %s", fn.__name__)
+            return {"ok": False, "error": f"予期しないエラーです（{type(e).__name__}）。診断情報を書き出して担当窓口に渡してください。"}
+    inner._api = True
+    return inner
+
+
+class Api:
+    def __init__(self, ctx: Context, shell: Shell):
+        self._ctx, self._shell = ctx, shell
+        self._progress = {"running": False, "done": 0, "total": 0, "file": ""}
+        self._events: list[dict] = []
+        self._ev_lock = threading.Lock()
+
+    # --- 共通 ---
+    def _emit(self, kind: str, **data) -> None:
+        with self._ev_lock:
+            self._events.append({"seq": len(self._events) + 1, "kind": kind, "at": time.time(), **data})
+
+    @_wrap
+    def events(self, since: int = 0):
+        with self._ev_lock:
+            return [e for e in self._events if e["seq"] > since]
+
+    @_wrap
+    def bootstrap(self):
+        c = self._ctx
+        return {"app": APP_NAME, "version": __version__, "native": self._shell.native, "settings": settings.get_all(c),
+                "schemes": bank.schemes(c), "stats": bank.stats(c), "issues": len(scanning.issues(c)),
+                "trainees": len(roster.list_trainees(c, active_only=True)), "home": str(c.paths.home),
+                "last_backup": backup.last_backup(c)}
+
+    # --- テスト回 ---
+    @_wrap
+    def sessions(self):
+        out = sessions.list_sessions(self._ctx)
+        scheme = settings.get(self._ctx, "scheme")
+        for s in out:  # 一覧の平均正答率（取り込んだ回だけ）
+            s["average"] = results.session_results(self._ctx, s["id"], scheme)["average"].get("total") if s["scanned"] else None
+        return out
+
+    @_wrap
+    def session(self, sid: str):
+        return sessions.session_info(self._ctx, sid)
+
+    @_wrap
+    def plan(self, form: dict):
+        return sessions.plan(self._ctx, form)
+
+    @_wrap
+    def create_session(self, form: dict):
+        return sessions.create(self._ctx, form)
+
+    @_wrap
+    def cancel_session(self, sid: str):
+        return sessions.cancel(self._ctx, sid)
+
+    @_wrap
+    def reprint_sheet(self, sid: str, trainee_id: str):
+        return self._shell.open_document(self._ctx.paths.abs(sessions.sheet_for(self._ctx, sid, trainee_id)))
+
+    @_wrap
+    def open_document(self, rel: str):
+        return self._shell.open_document(results.document_path(self._ctx, rel))
+
+    # --- 結果 ---
+    @_wrap
+    def results(self, sid: str, scheme: str):
+        return results.session_results(self._ctx, sid, scheme)
+
+    @_wrap
+    def sheet(self, sheet_id: str, scheme: str):
+        return results.sheet_detail(self._ctx, sheet_id, scheme)
+
+    @_wrap
+    def correct(self, sheet_id: str, q: int, value: str):
+        return results.correct(self._ctx, sheet_id, q, value)
+
+    @_wrap
+    def print_graded(self, sid: str, scheme: str, trainee_ids: list | None = None):
+        return self._shell.open_document(self._ctx.paths.abs(results.graded_pdf(self._ctx, sid, scheme, trainee_ids)))
+
+    @_wrap
+    def analysis(self, sid: str, scheme: str):
+        return results.analysis(self._ctx, sid, scheme)
+
+    # --- 取込 ---
+    def _ingest(self, paths: list[str], source: str = "manual") -> list[dict]:
+        out = []
+        self._progress = {"running": True, "done": 0, "total": 0, "file": ""}
+        try:
+            for p in paths:
+                self._progress["file"] = Path(p).name
+
+                def prog(i, n):
+                    self._progress.update(done=i, total=n)
+                out.append(scanning.ingest(self._ctx, p, source=source, progress=prog))
+        finally:
+            self._progress = {**self._progress, "running": False}
+        for r in out if source == "watch" else []:  # 画面から取り込んだものは、画面がその場で結果を出す
+            self._emit("scan", batch=r["batch"], file=r["file"], ok=r["ok"], issues=r["duplicate"] + r["unreadable"] + r["unknown"])
+        return out
+
+    def ingest_from_watch(self, path: str) -> list[dict]:
+        """監視フォルダから（画面を通さず）取り込む。"""
+        return self._ingest([path], source="watch")
+
+    @_wrap
+    def scan_pick(self):
+        paths = self._shell.pick_files()
+        return self._ingest(paths) if paths else []
+
+    @_wrap
+    def scan_upload(self, name: str, data_b64: str):
+        suffix = Path(name).suffix.lower()
+        if suffix not in scanning.SUPPORTED:
+            raise UserError("PDF か画像（JPEG・PNG・TIFF）を選んでください")
+        # 取込の記録と画面に元のファイル名が残るよう、一時フォルダに同じ名前で置く
+        folder = Path(tempfile.mkdtemp(dir=self._ctx.paths.dir("inbox"), prefix="upload-"))
+        tmp = folder / (Path(name).name or f"upload{suffix}")
+        tmp.write_bytes(base64.b64decode(data_b64))
+        try:
+            return self._ingest([str(tmp)])
+        finally:
+            tmp.unlink(missing_ok=True)
+            folder.rmdir()
+
+    @_wrap
+    def scan_progress(self):
+        return self._progress
+
+    @_wrap
+    def scan_issues(self):
+        return scanning.issues(self._ctx)
+
+    @_wrap
+    def scan_batches(self):
+        return scanning.batches(self._ctx)
+
+    @_wrap
+    def scan_assignable(self, sid: str):
+        return scanning.assignable(self._ctx, sid)
+
+    @_wrap
+    def scan_assignable_all(self):
+        return scanning.assignable_all(self._ctx)
+
+    @_wrap
+    def scan_assign(self, page_id: int, sheet_id: str):
+        return scanning.assign_page(self._ctx, page_id, sheet_id)
+
+    @_wrap
+    def scan_discard(self, page_id: int):
+        return scanning.discard_page(self._ctx, page_id)
+
+    @_wrap
+    def scan_replace(self, page_id: int):
+        return scanning.replace_with_duplicate(self._ctx, page_id)
+
+    @_wrap
+    def image(self, rel: str):
+        return results._data_url(self._ctx, rel)
+
+    # --- 名簿 ---
+    @_wrap
+    def trainees(self):
+        return roster.list_trainees(self._ctx)
+
+    @_wrap
+    def add_trainee(self, name: str, employee_no: str, cohort: str = ""):
+        return roster.add(self._ctx, name, employee_no, cohort)
+
+    @_wrap
+    def update_trainee(self, trainee_id: str, fields: dict):
+        return roster.update(self._ctx, trainee_id, **fields)
+
+    @_wrap
+    def import_roster(self, data_b64: str):
+        return roster.import_csv(self._ctx, roster.decode(base64.b64decode(data_b64)))
+
+    # --- 問題 ---
+    @_wrap
+    def questions(self, filters: dict):
+        f = {k: v for k, v in (filters or {}).items() if k in ("exam", "year", "scheme_key", "category", "text", "limit", "offset") and v not in ("", None)}
+        return bank.list_questions(self._ctx, **f)
+
+    @_wrap
+    def question(self, qid: str):
+        return bank.get_question(self._ctx, qid)
+
+    @_wrap
+    def set_answer(self, qid: str, answer: str):
+        return bank.set_answer(self._ctx, qid, answer)
+
+    @_wrap
+    def set_category(self, qid: str, scheme: str, category: str):
+        return bank.set_category(self._ctx, qid, scheme, category)
+
+    @_wrap
+    def bank_stats(self):
+        return bank.stats(self._ctx)
+
+    # --- 設定・保守 ---
+    @_wrap
+    def update_settings(self, values: dict):
+        return settings.update(self._ctx, values)
+
+    @_wrap
+    def pick_folder(self):
+        return self._shell.pick_folder()
+
+    @_wrap
+    def backup_now(self):
+        return backup.backup_now(self._ctx)
+
+
+def api_methods(api: Api) -> dict:
+    return {n: getattr(api, n) for n, f in inspect.getmembers(type(api), inspect.isfunction) if getattr(f, "_api", False)}

@@ -10,6 +10,33 @@
 - 運用: 研修担当者がテスト回を作成して印刷 → 新人が紙で解く → 回収した解答用紙をまとめてスキャン → 丸つけ済み答案と個人成績表を印刷して返却
 - 出題: IT パスポートと基本情報（科目A）の問題を混ぜて出すのが既定。IT パスポートのみ・基本情報のみ、年度を指定した出題もできる
 
+## 本番のアプリ（`src/examapp`）
+
+Windows のスタンドアロンアプリ（pywebview ＋ Python ＋ SQLite）。画面は `src/examapp/ui`（モックの見た目を引き継ぐ）で、Python の `Api` を呼ぶ。
+
+```sh
+pip install -e ".[dev]"                                   # 依存（pyproject.toml）
+python -m examapp                                         # Windows のアプリとして起動
+python -m examapp --home ./demo --seed-demo               # 見本の名簿 12 名・問題 30 問を入れる
+python -m examapp --home ./demo --dev --port 8765         # 開発用: ブラウザで http://127.0.0.1:8765/ を開く
+```
+
+| パス | 内容 |
+|---|---|
+| `db/` | SQLite の表（SQLAlchemy）。起動時に Alembic で自動更新し、更新の前にバックアップを取る |
+| `services/` | 名簿（CSV 取込）・問題（両方の分野・正解の訂正）・テスト回（出題・冊子と解答用紙の PDF）・取込（QR で特定・二重・読めないページ）・結果（採点・修正・印刷・分析）・設定・バックアップ |
+| `sheets.py`・`recognize.py` | 解答用紙の配置と QR、スキャンの補正と読取（読取部分は差し替え可能。いまは字形の照合） |
+| `booklet.py`・`reports.py` | 問題冊子（IPA の PDF の問題はベクターのまま切り出して配置・各問に出典）、採点済み答案と個人成績表 |
+| `desktop/` | アプリの外枠: 二重起動の防止、監視フォルダ、毎日のバックアップ、開発用サーバー |
+
+- データは `%LOCALAPPDATA%\過去問テスト採点`（`--home` か環境変数 `EXAMAPP_HOME` で変更）。DB・スキャン原本・作成した PDF・ログ・バックアップが入る
+- 点数は保存せず、表示のたびに読取・修正・正解から計算する（正解の訂正や分野の体系の切り替えがすぐ反映される）
+- 読取・修正・操作の記録は追記のみ（誰がいつ何を直したかが残る）
+
+配布物は Windows で作る: `pip install ".[build]"` → `pyinstaller packaging/examapp.spec` → `iscc packaging/installer.iss`（Inno Setup）。日本語フォントは Windows の標準フォントを使う（`src/examapp/assets/fonts/ipaexg.ttf` を置くとそちらを優先）。
+
+まだないもの: IPA の PDF から問題を切り出して取り込む処理と、その年次更新の画面（いまは `tools/ipa_catalog.py` で回を探すところまで）、手書き数字の分類モデル。
+
 ## 見本とモック
 
 | パス | 内容 |
@@ -62,10 +89,10 @@ python3 tools/ipa_catalog.py page.html --base <ページの URL>   # 保存し�
 | `analytics.py` | 下限 30% 未満の分野、目安 60% の到達、同期の平均、弱い分野 |
 
 ```sh
-python3 -m pytest                  # Python のテスト（コア・見本ツールの回帰・年次更新）。通信なし
+python3 -m pytest                  # Python のテスト（コア・本番のアプリ・見本ツールの回帰・年次更新）。通信なし
 python3 -m pytest -m "not slow"    # スキャン PDF の読み直しを除く
 npm install && npx playwright install chromium   # 初回のみ
-npm run test:e2e                   # モックの画面テスト（主な操作・体系の切り替え・画面幅 360〜1440px）
+npm run test:e2e                   # 画面テスト（本番のアプリとモック。主な操作・体系の切り替え・画面幅 360〜1440px）
 ```
 
 | テスト | 確かめること |
@@ -73,4 +100,6 @@ npm run test:e2e                   # モックの画面テスト（主な操作�
 | `tests/python/test_answers.py` ほか `test_grading`・`test_allocation`・`test_selection`・`test_analytics` | コアの関数。要件 §7.2.2 の例（50 問・混合 6:4・現行 → IP 11・6・13、FE 4・3・13）、年度の偏りがないこと、同一問題グループを 1 回のテストで重複させないこと など |
 | `tests/python/test_scan_pipeline.py` | 見本の答案レイアウトの形、取込結果の点数がコアの採点と一致すること、スキャン PDF を読み直して同じ受講者・同じ向き・同じ読取値になること、白紙や別の用紙を読まないこと |
 | `tests/python/test_ipa_catalog.py` | 年次更新で IPA のページから回を見つける処理（保存した HTML の代わりの文字列で） |
-| `tests/e2e/*.test.cjs` | モックの画面。結果の点数が見本ツールの取込結果と同じこと、割り振りがコアと同じこと、ページのエラーがないこと |
+| `tests/python/test_app.py` | 本番のアプリを一時フォルダで通す: DB の作成と更新前のバックアップ、名簿 CSV（UTF-8・Shift_JIS）、問題の取込と手で直した分野の保持、出題（出題済みを除く・不足時・取り消し）、記入してスキャンした PDF の取込（全欄の読取・上下逆・二重・白紙・別の用紙・画像ファイル）、点数がコアの採点と一致、修正と正解の訂正で採点し直し、印刷物、バックアップと復元、二重起動の防止、監視フォルダ、開発用サーバー |
+| `tests/e2e/app.test.cjs` | 本番のアプリの画面（開発用サーバーを起動して）: 作成 → スキャン取込 → 二重・読めないページの対応 → 結果 → 答案の修正（数字キー）→ 分析 → 名簿・問題・設定、スマホ幅 |
+| `tests/e2e/*.test.cjs`（ほか） | モックの画面。結果の点数が見本ツールの取込結果と同じこと、割り振りがコアと同じこと、ページのエラーがないこと |
