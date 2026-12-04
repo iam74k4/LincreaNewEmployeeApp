@@ -1,8 +1,13 @@
 {
 const D = window.MOCK;
-const CATS = ["ストラテジ", "マネジメント", "テクノロジ"];
-const CV = { "ストラテジ": "var(--s1)", "マネジメント": "var(--s2)", "テクノロジ": "var(--s3)" };
-const DASH = { "ストラテジ": "", "マネジメント": "6 3", "テクノロジ": "2 3" };
+// 分野の体系: 現行（〜2026 年）と新制度（2027 年度〜・案）。全問題に両方の分野を付けておき、表示を切り替える
+const SCHEMES = {
+  new: { name: "新制度", cats: ["ビジネス", "テクノロジ", "セキュリティ・倫理"] },
+  cur: { name: "現行", cats: ["ストラテジ", "マネジメント", "テクノロジ"] },
+};
+let CATS = SCHEMES.new.cats;
+const CV = { "ストラテジ": "var(--s1)", "マネジメント": "var(--s2)", "テクノロジ": "var(--s3)", "ビジネス": "var(--s1)", "セキュリティ・倫理": "var(--s2)" };
+const DASH = { "ストラテジ": "", "マネジメント": "6 3", "テクノロジ": "2 3", "ビジネス": "", "セキュリティ・倫理": "6 3" };
 const EX = { IP: "ITパスポート", FE: "基本情報" };
 const EXAMS = ["IP", "FE"];
 const KANA = { 1: "ア", 2: "イ", 3: "ウ", 4: "エ" };
@@ -11,9 +16,27 @@ const XI = 0.24;  // × は中央を空けて四隅だけに描く（筆跡を�
 const YEARS = [2021, 2022, 2023, 2024, 2025];
 const APP = "過去問テスト採点";
 // 登録済み問題数（1 年度あたり・見本の値）と、出題時の分野の比率（既定）
-const BANKN = { IP: { "ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45 }, FE: { "ストラテジ": 12, "マネジメント": 9, "テクノロジ": 39 } };
-const CR = { IP: { "ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45 }, FE: { "ストラテジ": 20, "マネジメント": 15, "テクノロジ": 65 } };
-const BANK_TOTAL = Object.fromEntries(EXAMS.map(e => [e, CATS.reduce((s, c) => s + BANKN[e][c], 0) * YEARS.length]));
+// 1 年度あたりの登録問題数と、出題傾向の比率（新制度の比率は IPA の発表前の仮の値）
+const BANKN = {
+  cur: { IP: { "ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45 }, FE: { "ストラテジ": 12, "マネジメント": 9, "テクノロジ": 39 } },
+  new: { IP: { "ビジネス": 40, "テクノロジ": 35, "セキュリティ・倫理": 25 }, FE: { "ビジネス": 15, "テクノロジ": 30, "セキュリティ・倫理": 15 } },
+};
+const CR = {
+  cur: { IP: { "ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45 }, FE: { "ストラテジ": 20, "マネジメント": 15, "テクノロジ": 65 } },
+  new: { IP: { "ビジネス": 40, "テクノロジ": 35, "セキュリティ・倫理": 25 }, FE: { "ビジネス": 25, "テクノロジ": 50, "セキュリティ・倫理": 25 } },
+};
+const BANK_TOTAL = Object.fromEntries(EXAMS.map(e => [e, Object.values(BANKN.cur[e]).reduce((s, n) => s + n, 0) * YEARS.length]));
+// 新制度の分野（実際のアプリでは AI がシラバスに照らして付ける。見本は中分類と本文から決めた仮の値）
+const SEC = /セキュリティ|暗号|署名|装った|マルウェア|認証/;
+const newCat = q => (q.category === "テクノロジ" ? (SEC.test(q.subcategory + q.text) ? "セキュリティ・倫理" : "テクノロジ")
+  : q.subcategory === "企業と法務" && /著作権|個人情報|法/.test(q.text) ? "セキュリティ・倫理"
+  : q.subcategory === "開発技術" ? "テクノロジ" : "ビジネス");
+[...D.questions, ...D.bank].forEach(q => { q.cat2 = newCat(q); });
+const catOf = (q, k = state.scheme) => (k === "cur" ? q.category : q.cat2);
+const BK = () => BANKN[state.scheme], CRS = () => CR[state.scheme];
+// 出典（冊子の各問に印字する文字列）。見本の問題はオリジナルなので、出典は表示例
+const WAREKI = y => `令和${y - 2018}年度`;
+const srcOf = q => `${WAREKI(q.year)} ${q.exam === "IP" ? "ITパスポート試験" : "基本情報技術者試験 科目A"} 問${+q.id.split("-")[1]}`;
 const view = document.getElementById("view");
 const tip = document.getElementById("tip");
 const toastEl = document.getElementById("toast");
@@ -31,14 +54,16 @@ const corrections = [];
 const lab = v => (v === "" ? "無解答" : v);
 // 用語の説明は本文に書かず、ⓘ のツールチップに入れる
 const info = text => `<button type="button" class="info" data-tip="${esc(text)}" aria-label="説明: ${esc(text)}">i</button>`;
-const newForm = () => ({ name: "", nameEdited: false, date: "2027-01-14", scope: "mix", ratio: "6:4", ymode: "all", years: [2025], n: 20,
-  cmode: "trend", cw: { "ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45 } });
+const newForm = () => ({ name: "", nameEdited: false, date: "2027-01-14", scope: "mix", ratio: "6:4", ymode: "all", years: [2025], n: 50,
+  cmode: "trend", cw: { ...CRS().IP } });
 const state = {
   tid: null, q: null, sheetTab: "fix", sort: { key: "name", dir: 1 },
   scan: "idle", scanCase: "ok", dupReplace: false, assigned: "", shots: [],
   created: null, newSess: [], dataTab: "questions", qf: { exam: "", year: "", cat: "" },
-  ana: "第3回", anaTab: "people", order: "roster", f: newForm(),
+  ana: "第3回", anaTab: "people", order: "roster", scheme: "new",
 };
+state.f = newForm();
+const setScheme = k => { state.scheme = k; CATS = SCHEMES[k].cats; state.f.cw = { ...CRS().IP }; state.qf.cat = ""; if (!CATS.includes(state.sort.key)) state.sort = { key: "name", dir: 1 }; };
 
 /* ---------- 出題の計画（最大剰余で配分） ---------- */
 function alloc(n, weights) {
@@ -49,16 +74,25 @@ function alloc(n, weights) {
   raw.sort((a, b) => (b[1] % 1) - (a[1] % 1)).forEach(([k]) => { if (left > 0) { out[k]++; left--; } });
   return out;
 }
-const zero = () => { const o = {}; EXAMS.forEach(e => { o[e] = {}; YEARS.forEach(y => { o[e][y] = Object.fromEntries(CATS.map(c => [c, 0])); }); }); return o; };
+const zero = k => { const o = {}; EXAMS.forEach(e => { o[e] = {}; YEARS.forEach(y => { o[e][y] = Object.fromEntries(SCHEMES[k].cats.map(c => [c, 0])); }); }); return o; };
 // 年度に順番に割り振って記録する（見本用）
-const spread = (m, e, per, ys, k) => { let i = k; CATS.forEach(c => { for (let j = 0; j < per[c]; j++) m[e][ys[i++ % ys.length]][c]++; }); };
-const USED = zero(), RES = zero();
-D.questions.forEach(q => { USED[q.exam][q.year][q.category]++; });                                        // 第3回
-[[YEARS.slice(2), 1], [[2024], 2]].forEach(([ys, k]) => EXAMS.forEach(e => spread(USED, e, alloc(e === "IP" ? 12 : 8, CR[e]), ys, k)));  // 第1回・第2回
-EXAMS.forEach(e => spread(RES, e, alloc(e === "IP" ? 12 : 8, CR[e]), YEARS, 3));                           // 第4回（作成済み・未採点 → 予約）
+const spread = (m, e, per, ys, k) => { let i = k; Object.keys(per).forEach(c => { for (let j = 0; j < per[c]; j++) m[e][ys[i++ % ys.length]][c]++; }); };
+// 出題済み・予約の数は体系ごとに持つ（同じ問題を両方の体系で数える）
+const USED = { cur: zero("cur"), new: zero("new") }, RES = { cur: zero("cur"), new: zero("new") };
+Object.keys(SCHEMES).forEach(k => {
+  D.questions.forEach(q => { USED[k][q.exam][q.year][catOf(q, k)]++; });                                                  // 第3回
+  [[YEARS.slice(2), 1], [[2024], 2]].forEach(([ys, n]) => EXAMS.forEach(e => spread(USED[k], e, alloc(e === "IP" ? 12 : 8, CR[k][e]), ys, n)));  // 第1回・第2回
+  EXAMS.forEach(e => spread(RES[k], e, alloc(e === "IP" ? 12 : 8, CR[k][e]), YEARS, 3));                                // 第4回（作成済み・未採点 → 予約）
+});
+const U = () => USED[state.scheme], R = () => RES[state.scheme];
+// 過去の回の分野別平均（見本）。新制度の値は、現行の値から作った仮の値
+Object.values(D.history).forEach(h => h.forEach(x => {
+  x["ビジネス"] = (x["ストラテジ"] * 3 + x["マネジメント"] * 2) / 5;
+  x["セキュリティ・倫理"] = Math.max(0, (x["ストラテジ"] + x["テクノロジ"]) / 2 - 0.04);
+}));
 const examsOf = f => (f.scope === "mix" ? EXAMS : [f.scope]);
 const yearsOf = f => (f.ymode === "all" ? YEARS : f.years);
-const weightsOf = (f, e) => (f.cmode === "custom" ? f.cw : CR[e]);
+const weightsOf = (f, e) => (f.cmode === "custom" ? f.cw : CRS()[e]);
 const cwSum = f => CATS.reduce((s, c) => s + (+f.cw[c] || 0), 0);
 const cwOk = f => f.cmode !== "custom" || cwSum(f) === 100;
 function plan(f) {
@@ -66,7 +100,7 @@ function plan(f) {
   const en = f.scope === "mix" ? alloc(f.n, { IP: a, FE: b }) : { [f.scope]: f.n };
   const rows = ex.map(e => {
     const per = alloc(en[e], weightsOf(f, e));
-    const cats = Object.fromEntries(CATS.map(c => [c, { n: per[c], avail: yearsOf(f).reduce((s, y) => s + BANKN[e][c] - USED[e][y][c] - RES[e][y][c], 0) }]));
+    const cats = Object.fromEntries(CATS.map(c => [c, { n: per[c], avail: yearsOf(f).reduce((s, y) => s + BK()[e][c] - U()[e][y][c] - R()[e][y][c], 0) }]));
     return { e, cats, n: en[e] };
   });
   const can = rows.reduce((s, r) => s + CATS.reduce((t, c) => t + Math.min(r.cats[c].n, r.cats[c].avail), 0), 0);
@@ -86,9 +120,10 @@ function grade(s) {
   let score = 0;
   const rows = s.answers.map(a => {
     const q = Q[a.q], ok = a.value === String(q.answer);
-    byCat[q.category].t++; byEx[q.exam].t++;
-    if (ok) { byCat[q.category].c++; byEx[q.exam].c++; score++; }
-    return { ...a, ok, q: a.q, answer: q.answer, cat: q.category, sub: q.subcategory, exam: q.exam, year: q.year };
+    const cat = catOf(q);
+    byCat[cat].t++; byEx[q.exam].t++;
+    if (ok) { byCat[cat].c++; byEx[q.exam].c++; score++; }
+    return { ...a, ok, q: a.q, answer: q.answer, cat, sub: q.subcategory, exam: q.exam, year: q.year, src: srcOf(q) };
   });
   return { score, n: rows.length, byCat, byEx, rows };
 }
@@ -105,7 +140,7 @@ const cohortPast = name => {
   const rows = Object.values(D.history).map(h => h.find(x => x.session === name)).filter(Boolean);
   const out = {};
   CATS.forEach(c => { out[c] = rows.reduce((a, x) => a + x[c], 0) / rows.length; });
-  out.total = (out["ストラテジ"] * 7 + out["マネジメント"] * 4 + out["テクノロジ"] * 9) / 20;
+  out.total = rows.reduce((a, x) => a + (x["ストラテジ"] * 7 + x["マネジメント"] * 4 + x["テクノロジ"] * 9) / 20, 0) / rows.length;
   return out;
 };
 const SESS = () => [
@@ -117,7 +152,9 @@ const SESS = () => [
 ];
 // 正答率のセル。問題数はツールチップと読み上げで出す
 const pctTd = (r, c, t, warn) => `<td class="num" data-tip="${c}/${t} 問"><span class="${warn ? "flag" : ""}">${warn ? "▲ " : ""}${pc(r)}%</span><span class="sr">（${c}/${t} 問）</span></td>`;
-const FLOOR_TIP = "分野別の下限の目安。IT パスポートの合格基準を正答率に置き換えた参考値（本番は IRT 方式）。";
+const FLOOR_TIP = "分野別の下限の目安。IT パスポートの合格基準を正答率に置き換えた参考値（本番は IRT 方式）。新制度の基準は未発表のため、同じ値を仮に使っています。";
+const SCHEME_TIP = "新制度は 2027 年度からの試験の分け方（IPA の案）。全問題に両方の分野が付いているので、過去の結果もどちらでも集計できます。";
+const schemeSeg = () => `<div class="seg" role="radiogroup" aria-label="分野の体系">${Object.entries(SCHEMES).map(([k, v]) => `<label><input type="radio" name="scheme" value="${k}" ${state.scheme === k ? "checked" : ""}>${v.name}</label>`).join("")}</div>`;
 const AI_TIP = "読取の信頼度が低く、AI が判定し直して確定した欄。作業は不要です。";
 
 /* ---------- 答案（丸つけ）: 印刷物と同じ描き方を SVG で ---------- */
@@ -185,7 +222,7 @@ V.results = () => {
   const th = (k, label, num) => `<th class="${num ? "num" : ""}" ${key === k ? `aria-sort="${dir > 0 ? "ascending" : "descending"}"` : ""}><button data-act="sort" data-k="${k}">${label}${key === k ? (dir > 0 ? " ↑" : " ↓") : ""}</button></th>`;
   return `<a class="back" href="#home">← テスト</a>
   <div class="head"><div><h1>第3回</h1><p class="meta">${esc(D.testSession.date)}・混合 20 問・平均 ${pc(cohortNow().total)}%</p></div>
-    <div class="acts"><details class="menu"><summary class="btn" aria-label="その他の操作">…</summary><div class="menu-list">
+    <div class="acts">${schemeSeg()}<details class="menu"><summary class="btn" aria-label="その他の操作">…</summary><div class="menu-list">
         <button class="btn" data-act="pv-100">100 問の丸つけ見本</button><a class="btn" href="#analysis" data-act="go" data-go="ana:第3回">この回の分析</a></div></details>
       <button class="btn primary" data-act="pv-all">全員分を印刷</button></div></div>
   <table><thead><tr>${th("name", "氏名")}${th("total", "総合", 1)}${CATS.map(c => th(c, c, 1)).join("")}</tr></thead><tbody>
@@ -209,7 +246,7 @@ V.sheet = () => {
   const nextAI = g.rows.find(r => r.method === "low_confidence" && r.q !== cur.q);
   const hist = D.history[s.traineeId] || [];
   const fix = `<div class="qhead"><h2>問${cur.q}</h2>${cur.method === "low_confidence" ? `<span class="chip" data-tip="${esc(AI_TIP)}" tabindex="0">AI 判定</span>` : cur.method === "manual" ? `<span class="chip">修正済み</span>` : ""}</div>
-      <p class="sub" style="margin:2px 0 0;font-size:13px">${esc(EX[cur.exam])}・${cur.year}年度・${esc(cur.cat)}／${esc(cur.sub)}</p>
+      <p class="sub" style="margin:2px 0 0;font-size:13px">${esc(cur.src)}・${esc(cur.cat)}</p>
       <div class="reading">${thumb(s, cur.q)}
         <div><span class="sub" style="font-size:13px">読取</span><div class="val">${esc(lab(cur.value))}</div>
           <p style="margin:6px 0 0">${cur.ok ? "○ 正解" : `<span class="red">× 不正解</span>`}　<span class="sub">正解 ${cur.answer}（${KANA[cur.answer]}）${cur.value !== cur.original ? `・元の読取 ${esc(lab(cur.original))}` : ""}</span></p></div></div>
@@ -218,7 +255,7 @@ V.sheet = () => {
       <div class="qnav"><button class="btn" data-act="step" data-d="-1" ${i === 0 ? "disabled" : ""} aria-label="前の問題" title="前の問題（←）">← 前</button><span class="sub" style="font-size:13px" id="qpos">${i + 1} / ${g.n}</span><button class="btn" data-act="step" data-d="1" ${i === g.n - 1 ? "disabled" : ""} aria-label="次の問題" title="次の問題（→）">次 →</button></div>
       ${nextAI ? `<button class="btn small" data-act="pick" data-q="${nextAI.q}" style="margin-top:8px">次の AI 判定（問${nextAI.q}）へ</button>` : ""}
       ${mine.length ? `<ul class="log">${mine.map(c => `<li>${esc(c.time)}　問${c.q}：${esc(lab(c.from))} → ${esc(lab(c.to))}（${esc(c.by)}）</li>`).join("")}</ul>` : ""}`;
-  const score = `<table><thead><tr><th></th><th class="num">今回</th>${hist.map(h => `<th class="num">${esc(h.session)}</th>`).join("")}</tr></thead><tbody>
+  const score = `<div style="margin-bottom:12px">${schemeSeg()}</div><table><thead><tr><th></th><th class="num">今回</th>${hist.map(h => `<th class="num">${esc(h.session)}</th>`).join("")}</tr></thead><tbody>
       ${CATS.map(c => `<tr><td><i class="dot" style="background:${CV[c]}"></i>${c}</td>${pctTd(rate(g.byCat[c]), g.byCat[c].c, g.byCat[c].t, rate(g.byCat[c]) < FLOOR)}${hist.map(h => `<td class="num sub">${pc(h[c])}%</td>`).join("")}</tr>`).join("")}
       ${EXAMS.map(e => `<tr><td>${EX[e]}</td>${pctTd(rate(g.byEx[e]), g.byEx[e].c, g.byEx[e].t, false)}${hist.map(() => "<td></td>").join("")}</tr>`).join("")}
     </tbody></table>`;
@@ -237,8 +274,8 @@ V.sheet = () => {
 TITLE.create = "テストを作成";
 V.create = () => (state.created ? createdView() : createForm());
 const seg = (name, v, label, cur, dis) => `<label><input type="radio" name="${name}" value="${v}" ${String(cur) === String(v) ? "checked" : ""} ${dis ? "disabled" : ""}>${label}</label>`;
-const nOpts = f => [20, 40, 60, 100].map(n => seg("n", n, `${n} 問`, f.n, f.scope === "FE" && n > 60)).join("");
-const moreText = f => `${f.scope === "mix" ? `配分 ${f.ratio}・` : ""}${yearText(f)}・分野は${f.cmode === "custom" ? "指定" : "出題傾向どおり"}・${activeTrainees().length} 名`;
+const nOpts = f => [20, 50, 100].map(n => seg("n", n, `${n} 問`, f.n, f.scope === "FE" && n > 60)).join("");
+const moreText = f => `${f.scope === "mix" ? `配分 ${f.ratio}・` : ""}${yearText(f)}・${SCHEMES[state.scheme].name}の分野・${f.cmode === "custom" ? "指定" : "出題傾向どおり"}・${activeTrainees().length} 名`;
 function createForm() {
   const f = state.f;
   return `<div class="head"><div><h1>テストを作成${info("対象者全員がまだ解いていない問題だけを選びます。")}</h1></div></div>
@@ -255,7 +292,8 @@ function createForm() {
       <fieldset class="field"><legend class="lab">年度</legend>
         <div class="seg">${seg("ymode", "all", "すべて", f.ymode)}${seg("ymode", "pick", "指定する", f.ymode)}</div>
         <div class="checks" id="year-opts" style="margin-top:10px" ${f.ymode === "pick" ? "" : "hidden"}>${YEARS.map(y => `<label><input type="checkbox" name="year" value="${y}" ${f.years.includes(y) ? "checked" : ""}>${y}年度</label>`).join("")}</div></fieldset>
-      <fieldset class="field"><legend class="lab">分野の比率${info("既定は試験ごとの出題傾向（IP 35:20:45、FE 20:15:65）。指定すると両方の試験に同じ比率を使います。")}</legend>
+      <fieldset class="field"><legend class="lab">分野の体系${info(SCHEME_TIP)}</legend>${schemeSeg()}</fieldset>
+      <fieldset class="field"><legend class="lab">分野の比率${info(`既定は試験ごとの出題傾向（IP ${Object.values(CR[state.scheme].IP).join(":")}、FE ${Object.values(CR[state.scheme].FE).join(":")}${state.scheme === "new" ? "。新制度は仮の値" : ""}）。指定すると両方の試験に同じ比率を使います。`)}</legend>
         <div class="seg">${seg("cmode", "trend", "出題傾向どおり", f.cmode)}${seg("cmode", "custom", "指定する", f.cmode)}</div>
         <div class="weights" id="cw-opts" style="margin-top:10px" ${f.cmode === "custom" ? "" : "hidden"}>${CATS.map(c => `<label>${c}（%）<input type="number" name="cw" data-c="${c}" min="0" max="100" step="5" value="${f.cw[c]}"></label>`).join("")}</div></fieldset>
       <fieldset class="field"><legend class="lab">対象者</legend>
@@ -377,7 +415,7 @@ function pageHTML(e, i, done) {
 TITLE.analysis = "分析";
 V.analysis = () => {
   const sel = state.ana, full = sel === "第3回";
-  const pick = `<div class="acts"><label class="sub" for="a-sess" style="font-size:14px">テスト回</label><select id="a-sess">${["第3回", "第2回", "第1回"].map(n => `<option ${n === sel ? "selected" : ""}>${n}</option>`).join("")}</select></div>`;
+  const pick = `<div class="acts">${schemeSeg()}<label class="sub" for="a-sess" style="font-size:14px">テスト回</label><select id="a-sess">${["第3回", "第2回", "第1回"].map(n => `<option ${n === sel ? "selected" : ""}>${n}</option>`).join("")}</select></div>`;
   const td = trendData().slice(0, ["第1回", "第2回", "第3回"].indexOf(sel) + 1);
   const now = full ? cohortNow() : td[td.length - 1];
   const weak = CATS.reduce((a, c) => (now[c] < now[a] ? c : a), CATS[0]);
@@ -391,17 +429,17 @@ V.analysis = () => {
   const gs = sheets.map(s => ({ s, g: grade(s) }));
   const reach = gs.filter(x => x.g.score / x.g.n >= TARGET).length;
   const people = gs.filter(x => flagged(x.g).length);
-  const exCat = (e, c) => { let k = 0, t = 0; gs.forEach(({ g }) => g.rows.forEach(r => { if (r.exam === e && r.cat === c) { t++; k += r.ok; } })); return { r: t ? k / t : 0, n: D.questions.filter(q => q.exam === e && q.category === c).length }; };
+  const exCat = (e, c) => { let k = 0, t = 0; gs.forEach(({ g }) => g.rows.forEach(r => { if (r.exam === e && r.cat === c) { t++; k += r.ok; } })); return { r: t ? k / t : 0, n: D.questions.filter(q => q.exam === e && catOf(q) === c).length }; };
   const qrate = D.questions.map(q => ({ q, r: gs.filter(x => x.g.rows.find(r => r.q === q.no).ok).length / gs.length })).sort((a, b) => a.r - b.r || a.q.no - b.q.no);
   const panel = state.anaTab === "people"
     ? `<table><thead><tr><th>氏名</th><th>30% 未満</th><th class="num">総合</th></tr></thead><tbody>${people.map(({ s, g }) => `<tr class="rowlink" tabindex="0" data-act="open-row" data-t="${s.traineeId}"><td><b>${esc(TR[s.traineeId].name)}</b></td><td>${flagged(g).map(c => `<span class="flag" data-tip="${g.byCat[c].c}/${g.byCat[c].t} 問">▲ ${c} ${pc(rate(g.byCat[c]))}%</span>`).join("　")}</td><td class="num">${pc(g.score / g.n)}%</td></tr>`).join("")}</tbody></table>`
-    : `<table><thead><tr><th>問</th><th>中分類</th><th>試験・年度</th><th class="num">正答率</th></tr></thead><tbody>${qrate.slice(0, 8).map(({ q, r }) => `<tr><td class="nowrap"><b>問${q.no}</b></td><td><i class="dot" style="background:${CV[q.category]}"></i>${esc(q.subcategory)}<span class="line2">${esc(q.text.split("\n")[0].slice(0, 46))}${q.text.length > 46 ? "…" : ""}</span></td><td class="nowrap sub">${esc(EX[q.exam])}・${q.year}</td><td class="num" data-tip="${Math.round(r * gs.length)}/${gs.length} 名"><b>${pc(r)}%</b></td></tr>`).join("")}</tbody></table>`;
+    : `<table><thead><tr><th>問</th><th>分野</th><th>出典</th><th class="num">正答率</th></tr></thead><tbody>${qrate.slice(0, 8).map(({ q, r }) => `<tr><td class="nowrap"><b>問${q.no}</b></td><td><i class="dot" style="background:${CV[catOf(q)]}"></i>${esc(catOf(q))}<span class="line2">${esc(q.text.split("\n")[0].slice(0, 46))}${q.text.length > 46 ? "…" : ""}</span></td><td class="sub">${esc(srcOf(q))}</td><td class="num" data-tip="${Math.round(r * gs.length)}/${gs.length} 名"><b>${pc(r)}%</b></td></tr>`).join("")}</tbody></table>`;
   return head(gs.length) + `<div class="kpis">
       <div class="kpi"><b>${pc(now.total)}%</b><span>平均正答率</span></div>
       <div class="kpi"><b>${reach}<small> / ${gs.length} 名</small></b><span>60% 以上</span></div>
       <div class="kpi alert"><b>${people.length}<small> 名</small></b><span>30% 未満の分野あり</span></div></div>
     <div class="split">${trend}
-      <section><h2>試験別${info("同期平均。分野ごとの問題数が少ない（1〜6 問）ため、差は参考値です。")}</h2>
+      <section><h2>試験別${info("同期平均。分野ごとの問題数が少ないため、差は参考値です。")}</h2>
         <table><thead><tr><th>分野</th>${EXAMS.map(e => `<th class="num">${EX[e]}</th>`).join("")}</tr></thead><tbody>
         ${CATS.map(c => `<tr><td><i class="dot" style="background:${CV[c]}"></i>${c}</td>${EXAMS.map(e => { const x = exCat(e, c); return `<td class="num" data-tip="${x.n} 問"><span class="${x.r < FLOOR ? "flag" : ""}">${x.r < FLOOR ? "▲ " : ""}${pc(x.r)}%</span><span class="sr">（${x.n} 問）</span></td>`; }).join("")}</tr>`).join("")}
         <tr><td><b>総合</b></td>${EXAMS.map(e => `<td class="num"><b>${pc(now[e])}%</b></td>`).join("")}</tr></tbody></table></section></div>
@@ -414,7 +452,7 @@ function trendData() {
 function drawTrend(el) {
   const data = trendData().slice(0, ["第1回", "第2回", "第3回"].indexOf(state.ana) + 1);
   const draw = () => {
-    const W = el.clientWidth, H = el.clientHeight, m = { l: 40, r: 112, t: 14, b: 30 };
+    const W = el.clientWidth, H = el.clientHeight, m = { l: 40, r: Math.max(112, Math.max(...CATS.map(c => c.length)) * 12 + 50), t: 14, b: 30 };
     const x = i => m.l + (W - m.l - m.r) * (i + 0.5) / data.length, y = v => m.t + (H - m.t - m.b) * (1 - v);
     let s = [0, .25, .5, .75, 1].map(t => `<line x1="${m.l}" x2="${W - m.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${m.l - 6}" y="${y(t) + 4}" text-anchor="end">${t * 100}%</text>`).join("");
     s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(FLOOR)}" y2="${y(FLOOR)}" stroke="var(--sub)" stroke-dasharray="4 3"/><text x="${m.l + 4}" y="${y(FLOOR) - 5}">下限の目安 30%</text>`;
@@ -437,29 +475,27 @@ function drawTrend(el) {
 /* 名簿・問題: 行ボタンをなくし、行を押すと右から詳細パネル */
 TITLE.data = "名簿・問題";
 const RESERVED_IDS = new Set(D.bank.filter(q => !D.questions.some(x => x.id === q.id)).slice(0, 4).map(q => q.id));
+// IPA の公表 PDF（問題冊子＋解答例）の取り込み結果（見本）。問題の切り出し・正解・出典・分野は自動
 const IMPORT = [
-  { id: "IP-2025-61", exam: "IP", year: 2025, cat: "テクノロジ", sub: "基礎理論", ans: "3", st: "ok" },
-  { id: "IP-2025-62", exam: "IP", year: 2025, cat: "テクノロジ", sub: "アルゴリズムとプログラミング", ans: "1", st: "ok" },
-  { id: "IP-2025-63", exam: "IP", year: 2025, cat: "マネジメント", sub: "サービスマネジメント", ans: "", st: "err", msg: "正解が空欄" },
-  { id: "IP-2025-64", exam: "IP", year: 2025, cat: "ストラテジ", sub: "企業活動", ans: "2,4", st: "ok", msg: "複数正解" },
-  { id: "IP-2025-65", exam: "IP", year: 2025, cat: "ストラテジ", sub: "法務", ans: "4", st: "warn", msg: "FE-2023-12 と同一問題" },
-  { id: "IP-2025-66", exam: "IP", year: 2025, cat: "", sub: "", ans: "1", st: "err", msg: "大分類が空欄" },
+  { label: "令和7年度 ITパスポート試験 公開問題", files: "2025r07_ip_qs.pdf ＋ 2025r07_ip_ans.pdf", n: 100, ok: 99, dup: 3, msg: "問57 の切り出しに失敗" },
+  { label: "令和8年度 基本情報技術者試験 科目A 公開問題", files: "2026r08_fe_kamoku_a_qs.pdf ＋ 2026r08_fe_kamoku_a_ans.pdf", n: 20, ok: 20, dup: 0 },
+  { label: "令和元年度 秋期 基本情報技術者試験 午前", files: "2019r01a_fe_am_qs.pdf", n: 80, ok: 0, dup: 0, err: "解答例の PDF がありません" },
 ];
 const remain = id => { const k = SH[id] ? 3 : 2; return { IP: BANK_TOTAL.IP - 12 * k - 12, FE: BANK_TOTAL.FE - 8 * k - 8, k }; };
 V.data = () => {
   const tab = state.dataTab, qf = state.qf;
-  const list = D.bank.filter(q => (!qf.exam || q.exam === qf.exam) && (!qf.year || q.year === +qf.year) && (!qf.cat || q.category === qf.cat));
+  const list = D.bank.filter(q => (!qf.exam || q.exam === qf.exam) && (!qf.year || q.year === +qf.year) && (!qf.cat || catOf(q) === qf.cat));
   const sel = (id, label, cur, opts) => `<select id="${id}" aria-label="${label}">${opts.map(([v, t]) => `<option value="${v}" ${String(cur) === String(v) ? "selected" : ""}>${t}</option>`).join("")}</select>`;
   const status = q => D.questions.some(x => x.id === q.id) ? `${sheets.length}/${NT} 名に出題済み` : RESERVED_IDS.has(q.id) ? `第4回に予約` : `<span class="sub">未出題</span>`;
-  const action = tab === "roster" ? `<button class="btn line" data-act="toast" data-msg="取り込みません（モック）">CSV で登録</button>` : `<button class="btn line" data-act="q-import">問題を取り込む</button>`;
+  const action = tab === "roster" ? `<button class="btn line" data-act="toast" data-msg="取り込みません（モック）">CSV で登録</button>` : `<button class="btn line" data-act="q-import">IPA の PDF を取り込む</button>`;
   return `<div class="head"><div><h1>名簿・問題</h1></div>${action}</div>
   ${tabsHTML("data", tab, [["questions", `問題 ${D.bank.length}`], ["roster", `受講者 ${NT}`]])}
   <div role="tabpanel" id="panel-data" aria-labelledby="tab-data-${tab}">
   ${tab === "roster" ? `<table><thead><tr><th>氏名</th><th class="m-hide">社員番号</th><th class="num m-hide">受けた回数</th><th class="num">残り ${EX.IP}${info("その受講者にとって未出題で、実施前のテストにも予約されていない問題の数／登録済みの全問題数。")}</th><th class="num">残り ${EX.FE}</th></tr></thead><tbody>
     ${D.trainees.map(t => { const r = remain(t.id), tr = TR[t.id]; return `<tr class="rowlink ${tr.active ? "" : "off"}" tabindex="0" data-act="side" data-t="${t.id}"><td><b>${esc(tr.name)}</b>${tr.active ? "" : ` <span class="chip">無効</span>`}</td><td class="m-hide">${esc(tr.employee_no)}</td><td class="num m-hide">${r.k} 回</td><td class="num">${r.IP} <span class="sub">/ ${BANK_TOTAL.IP}</span></td><td class="num">${r.FE} <span class="sub">/ ${BANK_TOTAL.FE}</span></td></tr>`; }).join("")}</tbody></table>`
-  : `<div class="acts" style="margin-bottom:12px">${sel("qf-exam", "試験", qf.exam, [["", "すべての試験"], ["IP", EX.IP], ["FE", EX.FE]])}${sel("qf-year", "年度", qf.year, [["", "すべての年度"], ...[...new Set(D.bank.map(q => q.year))].sort().map(y => [y, `${y}年度`])])}${sel("qf-cat", "分野", qf.cat, [["", "すべての分野"], ...CATS.map(c => [c, c])])}<span class="sub" style="font-size:14px" id="qcount">${list.length} 問</span></div>
-    <table><thead><tr><th class="m-hide">ID</th><th>試験・年度</th><th>問題</th><th>出題状況</th></tr></thead><tbody>
-    ${list.map(q => `<tr><td class="nowrap sub m-hide">${esc(q.id)}</td><td class="nowrap">${esc(EX[q.exam])}・${q.year}</td><td>${esc(q.text.split("\n")[0])}<span class="line2"><i class="dot" style="background:${CV[q.category]}"></i>${esc(q.category)}／${esc(q.subcategory)}・正解 ${q.answer}</span></td><td class="nowrap">${status(q)}</td></tr>`).join("") || `<tr><td colspan="4" class="sub">該当なし</td></tr>`}</tbody></table>
+  : `<div class="acts" style="margin-bottom:12px">${sel("qf-exam", "試験", qf.exam, [["", "すべての試験"], ["IP", EX.IP], ["FE", EX.FE]])}${sel("qf-year", "年度", qf.year, [["", "すべての年度"], ...[...new Set(D.bank.map(q => q.year))].sort().map(y => [y, `${y}年度`])])}${sel("qf-cat", "分野", qf.cat, [["", "すべての分野"], ...CATS.map(c => [c, c])])}${schemeSeg()}<span class="sub" style="font-size:14px" id="qcount">${list.length} 問</span></div>
+    <table><thead><tr><th>出典${info("冊子の各問に印字します。見本の問題はオリジナルなので、出典は表示例です。")}</th><th>問題</th><th>出題状況</th></tr></thead><tbody>
+    ${list.map(q => `<tr><td class="sub">${esc(srcOf(q))}</td><td>${esc(q.text.split("\n")[0])}<span class="line2"><i class="dot" style="background:${CV[catOf(q)]}"></i>${esc(catOf(q))}${state.scheme === "cur" ? `／${esc(q.subcategory)}` : ""}・正解 ${q.answer}（${KANA[q.answer]}）</span></td><td class="nowrap">${status(q)}</td></tr>`).join("") || `<tr><td colspan="3" class="sub">該当なし</td></tr>`}</tbody></table>
 `}
   </div>`;
 };
@@ -471,19 +507,20 @@ function sideHTML(id) {
     <div class="field"><label class="lab" for="e-no">社員番号</label><input id="e-no" type="text" value="${esc(tr.employee_no)}"></div>
     <button class="btn primary" data-act="r-save" data-t="${id}">保存</button>
     <h3 class="sec" style="margin-top:32px">未出題の残り${info("全年度の合計。実施前のテストに予約された問題を除く。")}</h3>
-    <table><thead><tr><th></th>${CATS.map(c => `<th class="num">${c}</th>`).join("")}</tr></thead><tbody>${EXAMS.map(e => `<tr><td>${EX[e]}</td>${CATS.map(c => { const tot = BANKN[e][c] * YEARS.length, used = YEARS.reduce((s, y) => s + USED[e][y][c] + RES[e][y][c], 0) - (SH[id] ? 0 : D.questions.filter(q => q.exam === e && q.category === c).length); return `<td class="num">${tot - used} <span class="sub">/ ${tot}</span></td>`; }).join("")}</tr>`).join("")}</tbody></table>
+    <table><thead><tr><th></th>${CATS.map(c => `<th class="num">${c}</th>`).join("")}</tr></thead><tbody>${EXAMS.map(e => `<tr><td>${EX[e]}</td>${CATS.map(c => { const tot = BK()[e][c] * YEARS.length, used = YEARS.reduce((s, y) => s + U()[e][y][c] + R()[e][y][c], 0) - (SH[id] ? 0 : D.questions.filter(q => q.exam === e && catOf(q) === c).length); return `<td class="num">${tot - used} <span class="sub">/ ${tot}</span></td>`; }).join("")}</tr>`).join("")}</tbody></table>
     <h3 style="margin-top:32px">状態</h3>
     <p style="margin:0 0 8px" id="active-state">${tr.active ? "有効" : `無効${info("テストの対象者に入りません。成績は残ります。")}`}</p>
     <button class="btn line" data-act="r-toggle" data-t="${id}">${tr.active ? "無効にする" : "有効に戻す"}</button>
   </div>`;
 }
 function importHTML() {
-  return `<div class="dhead"><div><strong id="md-title">問題を取り込む</strong><span class="sub">IP_2025_questions.csv・${IMPORT.length} 行</span></div><button class="btn" data-act="close" data-d="modal">閉じる</button></div>
-  <div class="dbody"><table><thead><tr><th>ID</th><th>分類</th><th>正解</th><th>確認</th></tr></thead><tbody>
-    ${IMPORT.map(r => `<tr><td class="nowrap">${r.id}</td><td>${esc(r.cat || "―")}${r.sub ? `<span class="line2">${esc(r.sub)}</span>` : ""}</td><td>${esc(r.ans || "―")}</td><td class="nowrap">${r.st === "err" ? `<span class="flag">▲ ${esc(r.msg)}</span>` : r.st === "warn" ? `<span class="chip">${esc(r.msg)}</span>` : `OK${r.msg ? ` <span class="sub">${esc(r.msg)}</span>` : ""}`}</td></tr>`).join("")}
+  const total = IMPORT.reduce((a, r) => a + r.ok, 0);
+  return `<div class="dhead"><div><strong id="md-title">IPA の PDF を取り込む</strong><span class="sub">${IMPORT.length} 回分</span></div><button class="btn" data-act="close" data-d="modal">閉じる</button></div>
+  <div class="dbody"><table><thead><tr><th>試験</th><th class="num">取り込み</th><th>確認</th></tr></thead><tbody>
+    ${IMPORT.map(r => `<tr><td>${esc(r.label)}<span class="line2">${esc(r.files)}</span></td><td class="num">${r.err ? "―" : `${r.ok} <span class="sub">/ ${r.n}</span>`}</td><td>${r.err ? `<span class="flag">▲ ${esc(r.err)}</span>` : `${r.msg ? `<span class="flag">▲ ${esc(r.msg)}</span>` : "OK"}${r.dup ? `<span class="line2">同一問題 ${r.dup}</span>` : ""}`}</td></tr>`).join("")}
   </tbody></table>
-  <p class="foot" style="margin-top:8px">▲ の行は取り込みません</p>
-  <div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="close" data-d="modal">取り消す</button><button class="btn primary" data-act="q-import-do">${IMPORT.filter(r => r.st !== "err").length} 問を取り込む</button></div></div>`;
+  <p class="foot" style="margin-top:8px">問題は画像のまま切り出し、正解・出典・分野（現行と新制度）は自動で付けます${info("現行の分野は問番号の範囲から、新制度の分野と中分類は AI がシラバスに照らして付けます。誤りがあったときだけ個別に直します。")}　▲ は取り込みません</p>
+  <div class="acts" style="margin-top:16px;justify-content:flex-end"><button class="btn" data-act="close" data-d="modal">取り消す</button><button class="btn primary" data-act="q-import-do">${total} 問を取り込む</button></div></div>`;
 }
 
 // 表は横にはみ出したら、その表だけを横にスクロールさせる（スマホ）
@@ -571,7 +608,7 @@ function doCreate(n) {
   const f = state.f, no = nextNo();
   state.created = { no, name: formName(f), date: f.date, scope: scopeShort(f), n, asked: f.n, short: n < f.n, people: activeTrainees().length };
   state.newSess.push({ no, date: f.date, scope: scopeShort(f), n });
-  plan(f).rows.forEach(r => spread(RES, r.e, Object.fromEntries(CATS.map(c => [c, Math.min(r.cats[c].n, r.cats[c].avail)])), yearsOf(f), no));  // 選んだ問題を予約
+  plan(f).rows.forEach(r => spread(R(), r.e, Object.fromEntries(CATS.map(c => [c, Math.min(r.cats[c].n, r.cats[c].avail)])), yearsOf(f), no));  // 選んだ問題を予約
   render(); view.focus();
 }
 const go = target => {
@@ -618,7 +655,7 @@ document.addEventListener("click", e => {
   if (act === "create-can") { if (!cwOk(state.f)) return; doCreate(plan(state.f).can); toast("作成しました"); }
   if (act === "create-again") { state.created = null; state.f = newForm(); render(); view.focus(); }
   if (act === "q-import") { const b = document.getElementById("md-body"); b.innerHTML = importHTML(); wrapTables(b); modal.showModal(); }
-  if (act === "q-import-do") { modal.close(); toast(`${IMPORT.filter(r => r.st !== "err").length} 問を取り込みました（モック）`); }
+  if (act === "q-import-do") { modal.close(); toast(`${IMPORT.reduce((a, r) => a + r.ok, 0)} 問を取り込みました（モック）`); }
   if (act === "close") DLG[el.dataset.d].close();
   if (act === "side") openSide(el.dataset.t);
   if (act === "r-save") {
@@ -657,6 +694,12 @@ view.addEventListener("change", e => {
   if (t.id === "s-case" && t.value === "photo") { state.scanCase = "photo"; state.shots = demoShots(); state.scan = "shots"; render(); refocus("#s-case"); return; }  // 取込後の表示は「通常」と同じ
   if (t.id === "s-case") { state.scanCase = t.value; state.scan = "done"; state.assigned = ""; state.dupReplace = false; render(); refocus("#s-case"); return; }
   if (t.id === "a-sess") { state.ana = t.value; render(); refocus("#a-sess"); return; }
+  if (t.name === "scheme") {
+    const inForm = !!t.closest("#create-form");
+    setScheme(t.value); render();
+    if (inForm) document.querySelector("#view .more")?.setAttribute("open", "");
+    refocus(`#view input[name=scheme][value=${t.value}]`); return;
+  }
   if (t.id === "s-cam" && t.files.length) {  // 実際のアプリでは 1 枚ごとにサーバーで四隅・ぼけを確かめ、撮り直しを促す
     [...t.files].forEach(f => state.shots.push({ src: URL.createObjectURL(f), bad: "" }));
     state.scan = "shots"; render(); toast(`${state.shots.length} 枚目`); return;
