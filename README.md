@@ -4,7 +4,8 @@
 
 - 要件定義: [`docs/requirements.md`](docs/requirements.md)
 - 技術検討: [`docs/technical-study.md`](docs/technical-study.md)（推奨構成・読取方式・PoC 計画）
-- レビュー記録: [`docs/review-2026-12.md`](docs/review-2026-12.md)（デザインと技術検討の指摘と修正の進め方）
+- レビュー記録: [`docs/review-2026-12.md`](docs/review-2026-12.md)（デザインと技術検討の指摘と対応状況）
+- デザインレビュー（簡素化）: [`docs/design-review-simplicity.md`](docs/design-review-simplicity.md)（モダンでシンプルな画面にする提案）
 - 運用: 研修担当者がテスト回を作成して印刷 → 新人が紙で解く → 回収した解答用紙をまとめてスキャン → 丸つけ済み答案と個人成績表を印刷して返却
 - 出題: IT パスポートと基本情報（科目A）の問題を混ぜて出すのが既定。IT パスポートのみ・基本情報のみ、年度を指定した出題もできる
 
@@ -17,6 +18,7 @@
 | `samples/output/answer_sheets.pdf` | 解答用紙（受講者ごとに氏名・QR 入り） |
 | `samples/output/scan/scanned_batch.pdf` | まとめてスキャンした PDF の見本（順不同・上下逆・二重スキャンを含む） |
 | `samples/output/graded_results.pdf` | 丸つけ済み答案＋個人成績表（1 人 2 ページ） |
+| `samples/output/graded_sample_100q.pdf` | 100 問用の丸つけ見本（小さな枠で ○×・読取・正解が重ならないかの確認用） |
 | `mock/index.html` | 研修担当者向け画面のモック（ブラウザで開く）。テスト／作成（出題範囲・年度の指定）／取込／分析／名簿・問題 |
 
 見本の問題はオリジナル問題（IPA の過去問ではありません）、受講者は架空です。試験区分と年度は見本用の仮の値です。

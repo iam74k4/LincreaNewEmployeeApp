@@ -49,7 +49,7 @@ pdfmetrics.registerFont(TTFont(FONT, FONT_PATH))
 
 CATS = ["ストラテジ", "マネジメント", "テクノロジ"]
 # 3 分野の色（dataviz の既定カテゴリ色の 1〜3 番。全組合せで色覚多様性の検証済み）
-CAT_COLOR = {"ストラテジ": "#257de0", "マネジメント": "#f47230", "テクノロジ": "#00b894"}
+CAT_COLOR = {"ストラテジ": "#257de0", "マネジメント": "#e0601c", "テクノロジ": "#009878"}  # 白地で 3:1 以上
 # 線種と点の形でも区別する（モノクロ印刷対策）
 CAT_DASH = {"ストラテジ": None, "マネジメント": (4, 2), "テクノロジ": (1, 1.6)}
 CAT_MARK = {"ストラテジ": "circle", "マネジメント": "square", "テクノロジ": "triangle"}
@@ -411,8 +411,8 @@ def draw_graded_sheet(c: canvas.Canvas, img_path: Path, layout: dict, res: dict,
     c.setFont(FONT, 7.5)
     c.drawString(72 * mm, 202.5 * mm, "　".join(f"{EXAM[k]} {v['correct']}/{v['total']}" for k, v in res["by_exam"].items()))
     c.setFont(FONT, 7.5)
-    c.drawString(128 * mm, 222 * mm, "○ 正解　× 不正解")
-    c.drawString(128 * mm, 217.5 * mm, "「読取」は読み取った解答です。")
+    c.drawString(128 * mm, 222 * mm, "○ 正解　× 不正解（赤い札が正解）")
+    c.drawString(128 * mm, 217.5 * mm, "「読取」はアプリが読み取った解答です。")
     c.drawString(128 * mm, 211 * mm, "丸つけが違っていたら")
     c.drawString(128 * mm, 206.5 * mm, "担当者に申し出てください。")
     c.drawString(128 * mm, 201.5 * mm, "詳しい分析は裏面の成績表へ")
@@ -422,27 +422,38 @@ def draw_graded_sheet(c: canvas.Canvas, img_path: Path, layout: dict, res: dict,
         b = boxes[a["q"]]
         x, y, w, h = b["x"], b["y"], b["w"], b["h"]
         cx, cy = (x + w / 2) * mm, (y + h / 2) * mm
+        gap = (b.get("cell_h", h + 5) - h) / 2  # 上下の欄との間隔
+        out = min(2.2, gap + 0.3)  # 100 問用の小さな枠では ○× を小さくし、上下の欄と重ねない
         c.setStrokeColor(RED)
         if a["correct"]:
-            c.setLineWidth(1.6)
-            c.circle(cx, cy, w * 0.64 * mm, stroke=1, fill=0)
+            c.setLineWidth(1.6 if w >= 9 else 1.2)
+            c.circle(cx, cy, min(w * 0.64, h / 2 + gap - 0.3) * mm, stroke=1, fill=0)
         else:
             # × は中央を空けて四隅だけに描き、本人の筆跡（枠の中央）を隠さない（レビュー指摘 D-3）
-            c.setLineWidth(1.8)
-            for (x0, y0, x1, y1) in x_mark_segments(x, y, w, h):
+            c.setLineWidth(1.8 if w >= 9 else 1.3)
+            for (x0, y0, x1, y1) in x_mark_segments(x, y, w, h, out=out):
                 c.line(x0 * mm, y0 * mm, x1 * mm, y1 * mm)
-        # 問番号の左に、読み取った解答と正解を印字
-        tx = (x - 11) * mm
-        read = {"": "無解答"}.get(a["value"], a["value"])
-        c.setFillColor(SUB)
-        c.setFont(FONT, 7)
-        if a["correct"]:
-            c.drawRightString(tx, cy - 1 * mm, f"読取 {read}")
-        else:
-            c.drawRightString(tx, cy + 0.8 * mm, f"読取 {read}")
-            c.setFillColor(RED)
-            c.setFont(FONT, 8.5)
-            c.drawRightString(tx, cy - 3.2 * mm, f"正解 {a['answer']}")
+        draw_note(c, x + w + out + 0.6, cy, a, small=w < 9)
+
+
+def draw_note(c: canvas.Canvas, x: float, cy: float, a: dict, small: bool):
+    """枠の右隣に、読み取った解答（灰色の文字）と正解（赤の札）を書く。白黒で印刷しても形で区別できる。"""
+    fs = 5.8 if small else 7
+    read = {"": "無解答"}.get(a["value"], a["value"])
+    c.setFillColor(SUB)
+    c.setFont(FONT, fs)
+    if a["correct"]:
+        c.drawString(x * mm, cy - fs * 0.35, f"読取 {read}")
+        return
+    c.drawString(x * mm, cy + 0.5 * mm, f"読取 {read}")
+    label = f"正解 {a['answer']}"
+    tw = pdfmetrics.stringWidth(label, FONT, fs)
+    th = fs * 1.25
+    top = cy - 0.3 * mm
+    c.setFillColor(RED)
+    c.roundRect(x * mm - 0.8, top - th, tw + 2.4, th, 1.2, stroke=0, fill=1)
+    c.setFillColor(colors.white)
+    c.drawString(x * mm + 0.4, top - th + fs * 0.28, label)
 
 
 def x_mark_segments(x: float, y: float, w: float, h: float, out: float = 2.2, inner: float = 0.24):
@@ -533,17 +544,15 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
         if r_ > 0:
             c.setFillColor(colors.HexColor(CAT_COLOR[cat]))
             c.roundRect(gx0, y - 0.5 * mm, (gx1 - gx0) * r_, 4 * mm, 1 * mm, stroke=0, fill=1)
-        c.setFillColor(INK)
+        low = r_ < CATEGORY_FLOOR
+        c.setFillColor(CRIT if low else INK)
         c.setFont(FONT, 9)
-        c.drawRightString(R - 14 * mm, y + 0.8 * mm, f"{round(r_ * 100)}%")
+        c.drawRightString(R - 14 * mm, y + 0.8 * mm, f"{'▲ ' if low else ''}{round(r_ * 100)}%")
         c.setFillColor(SUB)
         c.setFont(FONT, 7.5)
         c.drawRightString(R, y + 0.8 * mm, f"{v['correct']}/{v['total']} 問")
-        if r_ < CATEGORY_FLOOR:
-            c.setFillColor(CRIT)
-            c.setFont(FONT, 7.5)
-            c.drawString(gx0 + (gx1 - gx0) * max(r_, 0) + 2 * mm, y + 0.6 * mm, "▲ 下限の目安未満")
-    for th, lab in ((CATEGORY_FLOOR, "下限の目安 30%"), (OVERALL_TARGET, "総合の目安 60%")):
+    # 分野には下限の目安（30%）の線だけを引く（60% の線は「各分野 60% が必要」と誤解されるため）
+    for th, lab in ((CATEGORY_FLOOR, "下限の目安 30%"),):
         x = gx0 + (gx1 - gx0) * th
         c.setStrokeColor(INK)
         c.setLineWidth(0.6)
@@ -553,6 +562,9 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
         c.setFillColor(SUB)
         c.setFont(FONT, 6.5)
         c.drawCentredString(x, 230.5 * mm, lab)
+    c.setFillColor(CRIT)
+    c.setFont(FONT, 6.5)
+    c.drawRightString(R, 230.5 * mm, "▲ 下限の目安未満")
 
     # --- 推移（折れ線） ---
     top = 211
@@ -635,6 +647,9 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
     c.setFillColor(INK)
     c.setFont(FONT, 10)
     c.drawString(L, top2 * mm, "中分類別の正答数")
+    c.setFillColor(SUB)
+    c.setFont(FONT, 7)
+    c.drawRightString(R, top2 * mm, "▲ 最も正答率の低い中分類")
     subs = sorted(res["by_subcategory"], key=lambda s: (CATS.index(s["category"]), s["subcategory"]))
     weakest = min(subs, key=lambda s: (s["correct"] / s["total"], -s["total"]))
     y = (top2 - 7) * mm
@@ -646,8 +661,9 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
         is_weak = s is weakest
         c.setFillColor(CRIT if is_weak else INK)
         c.setFont(FONT, 8.5)
-        c.drawString(x0, yy, f"{s['category']}／{s['subcategory']}")
-        c.drawRightString(x0 + 80 * mm, yy, f"{s['correct']} / {s['total']}" + ("　▲ 最も弱い" if is_weak else ""))
+        name = f"{'▲ ' if is_weak else ''}{s['category']}／{s['subcategory']}"
+        c.drawString(x0, yy, fit(name, 68 * mm, 8.5))
+        c.drawRightString(x0 + 80 * mm, yy, f"{s['correct']} / {s['total']}")
     y_after = y - half * 5.2 * mm
 
     # --- 次に学ぶこと ---
@@ -668,8 +684,11 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
     c.setFillColor(INK)
     c.setFont(FONT, 10)
     c.drawString(L, yt, f"間違えた問題（{len(wrong)} 問）")
-    cols_x = [L, L + 12 * mm, L + 33 * mm, L + 76 * mm, L + 89 * mm, L + 101 * mm]
-    heads = ["問", "分野", "中分類", "あなた", "正解", "問題の要旨"]
+    c.setFillColor(SUB)
+    c.setFont(FONT, 7)
+    c.drawRightString(R, yt, "IP＝ITパスポート　FE＝基本情報")
+    cols_x = [L, L + 10 * mm, L + 25 * mm, L + 44 * mm, L + 84 * mm, L + 96 * mm, L + 107 * mm]
+    heads = ["問", "試験・年度", "分野", "中分類", "あなた", "正解", "問題の要旨"]
     yy = yt - 6 * mm
     c.setFont(FONT, 7.5)
     c.setFillColor(SUB)
@@ -679,19 +698,22 @@ def draw_report(c: canvas.Canvas, res: dict, trainee: dict, ts: dict, test: dict
     c.setLineWidth(0.4)
     c.line(L, yy - 1.5 * mm, R, yy - 1.5 * mm)
     qmap = {q["no"]: q for q in test["questions"]}
-    for a in wrong:
+    room = int((yy - 26 * mm) / (5.2 * mm))  # 注記の上までに入る行数
+    shown = wrong if len(wrong) <= room else wrong[:room - 1]
+    for a in shown:
         yy -= 5.2 * mm
-        if yy < 22 * mm:
-            c.setFillColor(SUB)
-            c.drawString(L, yy, "（以下省略。全件は担当者にお問い合わせください）")
-            break
         q = qmap[a["q"]]
         mine = {"": "無解答", "複数": "複数"}.get(a["value"], a["value"])
-        summary = fit(q["text"].split("\n")[0], R - cols_x[5], 8)
+        summary = fit(q["text"].split("\n")[0], R - cols_x[6], 8)
+        sub = fit(q["subcategory"], cols_x[4] - cols_x[3] - 2 * mm, 8)
         c.setFillColor(INK)
         c.setFont(FONT, 8)
-        for x, v in zip(cols_x, [f"問{a['q']}", q["category"], q["subcategory"], mine, str(q["answer"]), summary]):
+        for x, v in zip(cols_x, [f"問{a['q']}", f"{q['exam']}・{q['year']}", q["category"], sub, mine, str(q["answer"]), summary]):
             c.drawString(x, yy, v)
+    if len(shown) < len(wrong):
+        c.setFillColor(SUB)
+        c.setFont(FONT, 8)
+        c.drawString(L, yy - 5.2 * mm, f"ほか {len(wrong) - len(shown)} 問。すべての問題の正誤は、表面の丸つけ済み答案で確認できます。")
 
     # --- 注記 ---
     c.setFillColor(SUB)
@@ -826,6 +848,8 @@ def main():
         c.showPage()
     c.save()
 
+    sample_100q(test, trainees[0], sim, history[trainees[0]["id"]], dpi)
+
     print(f"pages scanned: {len(pages)}  recognized: {len(sheets)}  absent: {absent}")
     print("duplicates:", [(e['page'], e['sheet_id']) for e in results['scan_batch']['duplicates']])
     print("rotated180:", results["scan_batch"]["rotated180"], " unreadable:", len(results["scan_batch"]["unreadable"]))
@@ -833,6 +857,54 @@ def main():
     for s in results["sheets"]:
         bc = s["by_category"]
         print(trainee_by_id[s["trainee_id"]]["name"], s["score"], {k: f"{v['correct']}/{v['total']}" for k, v in bc.items()})
+
+
+def sample_100q(test, trainee, sim, history, dpi):
+    """100 問用の丸つけ見本（1 人分）。小さな枠（6.7mm）でも ○×・注記が隣と重ならないかを確かめる。
+    問題は見本の問題を繰り返して 100 問にしたもの（レイアウト確認用）。"""
+    rng = random.Random(sim["seed"] + 100)
+    base = test["questions"]
+    qs = [{**base[i % len(base)], "no": i + 1, "answer": rng.randint(1, 4)} for i in range(100)]
+    t100 = {**test, "questions": qs}
+    layout = json.loads((OUT / "answer_sheet_layout_100q.json").read_text(encoding="utf-8"))[0]
+    prof = sim["profiles"][trainee["id"]]
+    written = {}
+    for q in qs:
+        r = rng.random()
+        written[q["no"]] = ("" if r < 0.04 else str(q["answer"]) if rng.random() < prof[q["category"]]
+                            else str(rng.choice([c for c in (1, 2, 3, 4) if c != q["answer"]])))
+    written[37] = "23"
+    img = write_digits(render_page(OUT / "answer_sheet_100q.pdf", 1, dpi), layout, written, dpi, rng)
+    gray = np.asarray(scan_effect(img, rng, False))
+    rect, info = rectify_checked(gray, layout, dpi)
+    if rect is None:
+        print("100q sample: rectify failed", info)
+        return
+    temps = make_templates(int(mm2px(layout["answer_boxes"][0]["w"], dpi)))
+    answers = {}
+    for b in layout["answer_boxes"]:
+        inset = 0.7
+        x0, x1 = int(mm2px(b["x"] + inset, dpi)), int(mm2px(b["x"] + b["w"] - inset, dpi))
+        y0 = int(rect.shape[0] - mm2px(b["y"] + b["h"] - inset, dpi))
+        y1 = int(rect.shape[0] - mm2px(b["y"] + inset, dpi))
+        value, conf, kind = read_cell(rect[y0:y1, x0:x1], temps)
+        answers[b["question"]] = {"value": value, "confidence": conf, "kind": kind,
+                                  "method": "low_confidence" if kind == "multiple" or conf < 0.8 else "auto",
+                                  "written": written[b["question"]]}
+    res = grade(t100, answers)
+    out_img = SCAN / "rectified_100q.jpg"
+    cv2.imwrite(str(out_img), cv2.resize(rect, None, fx=150 / dpi, fy=150 / dpi, interpolation=cv2.INTER_AREA),
+                [cv2.IMWRITE_JPEG_QUALITY, 75])
+    ts = {**test["test_session"], "title": "IT パスポート・基本情報 混合テスト（100 問・レイアウト見本）"}
+    c = canvas.Canvas(str(OUT / "graded_sample_100q.pdf"), pagesize=A4)
+    c.setTitle("丸つけ済み答案（100 問の見本）")
+    draw_graded_sheet(c, out_img, layout, res, trainee, ts)
+    c.showPage()
+    draw_report(c, res, trainee, ts, t100, history)
+    c.showPage()
+    c.save()
+    mis = sum(1 for a in res["answers"] if a["value"] != (a["written"] if a["written"] != "23" else "複数"))
+    print(f"100q sample: score {res['score']}/100  misread {mis}  frame {info['frame']}")
 
 
 if __name__ == "__main__":

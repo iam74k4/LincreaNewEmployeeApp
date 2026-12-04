@@ -50,6 +50,7 @@ def main() -> None:
     booklet = render(OUT / "question_booklet.pdf", 60, ASSETS / "booklet", "booklet")
     blank = render(OUT / "answer_sheets.pdf", 60, ASSETS / "blank", "sheet")
     scans = render(OUT / "scan" / "scanned_batch.pdf", 30, ASSETS / "scan", "scan", 65)
+    sample100 = render(OUT / "graded_sample_100q.pdf", 90, ASSETS / "print100", "graded100")
 
     data = {
         "testSession": res["test_session"],
@@ -71,6 +72,7 @@ def main() -> None:
         "printPages": print_pages,
         "bookletPages": booklet,
         "blankSheets": blank,
+        "sample100": sample100,
     }
     js = "// tools/build_mock.py が生成（見本データ。実在の人物・成績ではありません）\n"
     js += "window.MOCK = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n"

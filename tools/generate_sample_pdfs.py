@@ -44,6 +44,9 @@ OUT = ROOT / "samples" / "output"
 
 FONT = "IPAGothic"
 pdfmetrics.registerFont(TTFont(FONT, "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf"))
+# 問題冊子の本文はプロポーショナルのゴシック体で組む（等幅だと英数字の間が空いて読みにくい）
+BOOK_FONT = "IPAPGothic"
+pdfmetrics.registerFont(TTFont(BOOK_FONT, "/usr/share/fonts/opentype/ipafont-gothic/ipagp.ttf"))
 
 PAGE_W, PAGE_H = A4  # 210 x 297 mm
 GRAY = colors.HexColor("#555555")
@@ -71,11 +74,11 @@ def build_booklet(test: dict, path: Path) -> None:
     labels = test["choice_labels"]
     questions = test["questions"]
 
-    title_style = ParagraphStyle("title", fontName=FONT, fontSize=22, leading=30, alignment=TA_CENTER)
-    sub_style = ParagraphStyle("sub", fontName=FONT, fontSize=13, leading=20, alignment=TA_CENTER)
-    body = ParagraphStyle("body", fontName=FONT, fontSize=10.5, leading=17, wordWrap="CJK")
+    title_style = ParagraphStyle("title", fontName=BOOK_FONT, fontSize=22, leading=30, alignment=TA_CENTER)
+    sub_style = ParagraphStyle("sub", fontName=BOOK_FONT, fontSize=13, leading=20, alignment=TA_CENTER)
+    body = ParagraphStyle("body", fontName=BOOK_FONT, fontSize=10.5, leading=17, wordWrap="CJK")
     note = ParagraphStyle("note", parent=body, fontSize=9, leading=14, textColor=GRAY)
-    q_head = ParagraphStyle("qh", fontName=FONT, fontSize=11.5, leading=18)
+    q_head = ParagraphStyle("qh", fontName=BOOK_FONT, fontSize=11.5, leading=18)
     choice = ParagraphStyle("ch", parent=body, leftIndent=0)
 
     story = []
@@ -296,7 +299,8 @@ def draw_answer_sheet(c: canvas.Canvas, ts: dict, trainee: dict, n_questions: in
         x0 = 20 + col * col_w
         y_cell_top = grid_top - row * cell_h
         by = y_cell_top - (cell_h + box) / 2
-        bx = x0 + col_w - box - 6
+        # 枠は問番号のすぐ右に置き、枠の右側を空けておく（丸つけ済み答案で「読取」「正解」を書く場所）
+        bx = x0 + 10.5
         # 5 問ごとに薄い区切り線
         if row % 5 == 0 and row > 0:
             c.setStrokeColor(LIGHT)

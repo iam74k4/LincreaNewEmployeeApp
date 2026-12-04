@@ -6,6 +6,7 @@
 <title>過去問テスト採点 モック</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 見本ではWebフォントを使う。社内のオフライン環境では、フォントをアプリに同梱して配信する（無い場合は OS の日本語フォントで表示） -->
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 </head>
@@ -15,8 +16,8 @@
     <a class="brand" href="#home" aria-label="過去問テスト採点"><span class="brand-mark">○×</span><span class="brand-name">過去問テスト採点</span></a>
     <nav class="nav" id="nav" aria-label="メイン">
       <a href="#home" data-for="home results sheet">テスト</a>
-      <a href="#create" data-for="create">作成</a>
-      <a href="#scan" data-for="scan">取込</a>
+      <a href="#create" data-for="create">テスト作成</a>
+      <a href="#scan" data-for="scan">スキャン取込</a>
       <a href="#analysis" data-for="analysis">分析</a>
       <a href="#data" data-for="data">名簿・問題</a>
     </nav>
@@ -30,16 +31,18 @@
   <div class="pv-head">
     <div><strong id="pv-title">印刷プレビュー</strong><span id="pv-sub" class="muted"></span></div>
     <div class="pv-actions">
+      <div class="pv-ctrl" id="pv-ctrl"></div>
       <button class="btn primary" id="pv-print" type="button">印刷する</button>
       <button class="btn" id="pv-close" type="button">閉じる</button>
     </div>
   </div>
   <p class="pv-note" id="pv-note"></p>
+  <p class="pv-msg" id="pv-msg" role="status" aria-live="polite"></p>
   <div class="pv-pages" id="pv-pages"></div>
 </dialog>
-<div class="tip" id="tip" role="status"></div>
+<div class="tip" id="tip" role="tooltip" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=(c.closest('table').rows[0].cells[i]?.textContent||'').replace(/[↑↓]/g,'').trim()}}).observe(document,{childList:true,subtree:true})</script>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

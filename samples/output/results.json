@@ -732,7 +732,7 @@
    "answers": [
     {
      "value": "2",
-     "confidence": 0.903,
+     "confidence": 0.898,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -745,7 +745,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.894,
+     "confidence": 0.887,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -758,7 +758,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.989,
+     "confidence": 0.98,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -771,7 +771,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.866,
+     "confidence": 0.868,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -784,7 +784,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.912,
+     "confidence": 0.911,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -797,7 +797,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.916,
+     "confidence": 0.917,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -810,7 +810,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.936,
+     "confidence": 0.935,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -823,7 +823,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.985,
+     "confidence": 0.978,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -836,7 +836,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.908,
+     "confidence": 0.912,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -849,7 +849,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.904,
+     "confidence": 0.903,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -862,7 +862,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.905,
+     "confidence": 0.911,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -875,7 +875,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.924,
+     "confidence": 0.925,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -888,7 +888,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.987,
+     "confidence": 0.994,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -927,7 +927,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.933,
+     "confidence": 0.931,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -940,7 +940,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.937,
+     "confidence": 0.934,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -953,7 +953,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.982,
+     "confidence": 0.981,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -966,7 +966,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.993,
+     "confidence": 0.992,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -979,7 +979,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.903,
+     "confidence": 0.904,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1083,7 +1083,7 @@
    "answers": [
     {
      "value": "2",
-     "confidence": 0.844,
+     "confidence": 0.847,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1096,7 +1096,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.908,
+     "confidence": 0.907,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1122,7 +1122,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.893,
+     "confidence": 0.896,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1135,7 +1135,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.976,
+     "confidence": 0.983,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -1148,7 +1148,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.901,
+     "confidence": 0.905,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1161,7 +1161,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.907,
+     "confidence": 0.905,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1187,7 +1187,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.913,
+     "confidence": 0.917,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1213,7 +1213,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.862,
+     "confidence": 0.86,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1239,7 +1239,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.855,
+     "confidence": 0.853,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1252,7 +1252,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.899,
+     "confidence": 0.905,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1265,7 +1265,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.989,
+     "confidence": 0.99,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1330,7 +1330,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.892,
+     "confidence": 0.893,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1434,7 +1434,7 @@
    "answers": [
     {
      "value": "3",
-     "confidence": 0.883,
+     "confidence": 0.885,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1447,7 +1447,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.885,
+     "confidence": 0.871,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1460,7 +1460,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.962,
+     "confidence": 0.959,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1473,7 +1473,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.854,
+     "confidence": 0.858,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1486,7 +1486,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.953,
+     "confidence": 0.954,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -1499,7 +1499,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.878,
+     "confidence": 0.885,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1512,7 +1512,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.958,
+     "confidence": 0.961,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -1525,7 +1525,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.885,
+     "confidence": 0.887,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1538,7 +1538,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.907,
+     "confidence": 0.903,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1551,7 +1551,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.877,
+     "confidence": 0.902,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1564,7 +1564,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.959,
+     "confidence": 0.96,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -1577,7 +1577,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.879,
+     "confidence": 0.877,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1590,7 +1590,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.966,
+     "confidence": 0.97,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1603,7 +1603,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.868,
+     "confidence": 0.87,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1616,7 +1616,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.913,
+     "confidence": 0.956,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1629,7 +1629,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.884,
+     "confidence": 0.886,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1642,7 +1642,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.89,
+     "confidence": 0.891,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1655,7 +1655,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.909,
+     "confidence": 0.901,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1668,7 +1668,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.97,
+     "confidence": 0.965,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1681,7 +1681,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.967,
+     "confidence": 0.97,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1785,7 +1785,7 @@
    "answers": [
     {
      "value": "2",
-     "confidence": 0.934,
+     "confidence": 0.932,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1798,7 +1798,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.919,
+     "confidence": 0.914,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1811,7 +1811,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.979,
+     "confidence": 0.977,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1824,7 +1824,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.905,
+     "confidence": 0.901,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1837,7 +1837,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.964,
+     "confidence": 0.967,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -1876,7 +1876,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.902,
+     "confidence": 0.908,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1902,7 +1902,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.921,
+     "confidence": 0.923,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -1915,7 +1915,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.99,
+     "confidence": 0.987,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -1928,7 +1928,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.835,
+     "confidence": 0.89,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1954,7 +1954,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.858,
+     "confidence": 0.859,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1967,7 +1967,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.989,
+     "confidence": 0.99,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -1980,7 +1980,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.9,
+     "confidence": 0.898,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -1993,7 +1993,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.907,
+     "confidence": 0.911,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2006,7 +2006,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.971,
+     "confidence": 0.974,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2019,7 +2019,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.982,
+     "confidence": 0.986,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2032,7 +2032,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.905,
+     "confidence": 0.907,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2136,7 +2136,7 @@
    "answers": [
     {
      "value": "1",
-     "confidence": 0.976,
+     "confidence": 0.974,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2149,7 +2149,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.895,
+     "confidence": 0.894,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2162,7 +2162,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.908,
+     "confidence": 0.911,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2175,7 +2175,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.904,
+     "confidence": 0.907,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2188,7 +2188,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.976,
+     "confidence": 0.981,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2201,7 +2201,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.914,
+     "confidence": 0.911,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2214,7 +2214,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.946,
+     "confidence": 0.944,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2227,7 +2227,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.988,
+     "confidence": 0.993,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2240,7 +2240,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.929,
+     "confidence": 0.934,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2253,7 +2253,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.989,
+     "confidence": 0.99,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2292,7 +2292,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.907,
+     "confidence": 0.905,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2318,7 +2318,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.904,
+     "confidence": 0.905,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2331,7 +2331,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.899,
+     "confidence": 0.901,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2344,7 +2344,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.923,
+     "confidence": 0.926,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2357,7 +2357,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.917,
+     "confidence": 0.914,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2370,7 +2370,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.931,
+     "confidence": 0.934,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2487,7 +2487,7 @@
    "answers": [
     {
      "value": "1",
-     "confidence": 0.994,
+     "confidence": 0.993,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2500,7 +2500,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.903,
+     "confidence": 0.9,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2526,7 +2526,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.899,
+     "confidence": 0.898,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2539,7 +2539,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.971,
+     "confidence": 0.969,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2552,7 +2552,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.904,
+     "confidence": 0.903,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2565,7 +2565,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.937,
+     "confidence": 0.938,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2578,7 +2578,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.907,
+     "confidence": 0.909,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2591,7 +2591,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.898,
+     "confidence": 0.9,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2604,7 +2604,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.999,
+     "confidence": 0.998,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2630,7 +2630,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.986,
+     "confidence": 0.981,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2643,7 +2643,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.991,
+     "confidence": 0.989,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2669,7 +2669,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.996,
+     "confidence": 0.994,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2682,7 +2682,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.896,
+     "confidence": 0.9,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2695,7 +2695,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.906,
+     "confidence": 0.908,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2708,7 +2708,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.988,
+     "confidence": 0.99,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2721,7 +2721,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.991,
+     "confidence": 0.989,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2734,7 +2734,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.987,
+     "confidence": 0.99,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2838,7 +2838,7 @@
    "answers": [
     {
      "value": "2",
-     "confidence": 0.872,
+     "confidence": 0.873,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2851,7 +2851,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.956,
+     "confidence": 0.935,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2864,7 +2864,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.919,
+     "confidence": 0.915,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2877,7 +2877,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.962,
+     "confidence": 0.963,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2890,7 +2890,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.888,
+     "confidence": 0.89,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2903,7 +2903,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.875,
+     "confidence": 0.876,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2916,7 +2916,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.868,
+     "confidence": 0.871,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2929,7 +2929,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.894,
+     "confidence": 0.896,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2942,7 +2942,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.885,
+     "confidence": 0.878,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -2955,7 +2955,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.967,
+     "confidence": 0.964,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -2968,7 +2968,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.896,
+     "confidence": 0.909,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -2981,7 +2981,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.962,
+     "confidence": 0.961,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -2994,7 +2994,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.965,
+     "confidence": 0.964,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3007,7 +3007,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.863,
+     "confidence": 0.868,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3020,7 +3020,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.868,
+     "confidence": 0.866,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3033,7 +3033,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.99,
+     "confidence": 0.985,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3046,7 +3046,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.888,
+     "confidence": 0.883,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3059,7 +3059,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.963,
+     "confidence": 0.962,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3072,7 +3072,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.899,
+     "confidence": 0.895,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3085,7 +3085,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.972,
+     "confidence": 0.968,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3189,7 +3189,7 @@
    "answers": [
     {
      "value": "2",
-     "confidence": 0.908,
+     "confidence": 0.909,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3202,7 +3202,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.909,
+     "confidence": 0.91,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3215,7 +3215,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.989,
+     "confidence": 0.988,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3228,7 +3228,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.927,
+     "confidence": 0.899,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3241,7 +3241,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.987,
+     "confidence": 0.941,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3267,7 +3267,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.906,
+     "confidence": 0.904,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3280,7 +3280,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.938,
+     "confidence": 0.939,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3293,7 +3293,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.884,
+     "confidence": 0.885,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3306,7 +3306,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.971,
+     "confidence": 0.97,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3319,7 +3319,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.864,
+     "confidence": 0.863,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3332,7 +3332,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.959,
+     "confidence": 0.957,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3345,7 +3345,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.984,
+     "confidence": 0.979,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3358,7 +3358,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.883,
+     "confidence": 0.888,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3371,7 +3371,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.962,
+     "confidence": 0.977,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3397,7 +3397,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.915,
+     "confidence": 0.914,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3410,7 +3410,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.993,
+     "confidence": 0.994,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3423,7 +3423,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.851,
+     "confidence": 0.849,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3436,7 +3436,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.903,
+     "confidence": 0.901,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3540,7 +3540,7 @@
    "answers": [
     {
      "value": "2",
-     "confidence": 0.903,
+     "confidence": 0.9,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3553,7 +3553,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.957,
+     "confidence": 0.959,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3566,7 +3566,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.88,
+     "confidence": 0.882,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3605,7 +3605,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.963,
+     "confidence": 0.969,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3618,7 +3618,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.856,
+     "confidence": 0.848,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3644,7 +3644,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.894,
+     "confidence": 0.89,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3657,7 +3657,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.918,
+     "confidence": 0.88,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3670,7 +3670,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.895,
+     "confidence": 0.896,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3683,7 +3683,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.905,
+     "confidence": 0.906,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3696,7 +3696,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.978,
+     "confidence": 0.979,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3709,7 +3709,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.895,
+     "confidence": 0.9,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3722,7 +3722,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.972,
+     "confidence": 0.974,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3735,7 +3735,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.861,
+     "confidence": 0.863,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3748,7 +3748,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.902,
+     "confidence": 0.904,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3761,7 +3761,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.887,
+     "confidence": 0.89,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3774,7 +3774,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.941,
+     "confidence": 0.942,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3787,7 +3787,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.882,
+     "confidence": 0.879,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3891,7 +3891,7 @@
    "answers": [
     {
      "value": "3",
-     "confidence": 0.916,
+     "confidence": 0.913,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3904,7 +3904,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.893,
+     "confidence": 0.892,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -3917,7 +3917,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.983,
+     "confidence": 0.977,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -3943,7 +3943,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.947,
+     "confidence": 0.988,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -3956,7 +3956,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.931,
+     "confidence": 0.926,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -3982,7 +3982,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.891,
+     "confidence": 0.89,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4008,7 +4008,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.924,
+     "confidence": 0.918,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4034,7 +4034,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.91,
+     "confidence": 0.915,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4047,7 +4047,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.994,
+     "confidence": 0.992,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -4060,7 +4060,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.888,
+     "confidence": 0.886,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4073,7 +4073,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.983,
+     "confidence": 0.986,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -4086,7 +4086,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.855,
+     "confidence": 0.84,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4099,7 +4099,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.918,
+     "confidence": 0.916,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4112,7 +4112,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.983,
+     "confidence": 0.986,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -4138,7 +4138,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.886,
+     "confidence": 0.889,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4242,7 +4242,7 @@
    "answers": [
     {
      "value": "4",
-     "confidence": 0.985,
+     "confidence": 0.988,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -4255,7 +4255,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.867,
+     "confidence": 0.865,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4281,7 +4281,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.872,
+     "confidence": 0.868,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4294,7 +4294,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.949,
+     "confidence": 0.95,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -4307,7 +4307,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.913,
+     "confidence": 0.911,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4320,7 +4320,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.849,
+     "confidence": 0.848,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4333,7 +4333,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.972,
+     "confidence": 0.965,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -4346,7 +4346,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.964,
+     "confidence": 0.952,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -4359,7 +4359,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.905,
+     "confidence": 0.904,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4372,7 +4372,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.896,
+     "confidence": 0.844,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4385,7 +4385,7 @@
     },
     {
      "value": "3",
-     "confidence": 0.884,
+     "confidence": 0.878,
      "kind": "digit",
      "method": "auto",
      "written": "3",
@@ -4398,7 +4398,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.888,
+     "confidence": 0.891,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4411,7 +4411,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.937,
+     "confidence": 0.935,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4424,7 +4424,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.99,
+     "confidence": 0.991,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -4437,7 +4437,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.932,
+     "confidence": 0.933,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4450,7 +4450,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.889,
+     "confidence": 0.88,
      "kind": "digit",
      "method": "auto",
      "written": "2",
@@ -4463,7 +4463,7 @@
     },
     {
      "value": "4",
-     "confidence": 0.98,
+     "confidence": 0.983,
      "kind": "digit",
      "method": "auto",
      "written": "4",
@@ -4476,7 +4476,7 @@
     },
     {
      "value": "1",
-     "confidence": 0.98,
+     "confidence": 0.982,
      "kind": "digit",
      "method": "auto",
      "written": "1",
@@ -4489,7 +4489,7 @@
     },
     {
      "value": "2",
-     "confidence": 0.9,
+     "confidence": 0.897,
      "kind": "digit",
      "method": "auto",
      "written": "2",
