@@ -77,7 +77,6 @@ def run(ctx: Context, items: list[Item], target: str) -> dict:
 def recheck_session(ctx: Context, sid: str) -> dict:
     """テスト回の要確認の欄のうち、まだ二次判定をしていない欄を読み直す（答案の保存画像から切り抜く）。"""
     from .results import _cells, needs_check
-    from .sessions import layout_for
     items: list[Item] = []
     with ctx.db.session() as s:
         ts = s.get(TestSession, sid)
@@ -86,22 +85,36 @@ def recheck_session(ctx: Context, sid: str) -> dict:
         for sh in s.scalars(select(Sheet).where(Sheet.session_id == sid, Sheet.scan_page_id.is_not(None))):
             cells = _cells(s, sh)
             todo = [q for q, c in cells.items() if needs_check(c) and c.get("stage", 1) == 1 and c["kind"] != "unread"]
-            if not todo or not sh.image_path:
+            if not todo:
                 continue
-            lay = layout_for(ctx, s, sh.id)
-            img = cv2.imdecode(np.fromfile(str(ctx.paths.abs(sh.image_path)), np.uint8), cv2.IMREAD_GRAYSCALE)
-            if lay is None or img is None:
-                continue
-            boxes = {b["question"]: b for b in lay["answer_boxes"]}
-            for q in sorted(todo):
+            crops = saved_crops(ctx, s, sh, todo)
+            for q in sorted(crops):
                 c = cells[q]
-                items.append(Item(sh.id, sh.scan_page_id, q, CellRead(c["read"], c["confidence"], c["kind"]),
-                                  cell_image(img, boxes[q], SAVED_DPI)))
+                items.append(Item(sh.id, sh.scan_page_id, q, CellRead(c["read"], c["confidence"], c["kind"]), crops[q]))
     if not enabled(ctx):
         raise UserError("二次判定を使う設定になっていません（設定の画面で選んでください）")
     if not items:
         return {"sent": 0, "agreed": 0, "error": ""}
     return run(ctx, items, sid)
+
+
+def saved_crops(ctx: Context, s, sh: Sheet, questions, inset: float = 1.0) -> dict[int, np.ndarray]:
+    """保存した答案の画像（150dpi）から、問番号ごとに解答欄を切り抜く。inset が負なら枠の外側も含める。"""
+    from .sessions import layout_for
+    lay = layout_for(ctx, s, sh.id)
+    if lay is None or not sh.image_path:
+        return {}
+    img = cv2.imdecode(np.fromfile(str(ctx.paths.abs(sh.image_path)), np.uint8), cv2.IMREAD_GRAYSCALE)
+    if img is None:
+        return {}
+    boxes = {b["question"]: b for b in lay["answer_boxes"]}
+    out = {}
+    for q in questions:
+        if q in boxes:
+            c = cell_image(img, boxes[q], SAVED_DPI, inset)
+            if c.size:
+                out[q] = c
+    return out
 
 
 def enabled(ctx: Context) -> bool:

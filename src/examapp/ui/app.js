@@ -20,6 +20,9 @@ const SCHEME_TIP = "新制度は 2027 年度からの試験の分け方（IPA �
 const CHECK_TIP = "読取の信頼度が低い欄・2 つ書かれた欄・数字として読めない字の欄。答案の画面で確かめてください。";
 const readerLabel = r => !r ? "" : !r.model ? "字形の照合（読取モデルが見つかりません）" : `${r.custom ? "学習し直したモデル" : "同梱のモデル"}（${r.name}）`;
 const secondNote = a => a.agreed ? "二次判定でも同じ読みでした（確定）" : a.second == null ? "二次判定でも決まりませんでした" : `二次判定の読みは「${lab(a.second)}」${a.first != null && a.first !== a.value ? `（自前の読取は「${lab(a.first)}」）` : "（自前の読取と違います）"}`;
+const pct1 = r => r == null ? "―" : `${(r * 100).toFixed(r && r < 0.1 ? 1 : 0)}%`;
+const spotLine = st => !st || !st.n ? "まだ確かめていません" : `${st.n} 欄を確かめ、誤読 ${st.errors} 欄${st.errors ? `（うち採点が変わるもの ×→○ ${st.favorable}・○→× ${st.unfavorable}）` : ""}。誤読率の 95% の上限 ${pct1(st.upper95)}`;
+const SPOT_TIP = "自動で確定した欄（要確認にならなかった欄）から無作為に選び、答案の画像と見比べて、誰も確かめない欄の誤読を測ります。受講者からの申し出は不利な誤読に偏るため、申し出だけでは誤読率を測れません。";
 const KIND_NOTE = { kana: "カタカナで書かれています（設定に従って数字として採点）", other: "数字として読めない字です。表示は仮の値です" };
 
 /* ---------- 状態 ---------- */
@@ -79,7 +82,7 @@ document.addEventListener("scroll", hideTip, true);
 
 /* ---------- ルーティング（#画面/ID） ---------- */
 const route = () => { const [name, ...rest] = location.hash.slice(1).split("/"); return { name: name || "home", id: decodeURIComponent(rest.join("/")) }; };
-const V = {}, TITLE = { home: "テスト", results: "結果", sheet: "答案", create: "テストを作成", scan: "スキャンを取り込む", analysis: "分析", data: "名簿・問題" };
+const V = {}, TITLE = { home: "テスト", results: "結果", sheet: "答案", create: "テストを作成", scan: "スキャンを取り込む", analysis: "分析", data: "名簿・問題", spot: "抜き取り確認" };
 let renderSeq = 0;
 async function render() {
   const { name, id } = route(), v = V[name] ? name : "home", seq = ++renderSeq, hash = location.hash || "#home";
@@ -140,7 +143,7 @@ V.results = async id => {
   return `<a class="back" href="#home">← テスト</a>
   <div class="head"><div><h1>${esc(r.session.label)}</h1><p class="meta">${esc(r.session.date)}・${r.session.n} 問・${r.people.length} 名${r.people.length ? `・平均 ${pc(r.average.total)}%` : ""}</p></div>
     <div class="acts">${schemeSeg()}<details class="menu"><summary class="btn" aria-label="その他の操作">…</summary><div class="menu-list">
-        <a class="btn" href="#analysis/${esc(r.session.id)}">この回の分析</a><a class="btn" href="#session/${esc(r.session.id)}">問題冊子・解答用紙</a>${boot.secondary?.enabled && r.people.some(p => p.check) ? `<button class="btn" data-act="recheck" data-s="${esc(r.session.id)}">要確認の欄を二次判定で読み直す</button>` : ""}</div></details>
+        <a class="btn" href="#analysis/${esc(r.session.id)}">この回の分析</a><a class="btn" href="#session/${esc(r.session.id)}">問題冊子・解答用紙</a>${r.people.length ? `<a class="btn" href="#spot/${esc(r.session.id)}">抜き取り確認</a>` : ""}${boot.secondary?.enabled && r.people.some(p => p.check) ? `<button class="btn" data-act="recheck" data-s="${esc(r.session.id)}">要確認の欄を二次判定で読み直す</button>` : ""}</div></details>
       ${r.people.length ? `<button class="btn primary" data-act="print-all" data-s="${esc(r.session.id)}">全員分を印刷</button>` : ""}</div></div>
   ${r.people.length ? `<table><thead><tr>${th("name", "氏名")}${th("total", "総合", 1)}${C.map(c => th(c, c, 1)).join("")}</tr></thead><tbody>
   ${rows.map(p => `<tr class="rowlink" tabindex="0" data-act="go" data-go="sheet/${esc(p.sheet_id)}" data-t="${esc(p.trainee.id)}">
@@ -150,6 +153,43 @@ V.results = async id => {
   </tbody></table><p class="foot">▲ 30% 未満${info(FLOOR_TIP)}</p>` : `<div class="empty"><p>まだ答案を取り込んでいません。</p><a class="btn primary" href="#scan">スキャンを取り込む</a></div>`}
   ${r.absent.length ? `<p class="sec" style="margin-top:20px" id="absent">未回収　${r.absent.map(t => `${esc(t.name)} <button class="btn small line" data-act="reprint" data-s="${esc(r.session.id)}" data-t="${esc(t.id)}" data-tip="追試用に解答用紙を出力">用紙</button>`).join("　")}</p>` : ""}`;
 };
+
+
+/* ---------- 抜き取り確認（F-314） ---------- */
+const SPOT_VALUES = ["1", "2", "3", "4", "", "複数", "ア", "イ", "ウ", "エ"];
+function spotTile(x) {
+  const done = x.truth != null, ok = done && x.truth === x.read, open = state.spotOpen === x.id;
+  return `<div class="spot ${done ? (ok ? "ok" : "ng") : ""}" id="spot-${x.id}" data-id="${x.id}">
+    <div class="spot-img">${x.image ? `<img src="${x.image}" alt="問${x.q} の解答欄">` : `<span class="sub">画像なし</span>`}</div>
+    <p class="spot-cap"><span class="sub">問${x.q}・読取</span> <b>${esc(lab(x.read))}</b>${x.stage === 2 ? ` <span class="chip" data-tip="二次判定でも同じ読みで確定した欄">二次</span>` : ""}</p>
+    ${done && !open ? `<p class="spot-res">${ok ? "合っている" : `<span class="red">誤読</span>　正しくは <b>${esc(lab(x.truth))}</b>`} <button class="btn small line" data-act="spot-redo" data-id="${x.id}">変える</button></p>`
+      : open ? `<div class="spot-keys" role="group" aria-label="正しい値">${SPOT_VALUES.filter(v => v !== x.read).map(v => `<button class="btn small line" data-act="spot-set" data-id="${x.id}" data-v="${esc(v)}">${esc(lab(v))}</button>`).join("")}<button class="btn small" data-act="spot-cancel">戻る</button></div>`
+      : `<div class="acts"><button class="btn small primary" data-act="spot-set" data-id="${x.id}" data-v="${esc(x.read)}">合っている</button><button class="btn small line" data-act="spot-ng" data-id="${x.id}">違う</button></div>`}
+  </div>`;
+}
+function spotSummary(d) {
+  const left = d.items.filter(x => x.truth == null).length, st = d.stats, all = d.overall;
+  return `<div id="spot-sum">${d.round ? `<p class="sub" style="margin:0 0 4px">${left ? `あと ${left} 欄` : `第 ${d.round} 回の抜き取りを確かめ終えました`}</p>` : ""}
+    <dl class="kv"><dt>この回</dt><dd>${esc(spotLine(st))}</dd><dt>これまでの累計</dt><dd>${esc(spotLine(all))}</dd></dl>
+    ${all.errors ? `<div class="alert" style="margin-top:12px"><p><b>自動で確定した欄に誤読がありました。</b>　誤読した欄は答案を直しました。続くようなら、読取モデルの学習し直し（確かめた欄の書き出し）や、二次判定を使うことを検討してください。</p></div>` : ""}
+    ${!left && d.remaining ? `<div class="acts" style="margin-top:12px"><button class="btn ${d.round ? "line" : "primary"}" data-act="spot-start" data-s="${esc(d.session.id)}">${d.round ? "もう一度抜き取る" : "抜き取る"}（${Math.min(d.size, d.remaining)} 欄）</button></div>` : ""}
+    ${!d.remaining && !left ? `<p class="sub" style="margin-top:12px">自動で確定した欄は、すべて確かめました。</p>` : ""}</div>`;
+}
+let spotCache = null;
+V.spot = async id => {
+  const d = spotCache = await api.spot(id);
+  return `<a class="back" href="#results/${esc(d.session.id)}">← ${esc(d.session.label)}</a>
+  <div class="head"><div><h1>抜き取り確認</h1><p class="meta">${esc(d.session.label)}・自動で確定した欄から無作為に選んだ欄を、画像と見比べます${info(SPOT_TIP)}</p></div></div>
+  ${d.round ? "" : `<div class="empty" style="margin-bottom:16px"><p>自動で確定した欄（${d.remaining} 欄）から ${Math.min(d.size, d.remaining)} 欄を無作為に選びます。数分で終わります。</p></div>`}
+  ${d.items.length ? `<div class="spots">${d.items.map(spotTile).join("")}</div>` : ""}
+  <div class="sec" style="margin-top:24px">${spotSummary(d)}</div>`;
+};
+function spotRefresh(id) {
+  const x = spotCache.items.find(i => i.id === id), el = document.getElementById(`spot-${id}`);
+  if (x && el) el.outerHTML = spotTile(x);
+  const sum = document.getElementById("spot-sum");
+  if (sum) sum.outerHTML = spotSummary(spotCache);
+}
 
 /* ---------- 答案（丸つけ・修正） ---------- */
 let sheetCache = null;
@@ -313,7 +353,7 @@ function resultHTML(results) {
   const sum = k => results.reduce((a, r) => a + (r[k] || 0), 0), sessions = [...new Set(results.flatMap(r => r.sessions))];
   const failed = results.filter(r => r.status === "failed");
   return `<p class="done-line" style="margin-bottom:8px">${sum("ok")} 名分を採点しました${results.some(r => r.already) ? "（取り込み済みのファイルを含む）" : ""}</p>
-    <div class="acts" style="margin-bottom:16px">${sessions.map(s => `<a class="btn ${sessions.length === 1 ? "primary" : ""}" href="#results/${esc(s)}">${esc(s)} の結果</a>`).join("")}</div>
+    <div class="acts" style="margin-bottom:16px">${sessions.map(s => `<a class="btn ${sessions.length === 1 ? "primary" : ""}" href="#results/${esc(s)}">${esc(s)} の結果</a>`).join("")}${sessions.map(s => `<a class="btn line" href="#spot/${esc(s)}" data-tip="${esc(SPOT_TIP)}">${sessions.length > 1 ? `${esc(s)} の` : ""}抜き取り確認</a>`).join("")}</div>
     ${failed.map(r => `<div class="alert"><p><b>取り込めません（${esc(r.file)}）</b>　${esc(r.error)}</p></div>`).join("")}
     <details class="more"><summary>詳細</summary><div><ul class="facts">
       ${results.map(r => `<li><b>${r.pages}</b><span>${esc(r.file)}　ページ${r.already ? "（取り込み済み）" : ""}</span><span></span></li>`).join("")}
@@ -462,7 +502,7 @@ V.data = async id => {
         <div class="acts" style="margin-top:8px"><input id="st-sec-key" type="password" autocomplete="off" placeholder="${boot.secondary?.has_key ? "API キーは保存済み（変えるときだけ入力）" : "API キー（sk-ant-…）"}" style="flex:1" aria-label="API キー"><button type="button" class="btn line" data-act="sec-key">キーを保存</button><button type="button" class="btn line" data-act="sec-test">接続を試す</button></div>
         <div class="field" style="margin-top:8px"><label class="lab" for="st-sec-model">モデル</label><input id="st-sec-model" type="text" value="${esc(s.secondary_model)}" style="width:220px"></div></fieldset>
       <div class="acts"><button class="btn primary" type="submit">保存</button><button type="button" class="btn line" data-act="backup-now">今すぐバックアップ</button></div>
-      <dl class="kv" style="margin-top:32px"><dt>データフォルダ</dt><dd>${esc(boot.home)}</dd><dt>最後のバックアップ</dt><dd>${esc(boot.last_backup || "なし")}</dd><dt>バージョン</dt><dd>${esc(boot.version)}</dd><dt>読取</dt><dd>${esc(readerLabel(boot.reader))}</dd></dl></form>`;
+      <dl class="kv" style="margin-top:32px"><dt>データフォルダ</dt><dd>${esc(boot.home)}</dd><dt>最後のバックアップ</dt><dd>${esc(boot.last_backup || "なし")}</dd><dt>バージョン</dt><dd>${esc(boot.version)}</dd><dt>読取</dt><dd>${esc(readerLabel(boot.reader))}</dd><dt>抜き取り確認${info(SPOT_TIP)}</dt><dd id="spot-total">${esc(spotLine(boot.spot))}${boot.spot?.n ? ` <button type="button" class="btn small line" data-act="spot-export" data-tip="確かめた欄を、読取モデルの学習・評価に使う形（labels.csv と画像）で書き出します。氏名・社員番号は含みません。筆跡を学習に使う同意を取ってから使ってください。">書き出す</button>` : ""}</dd></dl></form>`;
   }
   return `<div class="head"><div><h1>名簿・問題</h1>${tab === "questions" ? `<p class="meta">${boot.stats.total} 問${boot.stats.latest?.length ? `・最新 ${esc(boot.stats.latest[0].label)}` : ""}</p>` : ""}</div><div class="acts">${action}</div></div>
   ${tabsHTML("data", tab, [["questions", `問題 ${boot.stats.total}`], ["roster", `受講者 ${boot.trainees}`], ["settings", "設定"]])}
@@ -631,6 +671,21 @@ document.addEventListener("click", async e => {
     if (r) { boot.secondary = r; inp.value = ""; inp.placeholder = r.has_key ? "API キーは保存済み（変えるときだけ入力）" : "API キー（sk-ant-…）"; toast(r.has_key ? "API キーを保存しました" : "API キーを消しました"); }
   }
   if (act === "sec-test") { const r = await run(() => api.secondary_test(), el); if (r) toast(`つながりました（${r.engine}）`); }
+  if (act === "spot-start") { const r = await run(() => api.spot_start(d.s), el); if (r) { state.spotOpen = null; render(); } }
+  if (act === "spot-ng") { const prev = state.spotOpen; state.spotOpen = +d.id; if (prev) spotRefresh(prev); spotRefresh(+d.id); }
+  if (act === "spot-cancel") { const prev = state.spotOpen; state.spotOpen = null; if (prev) spotRefresh(prev); }
+  if (act === "spot-redo") { state.spotOpen = +d.id; spotRefresh(+d.id); }
+  if (act === "spot-set") {
+    const r = await run(() => api.spot_mark(+d.id, d.v), el);
+    if (r && spotCache) {
+      const x = spotCache.items.find(i => i.id === r.id); x.truth = r.truth; spotCache.stats = r.stats;
+      spotCache.overall = r.overall; boot.spot = r.overall;
+      if (state.spotOpen === r.id) state.spotOpen = null;
+      spotRefresh(r.id);
+      if (!r.ok) toast(`誤読でした。答案を「${lab(r.truth)}」に直しました`);
+    }
+  }
+  if (act === "spot-export") { const r = await run(() => api.spot_export(), el); if (r) toast(`書き出しました: ${r.folder}`); }
   if (act === "recheck") {
     const r = await run(() => api.recheck(d.s), el);
     if (r) { toast(r.error ? `二次判定を使えませんでした: ${r.error}` : r.sent ? `${r.sent} 欄を読み直し、${r.agreed} 欄を確定しました` : "読み直す欄はありません"); render(); }

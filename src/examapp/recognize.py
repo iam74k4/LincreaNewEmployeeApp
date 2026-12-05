@@ -247,7 +247,7 @@ def cell_image(rect: np.ndarray, box: dict, dpi: int, inset: float = 1.0) -> np.
     H = rect.shape[0]
     x0, x1 = int(mm2px(box["x"] + inset, dpi)), int(mm2px(box["x"] + box["w"] - inset, dpi))
     y0, y1 = int(H - mm2px(box["y"] + box["h"] - inset, dpi)), int(H - mm2px(box["y"] + inset, dpi))
-    return rect[y0:y1, x0:x1]
+    return rect[max(0, y0):max(0, y1), max(0, x0):max(0, x1)]   # 枠の外側まで切るとき（inset < 0）も、画像の端で止める
 
 
 # ---------------------------------------------------------------------------

@@ -15,6 +15,7 @@ DEFAULTS = {
     "last_update_check": "",   # 過去問の更新を最後に確認した日時（F-611）
     "secondary": "off",        # 二次判定: off（使わない）/ claude（外部 AI。欄の切り抜きだけを送る）
     "secondary_model": "claude-opus-5-5",
+    "spot_size": 40,           # 抜き取り確認で 1 回に選ぶ欄の数（F-314）
 }
 
 

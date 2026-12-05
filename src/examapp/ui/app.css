@@ -307,3 +307,16 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 .crop { border: 1px solid var(--line); border-radius: 8px; padding: 8px; margin: 0 0 16px; background: #fff; overflow-x: auto; }
 .crop img { display: block; max-width: 100%; height: auto; }
 .issue-c { border-top: 1px solid var(--line); padding: 12px 0; }
+
+/* 抜き取り確認 */
+.spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.spot{border:1px solid var(--line);border-radius:var(--r);padding:10px;background:var(--bg,#fff)}
+.spot.ok{border-color:color-mix(in srgb,var(--line) 60%,#2e7d32)}
+.spot.ng{border-color:var(--red);background:color-mix(in srgb,var(--red) 5%,transparent)}
+.spot-img{height:120px;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:4px;overflow:hidden}
+.spot-img img{max-height:100%;max-width:100%;image-rendering:auto;min-height:96px;object-fit:contain}
+.spot-cap{margin:8px 0 6px;font-size:14px}
+.spot-cap b{font-family:var(--num);font-size:18px}
+.spot-res{margin:0;font-size:13px}
+.spot-keys{display:flex;flex-wrap:wrap;gap:4px}
+.spot .acts{gap:6px}

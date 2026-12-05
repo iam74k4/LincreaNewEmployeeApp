@@ -205,6 +205,24 @@ class Correction(Base):
     __table_args__ = (Index("ix_correction_sheet_q", "sheet_id", "question_no"),)
 
 
+class SpotCheck(Base):
+    """抜き取り確認の 1 欄（要件 F-314）。自動で確定した欄から無作為に選び、担当者が答案の画像と見比べた正しい値を残す。"""
+    __tablename__ = "spot_check"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    session_id: Mapped[str] = mapped_column(ForeignKey("test_session.id"), index=True)
+    round: Mapped[int]                                   # テスト回の中で何回目の抜き取りか
+    sheet_id: Mapped[str] = mapped_column(ForeignKey("sheet.id", ondelete="CASCADE"))
+    question_no: Mapped[int]
+    scan_page_id: Mapped[int | None] = mapped_column(default=None)
+    read: Mapped[str] = mapped_column(String(8))        # 抜き取ったときの読取値（自動で確定した値）
+    kind: Mapped[str] = mapped_column(String(16))
+    confidence: Mapped[float]
+    stage: Mapped[int] = mapped_column(default=1)      # 1: 自前の読取で確定、2: 二次判定で確定
+    truth: Mapped[str | None] = mapped_column(String(8), default=None)   # 担当者が確かめた正しい値（未確認は None）
+    checked_at: Mapped[datetime | None] = mapped_column(default=None)
+    created_at: Mapped[datetime] = mapped_column(default=now)
+
+
 class AuditLog(Base):
     __tablename__ = "audit_log"
     id: Mapped[int] = mapped_column(primary_key=True)

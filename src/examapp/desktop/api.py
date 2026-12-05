@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Protocol
 
 from .. import APP_NAME, __version__
-from ..services import backup, bank, content, results, roster, scanning, second, sessions, settings
+from ..services import backup, bank, content, results, roster, scanning, second, sessions, settings, spot
 from ..services.context import Context, UserError
 
 log = logging.getLogger("examapp.api")
@@ -70,7 +70,7 @@ class Api:
                 "schemes": bank.schemes(c), "stats": bank.stats(c), "issues": len(scanning.issues(c)),
                 "trainees": len(roster.list_trainees(c, active_only=True)), "home": str(c.paths.home),
                 "last_backup": backup.last_backup(c), "update_hint": content.update_hint(c), "reader": c.reader_info(),
-                "secondary": second.status(c)}
+                "secondary": second.status(c), "spot": spot.stats(c)}
 
     # --- テスト回 ---
     @_wrap
@@ -122,6 +122,25 @@ class Api:
     def recheck(self, sid: str):
         """テスト回の要確認の欄を、二次判定で読み直す。"""
         return second.recheck_session(self._ctx, sid)
+
+    # --- 抜き取り確認（F-314） ---
+    @_wrap
+    def spot(self, sid: str):
+        return spot.view(self._ctx, sid)
+
+    @_wrap
+    def spot_start(self, sid: str):
+        return spot.start(self._ctx, sid)
+
+    @_wrap
+    def spot_mark(self, item_id: int, truth: str):
+        return spot.mark(self._ctx, item_id, truth)
+
+    @_wrap
+    def spot_export(self):
+        folder = self._ctx.paths.abs(spot.export(self._ctx))
+        self._shell.open_document(folder)
+        return {"folder": str(folder)}
 
     @_wrap
     def print_graded(self, sid: str, scheme: str, trainee_ids: list | None = None):
