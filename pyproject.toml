@@ -20,6 +20,8 @@ dependencies = [
   "Pillow>=10",
   "zxing-cpp>=2.2",        # QR の読取
   "onnxruntime>=1.17",     # 手書きの解答欄の読取モデル（CPU）
+  "anthropic>=2",          # 二次判定（Claude の画像入力。使うかは設定で決める・既定は使わない）
+  "keyring>=24",           # 二次判定の API キーを Windows の資格情報マネージャーに保存
 ]
 
 [project.optional-dependencies]

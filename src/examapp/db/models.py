@@ -186,6 +186,9 @@ class Reading(Base):
     kind: Mapped[str] = mapped_column(String(16))     # blank / digit / kana / multiple / other / unread
     engine: Mapped[str] = mapped_column(String(32), default="template-v1")
     scan_page_id: Mapped[int | None] = mapped_column(ForeignKey("scan_page.id"), default=None)
+    stage: Mapped[int] = mapped_column(default=1, server_default="1")   # 1: 一次判定（自前のモデル）、2: 二次判定
+    agreed: Mapped[bool | None] = mapped_column(default=None)           # 二次判定: 一次と同じ読みで確定したか
+    second: Mapped[str | None] = mapped_column(String(8), default=None)  # 二次判定の読み（答えが出なければ None）
     created_at: Mapped[datetime] = mapped_column(default=now)
     __table_args__ = (Index("ix_reading_sheet_q", "sheet_id", "question_no"),)
 

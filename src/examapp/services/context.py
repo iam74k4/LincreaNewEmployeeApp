@@ -20,6 +20,7 @@ class Context:
     paths: AppPaths
     db: Database
     _reader: object | None = None
+    second_override: object | None = None   # テスト用: 二次判定の差し替え（services.second.reader）
     _lock: Lock = field(default_factory=Lock)
 
     def reader(self):

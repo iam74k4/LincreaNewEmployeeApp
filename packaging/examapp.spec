@@ -24,7 +24,7 @@ a = Analysis(
     pathex=[str(ROOT / "src")],
     datas=datas,
     binaries=binaries,
-    hiddenimports=collect_submodules("examapp") + collect_submodules("alembic") + ["webview.platforms.edgechromium", "watchdog.observers.read_directory_changes"],
+    hiddenimports=collect_submodules("examapp") + collect_submodules("alembic") + ["webview.platforms.edgechromium", "watchdog.observers.read_directory_changes", "keyring.backends.Windows"],
     excludes=["tkinter", "matplotlib", "pytest", "torch", "onnx"],
 )
 pyz = PYZ(a.pure)

@@ -17,9 +17,10 @@ from typing import Callable
 
 from sqlalchemy import select
 
-from .. import recognize, sheets
+from .. import recognize, secondary, sheets
 from ..db import Reading, ScanBatch, ScanPage, Sheet, TestSession
 from .context import Context, UserError, log
+from . import second
 from .sessions import layout_for
 
 SUPPORTED = {".pdf", ".jpg", ".jpeg", ".png", ".tif", ".tiff", ".bmp"}
@@ -65,31 +66,44 @@ def ingest(ctx: Context, path: str | Path, source: str = "manual", progress: Cal
         s.add(b)
         s.flush()
         bid = b.id
+    sec = {"sent": 0, "agreed": 0, "error": ""}
     try:
-        _process(ctx, bid, dest, progress)
+        sec = _process(ctx, bid, dest, progress)
     except Exception as e:  # noqa: BLE001  ファイル単位の失敗は記録して画面に出す
         log.exception("取込に失敗: %s", src.name)
         with ctx.db.session() as s:
             b = s.get(ScanBatch, bid)
             b.status, b.error = "failed", f"{type(e).__name__}: {e}"[:500]
     with ctx.db.session() as s:
-        return _summary(s.get(ScanBatch, bid))
+        return {**_summary(s.get(ScanBatch, bid)), "secondary": sec}
 
 
-def _process(ctx: Context, bid: int, file: Path, progress) -> None:
+def _process(ctx: Context, bid: int, file: Path, progress) -> dict:
     reader = ctx.reader()
     pages = list(recognize.load_pages(file))
     total = len(pages)
+    pending: list[second.Item] = []   # 二次判定にかける欄（一次判定で確信が持てなかった欄）
+    use_second = second.enabled(ctx)
     for i, gray in enumerate(pages, 1):
         with ctx.db.session() as s:
-            res = recognize.process_page(gray, lambda sid: layout_for(ctx, s, sid), reader)
-            _store_page(ctx, s, bid, i, res, reader.name)
+            lay: dict = {}
+
+            def find(sid: str, s=s, lay=lay):
+                lay["v"] = layout_for(ctx, s, sid)
+                return lay["v"]
+            res = recognize.process_page(gray, find, reader)
+            p = _store_page(ctx, s, bid, i, res, reader.name)
+            if use_second and p.status == "ok":
+                boxes = {b["question"]: b for b in lay["v"]["answer_boxes"]}
+                pending += [second.Item(p.sheet_id, p.id, q, c, recognize.cell_image(res.image, boxes[q], recognize.DPI))
+                            for q, c in res.cells.items() if secondary.needs_second(c)]
         if progress:
             progress(i, total)
     with ctx.db.session() as s:
         b = s.get(ScanBatch, bid)
         b.pages, b.status = total, "done"
         ctx.audit(s, "scan.ingest", b.file_name, batch=bid, pages=total)
+    return second.run(ctx, pending, f"batch {bid}") if pending else {"sent": 0, "agreed": 0, "error": ""}
 
 
 def _store_page(ctx: Context, s, bid: int, page_no: int, res: recognize.PageResult, engine: str) -> ScanPage:

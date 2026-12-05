@@ -37,7 +37,10 @@ def _cells(s, sh: Sheet) -> dict[int, dict]:
     cells: dict[int, dict] = {}
     if sh.scan_page_id is not None:
         for r in s.scalars(select(Reading).where(Reading.sheet_id == sh.id, Reading.scan_page_id == sh.scan_page_id).order_by(Reading.id)):
-            cells[r.question_no] = {"value": r.value, "confidence": r.confidence, "kind": r.kind, "read": r.value, "corrected": False}
+            prev = cells.get(r.question_no)
+            cells[r.question_no] = {"value": r.value, "confidence": r.confidence, "kind": r.kind, "read": r.value, "corrected": False,
+                                    "stage": r.stage, "agreed": r.agreed, "second": r.second,
+                                    "first": prev["read"] if prev and r.stage == 2 else None}
     for c in s.scalars(select(Correction).where(Correction.sheet_id == sh.id).order_by(Correction.id)):
         cell = cells.setdefault(c.question_no, {"value": "", "confidence": 0.0, "kind": "unread", "read": "", "corrected": False})
         cell["value"], cell["corrected"] = c.after, True
@@ -45,7 +48,12 @@ def _cells(s, sh: Sheet) -> dict[int, dict]:
 
 
 def needs_check(cell: dict) -> bool:
-    return not cell["corrected"] and (cell["kind"] in ("multiple", "other", "unread") or cell["confidence"] < LOW_CONFIDENCE)
+    """担当者が確かめる欄。二次判定が一次判定と同じ読みで確定した欄は、確信度にかかわらず確かめなくてよい。"""
+    if cell["corrected"]:
+        return False
+    if cell.get("stage") == 2:
+        return not cell.get("agreed")
+    return cell["kind"] in ("multiple", "other", "unread") or cell["confidence"] < LOW_CONFIDENCE
 
 
 def _grade_sheet(s, ts: TestSession, sh: Sheet, scheme_key: str, cats: list[str], accept_kana: bool) -> tuple[Graded, dict]:
@@ -106,6 +114,7 @@ def sheet_detail(ctx: Context, sheet_id: str, scheme_key: str) -> dict:
             q, c = qmap[row["q"]], cells.get(row["q"], {"read": "", "confidence": 0.0, "kind": "unread", "corrected": False, "value": ""})
             answers.append({"q": row["q"], "value": row["value"], "read": c["read"], "confidence": c["confidence"], "kind": c["kind"],
                             "corrected": c["corrected"], "check": needs_check(c), "correct": row["correct"],
+                            "stage": c.get("stage", 1), "agreed": c.get("agreed"), "second": c.get("second"), "first": c.get("first"),
                             "answer": answer_label(q.answer), "category": row["category"], "exam": q.exam, "source": q.source,
                             "question_id": q.id, "text": q.text})
         log = [{"q": c.question_no, "before": c.before, "after": c.after, "at": c.created_at.isoformat(timespec="seconds")}

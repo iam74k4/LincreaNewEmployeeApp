@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Protocol
 
 from .. import APP_NAME, __version__
-from ..services import backup, bank, content, results, roster, scanning, sessions, settings
+from ..services import backup, bank, content, results, roster, scanning, second, sessions, settings
 from ..services.context import Context, UserError
 
 log = logging.getLogger("examapp.api")
@@ -69,7 +69,8 @@ class Api:
         return {"app": APP_NAME, "version": __version__, "native": self._shell.native, "settings": settings.get_all(c),
                 "schemes": bank.schemes(c), "stats": bank.stats(c), "issues": len(scanning.issues(c)),
                 "trainees": len(roster.list_trainees(c, active_only=True)), "home": str(c.paths.home),
-                "last_backup": backup.last_backup(c), "update_hint": content.update_hint(c), "reader": c.reader_info()}
+                "last_backup": backup.last_backup(c), "update_hint": content.update_hint(c), "reader": c.reader_info(),
+                "secondary": second.status(c)}
 
     # --- テスト回 ---
     @_wrap
@@ -116,6 +117,11 @@ class Api:
     @_wrap
     def correct(self, sheet_id: str, q: int, value: str):
         return results.correct(self._ctx, sheet_id, q, value)
+
+    @_wrap
+    def recheck(self, sid: str):
+        """テスト回の要確認の欄を、二次判定で読み直す。"""
+        return second.recheck_session(self._ctx, sid)
 
     @_wrap
     def print_graded(self, sid: str, scheme: str, trainee_ids: list | None = None):
@@ -279,6 +285,25 @@ class Api:
     @_wrap
     def update_settings(self, values: dict):
         return settings.update(self._ctx, values)
+
+    @_wrap
+    def secondary_status(self):
+        return second.status(self._ctx)
+
+    @_wrap
+    def secondary_set_key(self, key: str):
+        """外部 AI の API キーを Windows の資格情報マネージャーに保存する（空なら消す）。"""
+        from .. import secondary
+        try:
+            secondary.set_key((key or "").strip())
+        except Exception as e:  # noqa: BLE001
+            log.warning("API キーを保存できない: %s", e)
+            raise UserError("API キーを保存できません（この PC の資格情報マネージャーを使えません）") from e
+        return second.status(self._ctx)
+
+    @_wrap
+    def secondary_test(self):
+        return second.test_connection(self._ctx)
 
     @_wrap
     def pick_folder(self):

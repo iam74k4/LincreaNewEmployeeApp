@@ -19,6 +19,7 @@ const FLOOR_TIP = "分野別の下限の目安。IT パスポートの合格基�
 const SCHEME_TIP = "新制度は 2027 年度からの試験の分け方（IPA の案）。全問題に両方の分野が付いているので、過去の結果もどちらでも集計できます。";
 const CHECK_TIP = "読取の信頼度が低い欄・2 つ書かれた欄・数字として読めない字の欄。答案の画面で確かめてください。";
 const readerLabel = r => !r ? "" : !r.model ? "字形の照合（読取モデルが見つかりません）" : `${r.custom ? "学習し直したモデル" : "同梱のモデル"}（${r.name}）`;
+const secondNote = a => a.agreed ? "二次判定でも同じ読みでした（確定）" : a.second == null ? "二次判定でも決まりませんでした" : `二次判定の読みは「${lab(a.second)}」${a.first != null && a.first !== a.value ? `（自前の読取は「${lab(a.first)}」）` : "（自前の読取と違います）"}`;
 const KIND_NOTE = { kana: "カタカナで書かれています（設定に従って数字として採点）", other: "数字として読めない字です。表示は仮の値です" };
 
 /* ---------- 状態 ---------- */
@@ -139,7 +140,7 @@ V.results = async id => {
   return `<a class="back" href="#home">← テスト</a>
   <div class="head"><div><h1>${esc(r.session.label)}</h1><p class="meta">${esc(r.session.date)}・${r.session.n} 問・${r.people.length} 名${r.people.length ? `・平均 ${pc(r.average.total)}%` : ""}</p></div>
     <div class="acts">${schemeSeg()}<details class="menu"><summary class="btn" aria-label="その他の操作">…</summary><div class="menu-list">
-        <a class="btn" href="#analysis/${esc(r.session.id)}">この回の分析</a><a class="btn" href="#session/${esc(r.session.id)}">問題冊子・解答用紙</a></div></details>
+        <a class="btn" href="#analysis/${esc(r.session.id)}">この回の分析</a><a class="btn" href="#session/${esc(r.session.id)}">問題冊子・解答用紙</a>${boot.secondary?.enabled && r.people.some(p => p.check) ? `<button class="btn" data-act="recheck" data-s="${esc(r.session.id)}">要確認の欄を二次判定で読み直す</button>` : ""}</div></details>
       ${r.people.length ? `<button class="btn primary" data-act="print-all" data-s="${esc(r.session.id)}">全員分を印刷</button>` : ""}</div></div>
   ${r.people.length ? `<table><thead><tr>${th("name", "氏名")}${th("total", "総合", 1)}${C.map(c => th(c, c, 1)).join("")}</tr></thead><tbody>
   ${rows.map(p => `<tr class="rowlink" tabindex="0" data-act="go" data-go="sheet/${esc(p.sheet_id)}" data-t="${esc(p.trainee.id)}">
@@ -185,7 +186,7 @@ V.sheet = async id => {
   const fix = `<div class="qhead"><h2>問${cur.q}</h2>${cur.check ? `<span class="chip warn" data-tip="${esc(CHECK_TIP)}" tabindex="0">要確認</span>` : cur.corrected ? `<span class="chip">修正済み</span>` : ""}</div>
       <p class="sub" style="margin:2px 0 0;font-size:13px">${esc(cur.source)}・${esc(cur.category)}</p>
       <div class="reading">${thumb(d, cur.q)}
-        <div><span class="sub" style="font-size:13px">読取</span><div class="val">${esc(lab(cur.value))}</div>${!cur.corrected && KIND_NOTE[cur.kind] ? `<p class="sub" style="margin:2px 0 0;font-size:12px">${KIND_NOTE[cur.kind]}</p>` : ""}
+        <div><span class="sub" style="font-size:13px">読取</span><div class="val">${esc(lab(cur.value))}</div>${!cur.corrected && KIND_NOTE[cur.kind] ? `<p class="sub" style="margin:2px 0 0;font-size:12px">${KIND_NOTE[cur.kind]}</p>` : ""}${!cur.corrected && cur.stage === 2 ? `<p class="sub" id="sec-note" style="margin:2px 0 0;font-size:12px">${secondNote(cur)}</p>` : ""}
           <p style="margin:6px 0 0">${cur.correct ? "○ 正解" : `<span class="red">× 不正解</span>`}　<span class="sub">正解 ${esc(cur.answer)}${KANA[cur.answer] ? `（${KANA[cur.answer]}）` : ""}${cur.corrected ? `・元の読取 ${esc(lab(cur.read))}` : ""}</span></p></div></div>
       <div class="keypad" role="group" aria-label="読取を修正">${["1", "2", "3", "4"].map(v => `<button class="btn line ${cur.value === v ? "on" : ""}" data-act="set" data-v="${v}" aria-pressed="${cur.value === v}" aria-label="${v} に修正">${v}</button>`).join("")}</div>
       <div class="acts"><button class="btn small line ${cur.value === "" ? "on" : ""}" data-act="set" data-v="" aria-pressed="${cur.value === ""}">無解答</button><button class="btn small line ${cur.value === "複数" ? "on" : ""}" data-act="set" data-v="複数" aria-pressed="${cur.value === "複数"}" data-tip="複数記入は無効（誤答）">複数</button></div>
@@ -306,6 +307,8 @@ V.scan = async () => {
   const done = st.results.length ? resultHTML(st.results) : "";
   return head + done + (await issuesHTML(issues)) + (st.results.length ? `<div class="acts" style="margin-top:24px"><button class="btn" data-act="scan-new">ほかを取り込む</button></div>` : drop);
 };
+const secSum = (results, k) => results.reduce((a, r) => a + ((r.secondary || {})[k] || 0), 0);
+const secErrors = results => [...new Set(results.map(r => (r.secondary || {}).error).filter(Boolean))];
 function resultHTML(results) {
   const sum = k => results.reduce((a, r) => a + (r[k] || 0), 0), sessions = [...new Set(results.flatMap(r => r.sessions))];
   const failed = results.filter(r => r.status === "failed");
@@ -316,7 +319,9 @@ function resultHTML(results) {
       ${results.map(r => `<li><b>${r.pages}</b><span>${esc(r.file)}　ページ${r.already ? "（取り込み済み）" : ""}</span><span></span></li>`).join("")}
       <li><b>${sum("rotated180")}</b><span>上下逆を補正</span><span></span></li>
       <li><b>${sum("duplicate")}</b><span>二重スキャン（先のページを採用）</span><span></span></li>
-      <li><b>${sum("unreadable") + sum("unknown")}</b><span>読めないページ・別の用紙</span><span></span></li></ul></div></details>`;
+      <li><b>${sum("unreadable") + sum("unknown")}</b><span>読めないページ・別の用紙</span><span></span></li>
+      ${secSum(results, "sent") ? `<li><b>${secSum(results, "sent")}</b><span>二次判定で読み直した欄（うち ${secSum(results, "agreed")} 欄を確定）</span><span></span></li>` : ""}</ul></div></details>
+    ${secErrors(results).map(e => `<div class="alert"><p><b>二次判定を使えませんでした</b>　${esc(e)}　確信が持てない欄は要確認のままです。結果の画面から読み直せます。</p></div>`).join("")}`;
 }
 async function issuesHTML(issues) {
   if (!issues.length) return "";
@@ -451,6 +456,11 @@ V.data = async id => {
         <div class="acts"><input id="st-backup" type="text" value="${esc(s.backup_folder)}" style="flex:1">${boot.native ? `<button type="button" class="btn line" data-act="pick-folder" data-for="st-backup">選ぶ</button>` : ""}</div></div>
       <div class="field"><label class="lab" for="st-keep">バックアップの世代</label><input id="st-keep" type="number" min="1" max="365" value="${esc(s.backup_keep)}" style="width:120px"></div>
       <div class="field"><label class="checks"><label><input id="st-kana" type="checkbox" ${s.accept_kana ? "checked" : ""}>解答欄のカタカナ（ア〜エ）を数字として採点する</label></label></div>
+      <fieldset class="field" id="st-second"><legend class="lab">二次判定${info("自前の読取で確信が持てない欄だけを、外部 AI（Claude）で読み直します。2 回聞いて同じ答えで、しかも自前の読取と同じなら確定し、違えば要確認のまま残します。送るのは解答欄の切り抜きだけで、氏名・QR・社員番号は送りません。社外に送ってよいか、社内の規程を確かめてから使ってください。")}</legend>
+        <div class="checks"><label><input type="radio" name="st-sec" value="off" ${s.secondary === "off" ? "checked" : ""}>使わない（確信が持てない欄は要確認にする）</label>
+          <label><input type="radio" name="st-sec" value="claude" ${s.secondary === "claude" ? "checked" : ""}>外部 AI（Claude）で読み直す</label></div>
+        <div class="acts" style="margin-top:8px"><input id="st-sec-key" type="password" autocomplete="off" placeholder="${boot.secondary?.has_key ? "API キーは保存済み（変えるときだけ入力）" : "API キー（sk-ant-…）"}" style="flex:1" aria-label="API キー"><button type="button" class="btn line" data-act="sec-key">キーを保存</button><button type="button" class="btn line" data-act="sec-test">接続を試す</button></div>
+        <div class="field" style="margin-top:8px"><label class="lab" for="st-sec-model">モデル</label><input id="st-sec-model" type="text" value="${esc(s.secondary_model)}" style="width:220px"></div></fieldset>
       <div class="acts"><button class="btn primary" type="submit">保存</button><button type="button" class="btn line" data-act="backup-now">今すぐバックアップ</button></div>
       <dl class="kv" style="margin-top:32px"><dt>データフォルダ</dt><dd>${esc(boot.home)}</dd><dt>最後のバックアップ</dt><dd>${esc(boot.last_backup || "なし")}</dd><dt>バージョン</dt><dd>${esc(boot.version)}</dd><dt>読取</dt><dd>${esc(readerLabel(boot.reader))}</dd></dl></form>`;
   }
@@ -616,6 +626,15 @@ document.addEventListener("click", async e => {
   if (act === "c-issues") { modal.close(); state.qf = { ...state.qf, status: "issues", exam: "", year: "", category: "", text: "" }; if (location.hash === "#data/questions") render(); else go("data/questions"); }
   if (act === "q-active") { const r = await run(() => api.set_question_active(d.q, d.v === "1"), el); if (r) { toast(r.active ? "出題の対象に戻しました" : "出題の対象から外しました"); await refreshBoot(); openSideQuestion(d.q); render(); } }
   if (act === "pick-folder") { const p = await run(() => api.pick_folder()); if (p) document.getElementById(d.for).value = p; }
+  if (act === "sec-key") {
+    const inp = document.getElementById("st-sec-key"), r = await run(() => api.secondary_set_key(inp.value), el);
+    if (r) { boot.secondary = r; inp.value = ""; inp.placeholder = r.has_key ? "API キーは保存済み（変えるときだけ入力）" : "API キー（sk-ant-…）"; toast(r.has_key ? "API キーを保存しました" : "API キーを消しました"); }
+  }
+  if (act === "sec-test") { const r = await run(() => api.secondary_test(), el); if (r) toast(`つながりました（${r.engine}）`); }
+  if (act === "recheck") {
+    const r = await run(() => api.recheck(d.s), el);
+    if (r) { toast(r.error ? `二次判定を使えませんでした: ${r.error}` : r.sent ? `${r.sent} 欄を読み直し、${r.agreed} 欄を確定しました` : "読み直す欄はありません"); render(); }
+  }
   if (act === "backup-now") { const r = await run(() => api.backup_now(), el); if (r) { toast("バックアップしました"); await refreshBoot(); render(); } }
 });
 document.addEventListener("keydown", e => {
@@ -680,9 +699,11 @@ view.addEventListener("submit", async e => {
   e.preventDefault();
   if (e.target.id === "settings-form") {
     const values = { watch_folder: document.getElementById("st-watch").value.trim(), backup_folder: document.getElementById("st-backup").value.trim(),
-      backup_keep: +document.getElementById("st-keep").value || 30, accept_kana: document.getElementById("st-kana").checked };
+      backup_keep: +document.getElementById("st-keep").value || 30, accept_kana: document.getElementById("st-kana").checked,
+      secondary: (document.querySelector('input[name="st-sec"]:checked') || {}).value || "off",
+      secondary_model: document.getElementById("st-sec-model").value.trim() || "claude-opus-5-5" };
     const r = await run(() => api.update_settings(values), e.submitter);
-    if (r) { boot.settings = r; toast("保存しました"); }
+    if (r) { boot.settings = r; await refreshBoot(); toast("保存しました"); }
     return;
   }
   if (e.target.id === "create-form") {
