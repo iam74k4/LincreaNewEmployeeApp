@@ -19,7 +19,7 @@ from pathlib import Path
 
 import numpy as np
 
-from examapp.handwriting import CLASSES
+from examapp.handwriting import CLASSES, INKED_BLANK
 
 from .dataset import Data, real
 
@@ -37,6 +37,8 @@ def predict(model, d: Data) -> tuple[np.ndarray, np.ndarray]:
         fn = model.probabilities if hasattr(model, "probabilities") else model
         p = np.concatenate([fn(d.x[k][i:i + 4096].astype(np.float32) / 255) for i in range(0, int(k.sum()), 4096)])
         pred[k], conf[k] = p.argmax(1), p.max(1)
+        inked_blank = k & (pred == BLANK)
+        conf[inked_blank] = np.minimum(conf[inked_blank], INKED_BLANK)   # アプリと同じ（to_cell_read）
     return pred, conf
 
 

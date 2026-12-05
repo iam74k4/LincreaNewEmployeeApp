@@ -23,6 +23,7 @@ SIZE = 32                 # モデルの入力（32×32、インク = 1）
 BOX = 24                  # 字の長い辺をこの大きさにそろえる（MNIST と同じ考え方で、周りに余白を残す）
 CLASSES = ("blank", "1", "2", "3", "4", "ア", "イ", "ウ", "エ", "multiple", "other")
 KANA = ("ア", "イ", "ウ", "エ")
+INKED_BLANK = 0.5         # インクが残っているのに空欄と読んだ欄の信頼度の上限（必ず要確認にする）
 PACKAGED = Path(__file__).with_name("models") / "digits.onnx"
 MODEL_FILE = "digits.onnx"
 
@@ -202,7 +203,9 @@ def cell_read_blank():
 def to_cell_read(p: np.ndarray):
     """確率 → 読取の結果。
 
-    - 空欄・1〜4・複数記入はそのまま。カタカナは文字のまま残し、採点の設定（F-306a）で数字に読み替える。
+    - 空欄は、インクが残っている欄（ふるいを通った欄）なので信頼度を INKED_BLANK までに抑えて要確認にする。
+      薄く書いた数字を消し跡と取り違えて無解答にすると、正しく書いた人が × になるため。
+    - 1〜4・複数記入はそのまま。カタカナは文字のまま残し、採点の設定（F-306a）で数字に読み替える。
     - 「その他」は、次に確率の高い答えを仮の値にして信頼度を低くする（技術検討書 §4.6 の案 ①）。
       修正画面で確認が必要な欄として先頭に出る。
     """
@@ -211,7 +214,7 @@ def to_cell_read(p: np.ndarray):
     best = CLASSES[order[0]]
     conf = round(float(p[order[0]]), 3)
     if best == "blank":
-        return CellRead("", conf, "blank")
+        return CellRead("", min(conf, INKED_BLANK), "blank")
     if best == "multiple":
         return CellRead("複数", conf, "multiple")
     if best in KANA:

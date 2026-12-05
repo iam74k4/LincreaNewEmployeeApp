@@ -96,7 +96,7 @@ def _p(**kv) -> np.ndarray:
 
 
 def test_to_cell_read_maps_each_kind():
-    assert hw.to_cell_read(_p(blank_=0.97, d1=0.03)) == CellRead("", 0.97, "blank")
+    assert hw.to_cell_read(_p(blank_=0.97, d1=0.03)) == CellRead("", hw.INKED_BLANK, "blank")     # インクがある欄の空欄は要確認
     assert hw.to_cell_read(_p(d3=0.9, d2=0.1)) == CellRead("3", 0.9, "digit")
     assert hw.to_cell_read(_p(k=0.8, d3=0.2)) == CellRead("ウ", 0.8, "kana")       # 採点の設定でウ→3 に読み替える
     assert hw.to_cell_read(_p(multi=0.95, d2=0.05)) == CellRead("複数", 0.95, "multiple")
