@@ -183,7 +183,7 @@ class Reading(Base):
     question_no: Mapped[int]
     value: Mapped[str] = mapped_column(String(8))
     confidence: Mapped[float]
-    kind: Mapped[str] = mapped_column(String(16))     # blank / digit / multiple
+    kind: Mapped[str] = mapped_column(String(16))     # blank / digit / kana / multiple / other / unread
     engine: Mapped[str] = mapped_column(String(32), default="template-v1")
     scan_page_id: Mapped[int | None] = mapped_column(ForeignKey("scan_page.id"), default=None)
     created_at: Mapped[datetime] = mapped_column(default=now)

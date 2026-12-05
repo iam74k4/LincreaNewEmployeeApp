@@ -23,11 +23,18 @@ class Context:
     _lock: Lock = field(default_factory=Lock)
 
     def reader(self):
+        """欄の読取。学習済みモデル（データフォルダの models/digits.onnx → 同梱）、なければ字形の照合。"""
         with self._lock:
             if self._reader is None:
-                from ..recognize import TemplateReader
-                self._reader = TemplateReader()
+                from ..handwriting import load_reader
+                self._reader = load_reader(self.paths.home)
             return self._reader
+
+    def reader_info(self) -> dict:
+        r = self.reader()
+        info = getattr(r, "info", None)
+        return {"name": r.name, "model": bool(info), "custom": bool(info) and info.path.parent == self.paths.home / "models",
+                "trained_on": info.trained_on if info else ""}
 
     @staticmethod
     def audit(s, action: str, target: str, **detail) -> None:

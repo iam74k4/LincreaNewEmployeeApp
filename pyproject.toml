@@ -19,10 +19,12 @@ dependencies = [
   "numpy>=1.26",
   "Pillow>=10",
   "zxing-cpp>=2.2",        # QR の読取
+  "onnxruntime>=1.17",     # 手書きの解答欄の読取モデル（CPU）
 ]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+train = ["torch>=2.2", "onnx>=1.15"]   # 読取モデルの学習（tools/handwriting）。アプリには入れない
 build = ["pyinstaller>=6"]
 
 [project.scripts]
@@ -33,7 +35,7 @@ where = ["src"]
 include = ["examapp*", "examcore*"]
 
 [tool.setuptools.package-data]
-examapp = ["ui/*", "data/*.json", "migrations/*.py", "migrations/*.mako", "migrations/versions/*.py", "assets/fonts/*"]
+examapp = ["ui/*", "data/*.json", "migrations/*.py", "migrations/*.mako", "migrations/versions/*.py", "assets/fonts/*", "models/*.onnx"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/python"]

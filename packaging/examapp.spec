@@ -11,12 +11,13 @@ datas = [
     (str(APP / "ui"), "examapp/ui"),
     (str(APP / "migrations"), "examapp/migrations"),
     (str(APP / "data"), "examapp/data"),
+    (str(APP / "models"), "examapp/models"),   # 手書きの読取モデル（ONNX）
 ]
 if (APP / "assets").exists():
     datas.append((str(APP / "assets"), "examapp/assets"))
 datas += collect_data_files("reportlab")
 datas += collect_data_files("pypdfium2_raw") + collect_data_files("pypdfium2")
-binaries = collect_dynamic_libs("pypdfium2_raw") + collect_dynamic_libs("zxingcpp")
+binaries = collect_dynamic_libs("pypdfium2_raw") + collect_dynamic_libs("zxingcpp") + collect_dynamic_libs("onnxruntime")
 
 a = Analysis(
     [str(APP / "__main__.py")],
@@ -24,7 +25,7 @@ a = Analysis(
     datas=datas,
     binaries=binaries,
     hiddenimports=collect_submodules("examapp") + collect_submodules("alembic") + ["webview.platforms.edgechromium", "watchdog.observers.read_directory_changes"],
-    excludes=["tkinter", "matplotlib", "pytest"],
+    excludes=["tkinter", "matplotlib", "pytest", "torch", "onnx"],
 )
 pyz = PYZ(a.pure)
 exe = EXE(

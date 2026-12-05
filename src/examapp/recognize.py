@@ -2,8 +2,8 @@
 
 処理の順: ページの画像 → 四隅のマーカーで用紙の座標にそろえる（候補を順に試す）→ QR で用紙を特定 →
 その用紙のレイアウトで枠線の位置を検証 → 欄を切り出して読む。
-欄の読取は差し替え口（CellReader）にしてある。今は字形の照合（見本と同じ方式）。
-本番は手書き数字で学習したモデル（ONNX）に差し替える（技術検討書 §5・要件 §8）。
+欄の読取は差し替え口（CellReader）にしてある。本番は手書きで学習したモデル（handwriting.ModelReader・ONNX）で読む。
+字形の照合（TemplateReader）は、モデルが使えないときの予備と、見本の作成用（技術検討書 §4・要件 §8）。
 """
 
 from __future__ import annotations
@@ -186,7 +186,7 @@ def read_qr_region(rect: np.ndarray, dpi: int) -> tuple[str | None, bool]:
 class CellRead:
     value: str        # "1"〜"4"、"" は無解答、"複数"
     confidence: float
-    kind: str         # blank / digit / multiple
+    kind: str         # blank / digit / kana（ア〜エで記入）/ multiple / other（読めない字。value は仮の値）
 
 
 class CellReader(Protocol):
@@ -289,7 +289,9 @@ def process_page(gray: np.ndarray, layout_for: Callable[[str], dict | None], rea
         if score < FRAME_MIN:
             best = PageResult("unreadable", n_markers, round(score, 3), flipped, text, parsed, "補正後の枠線の位置が合わない", gray)
             continue
-        cells = {b["question"]: reader.read(cell_image(img, b, dpi)) for b in lay["answer_boxes"]}
+        crops = [cell_image(img, b, dpi) for b in lay["answer_boxes"]]
+        reads = reader.read_batch(crops) if hasattr(reader, "read_batch") else [reader.read(c) for c in crops]
+        cells = {b["question"]: r for b, r in zip(lay["answer_boxes"], reads)}
         return PageResult("ok", n_markers, round(score, 3), flipped, text, parsed, "", img, cells)
     return best
 

@@ -17,7 +17,9 @@ const lab = v => (v === "" ? "無解答" : v);
 const info = text => `<button type="button" class="info" data-tip="${esc(text)}" aria-label="説明: ${esc(text)}">i</button>`;
 const FLOOR_TIP = "分野別の下限の目安。IT パスポートの合格基準を正答率に置き換えた参考値（本番は IRT 方式）。新制度の基準は未発表のため、同じ値を仮に使っています。";
 const SCHEME_TIP = "新制度は 2027 年度からの試験の分け方（IPA の案）。全問題に両方の分野が付いているので、過去の結果もどちらでも集計できます。";
-const CHECK_TIP = "読取の信頼度が低い欄・2 つ書かれた欄・読めなかった欄。答案の画面で確かめてください。";
+const CHECK_TIP = "読取の信頼度が低い欄・2 つ書かれた欄・数字として読めない字の欄。答案の画面で確かめてください。";
+const readerLabel = r => !r ? "" : !r.model ? "字形の照合（読取モデルが見つかりません）" : `${r.custom ? "学習し直したモデル" : "同梱のモデル"}（${r.name}）`;
+const KIND_NOTE = { kana: "カタカナで書かれています（設定に従って数字として採点）", other: "数字として読めない字です。表示は仮の値です" };
 
 /* ---------- 状態 ---------- */
 const boot = { settings: {}, schemes: [], stats: { years: [], counts: {} }, trainees: 0, native: false };
@@ -183,7 +185,7 @@ V.sheet = async id => {
   const fix = `<div class="qhead"><h2>問${cur.q}</h2>${cur.check ? `<span class="chip warn" data-tip="${esc(CHECK_TIP)}" tabindex="0">要確認</span>` : cur.corrected ? `<span class="chip">修正済み</span>` : ""}</div>
       <p class="sub" style="margin:2px 0 0;font-size:13px">${esc(cur.source)}・${esc(cur.category)}</p>
       <div class="reading">${thumb(d, cur.q)}
-        <div><span class="sub" style="font-size:13px">読取</span><div class="val">${esc(lab(cur.value))}</div>
+        <div><span class="sub" style="font-size:13px">読取</span><div class="val">${esc(lab(cur.value))}</div>${!cur.corrected && KIND_NOTE[cur.kind] ? `<p class="sub" style="margin:2px 0 0;font-size:12px">${KIND_NOTE[cur.kind]}</p>` : ""}
           <p style="margin:6px 0 0">${cur.correct ? "○ 正解" : `<span class="red">× 不正解</span>`}　<span class="sub">正解 ${esc(cur.answer)}${KANA[cur.answer] ? `（${KANA[cur.answer]}）` : ""}${cur.corrected ? `・元の読取 ${esc(lab(cur.read))}` : ""}</span></p></div></div>
       <div class="keypad" role="group" aria-label="読取を修正">${["1", "2", "3", "4"].map(v => `<button class="btn line ${cur.value === v ? "on" : ""}" data-act="set" data-v="${v}" aria-pressed="${cur.value === v}" aria-label="${v} に修正">${v}</button>`).join("")}</div>
       <div class="acts"><button class="btn small line ${cur.value === "" ? "on" : ""}" data-act="set" data-v="" aria-pressed="${cur.value === ""}">無解答</button><button class="btn small line ${cur.value === "複数" ? "on" : ""}" data-act="set" data-v="複数" aria-pressed="${cur.value === "複数"}" data-tip="複数記入は無効（誤答）">複数</button></div>
@@ -450,7 +452,7 @@ V.data = async id => {
       <div class="field"><label class="lab" for="st-keep">バックアップの世代</label><input id="st-keep" type="number" min="1" max="365" value="${esc(s.backup_keep)}" style="width:120px"></div>
       <div class="field"><label class="checks"><label><input id="st-kana" type="checkbox" ${s.accept_kana ? "checked" : ""}>解答欄のカタカナ（ア〜エ）を数字として採点する</label></label></div>
       <div class="acts"><button class="btn primary" type="submit">保存</button><button type="button" class="btn line" data-act="backup-now">今すぐバックアップ</button></div>
-      <dl class="kv" style="margin-top:32px"><dt>データフォルダ</dt><dd>${esc(boot.home)}</dd><dt>最後のバックアップ</dt><dd>${esc(boot.last_backup || "なし")}</dd><dt>バージョン</dt><dd>${esc(boot.version)}</dd></dl></form>`;
+      <dl class="kv" style="margin-top:32px"><dt>データフォルダ</dt><dd>${esc(boot.home)}</dd><dt>最後のバックアップ</dt><dd>${esc(boot.last_backup || "なし")}</dd><dt>バージョン</dt><dd>${esc(boot.version)}</dd><dt>読取</dt><dd>${esc(readerLabel(boot.reader))}</dd></dl></form>`;
   }
   return `<div class="head"><div><h1>名簿・問題</h1>${tab === "questions" ? `<p class="meta">${boot.stats.total} 問${boot.stats.latest?.length ? `・最新 ${esc(boot.stats.latest[0].label)}` : ""}</p>` : ""}</div><div class="acts">${action}</div></div>
   ${tabsHTML("data", tab, [["questions", `問題 ${boot.stats.total}`], ["roster", `受講者 ${boot.trainees}`], ["settings", "設定"]])}

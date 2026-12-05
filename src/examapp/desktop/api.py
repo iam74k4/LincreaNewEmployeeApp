@@ -69,7 +69,7 @@ class Api:
         return {"app": APP_NAME, "version": __version__, "native": self._shell.native, "settings": settings.get_all(c),
                 "schemes": bank.schemes(c), "stats": bank.stats(c), "issues": len(scanning.issues(c)),
                 "trainees": len(roster.list_trainees(c, active_only=True)), "home": str(c.paths.home),
-                "last_backup": backup.last_backup(c), "update_hint": content.update_hint(c)}
+                "last_backup": backup.last_backup(c), "update_hint": content.update_hint(c), "reader": c.reader_info()}
 
     # --- テスト回 ---
     @_wrap

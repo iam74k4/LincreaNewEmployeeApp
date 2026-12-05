@@ -45,7 +45,7 @@ def _cells(s, sh: Sheet) -> dict[int, dict]:
 
 
 def needs_check(cell: dict) -> bool:
-    return not cell["corrected"] and (cell["kind"] in ("multiple", "unread") or cell["confidence"] < LOW_CONFIDENCE)
+    return not cell["corrected"] and (cell["kind"] in ("multiple", "other", "unread") or cell["confidence"] < LOW_CONFIDENCE)
 
 
 def _grade_sheet(s, ts: TestSession, sh: Sheet, scheme_key: str, cats: list[str], accept_kana: bool) -> tuple[Graded, dict]:
