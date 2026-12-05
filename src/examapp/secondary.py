@@ -110,6 +110,45 @@ def _png(cell: np.ndarray, size: int = 96) -> str:
     return base64.standard_b64encode(buf.tobytes()).decode()
 
 
+def ask_json(client, model: str, system: str, content: list, schema: dict, max_tokens: int = 8000) -> dict | None:
+    """Claude に聞いて、JSON スキーマどおりの答えを返す（二次判定・問題の分類で共用）。
+
+    断られた・途中で切れた・JSON でない答えは None。鍵・つながらない・混雑などは SecondaryUnavailable にまとめる。
+    """
+    import anthropic
+    try:
+        resp = client.beta.messages.create(
+            model=model,
+            max_tokens=max_tokens,
+            betas=["server-side-fallback-2026-07-01"],
+            fallbacks="default",   # 安全上の判定で断られたとき、別のモデルで続ける
+            system=system,
+            output_config={"effort": "low", "format": {"type": "json_schema", "schema": schema}},
+            messages=[{"role": "user", "content": content}],
+        )
+    except anthropic.AuthenticationError as e:
+        raise SecondaryUnavailable("外部 AI の API キーが正しくありません。設定で入れ直してください") from e
+    except anthropic.PermissionDeniedError as e:
+        raise SecondaryUnavailable("この API キーでは外部 AI を使えません（権限）") from e
+    except anthropic.NotFoundError as e:
+        raise SecondaryUnavailable(f"外部 AI のモデル {model} が見つかりません。設定のモデル名を確かめてください") from e
+    except anthropic.RateLimitError as e:
+        raise SecondaryUnavailable("外部 AI が混み合っています。しばらくしてからやり直してください") from e
+    except anthropic.APIStatusError as e:
+        raise SecondaryUnavailable(f"外部 AI がエラーを返しました（{e.status_code}）") from e
+    except anthropic.APIConnectionError as e:
+        raise SecondaryUnavailable("外部 AI につながりません（ネットワーク・プロキシの設定を確かめてください）") from e
+    if resp.stop_reason != "end_turn":   # 断られた・途中で切れた: この回の答えは使わない
+        log.warning("外部 AI の答えを使わない: stop_reason=%s", resp.stop_reason)
+        return None
+    text = next((b.text for b in resp.content if b.type == "text"), "")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        log.warning("外部 AI の答えが JSON でない")
+        return None
+
+
 class ClaudeReader:
     """Claude の画像入力で読む。1 回の問い合わせに最大 chunk 欄。順番を変えて votes 回聞き、すべて同じ答えの欄だけ採用する。"""
 
@@ -136,42 +175,13 @@ class ClaudeReader:
 
     def _ask(self, images: list[str]) -> dict[int, str]:
         """欄の画像の並び → {並びの番号: 分類}。答えが不完全なら、その欄は含めない。"""
-        import anthropic
         content = []
         for n, img in enumerate(images, 1):
             content.append({"type": "text", "text": f"欄 {n}"})
             content.append({"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": img}})
         content.append({"type": "text", "text": f"欄 1〜{len(images)} をすべて分類し、id に欄の番号を入れてください。"})
-        try:
-            resp = self.client.beta.messages.create(
-                model=self.model,
-                max_tokens=8000,
-                betas=["server-side-fallback-2026-07-01"],
-                fallbacks="default",   # 安全上の判定で断られたとき、別のモデルで続ける
-                system=SYSTEM,
-                output_config={"effort": "low", "format": {"type": "json_schema", "schema": SCHEMA}},
-                messages=[{"role": "user", "content": content}],
-            )
-        except anthropic.AuthenticationError as e:
-            raise SecondaryUnavailable("外部 AI の API キーが正しくありません。設定で入れ直してください") from e
-        except anthropic.PermissionDeniedError as e:
-            raise SecondaryUnavailable("この API キーでは外部 AI を使えません（権限）") from e
-        except anthropic.NotFoundError as e:
-            raise SecondaryUnavailable(f"外部 AI のモデル {self.model} が見つかりません。設定のモデル名を確かめてください") from e
-        except anthropic.RateLimitError as e:
-            raise SecondaryUnavailable("外部 AI が混み合っています。しばらくしてから読み直してください") from e
-        except anthropic.APIStatusError as e:
-            raise SecondaryUnavailable(f"外部 AI がエラーを返しました（{e.status_code}）") from e
-        except anthropic.APIConnectionError as e:
-            raise SecondaryUnavailable("外部 AI につながりません（ネットワーク・プロキシの設定を確かめてください）") from e
-        if resp.stop_reason != "end_turn":   # 断られた・途中で切れた: この回の答えは使わない
-            log.warning("二次判定の答えを使わない: stop_reason=%s", resp.stop_reason)
-            return {}
-        text = next((b.text for b in resp.content if b.type == "text"), "")
-        try:
-            data = json.loads(text)
-        except json.JSONDecodeError:
-            log.warning("二次判定の答えが JSON でない")
+        data = ask_json(self.client, self.model, SYSTEM, content, SCHEMA)
+        if data is None:
             return {}
         got = {}
         for c in data.get("cells", []):
@@ -209,10 +219,14 @@ def has_key() -> bool:
     return bool(get_key() or os.environ.get("ANTHROPIC_API_KEY"))
 
 
-def claude_reader(model: str = DEFAULT_MODEL) -> ClaudeReader:
+def make_client(timeout: float = 60.0):
+    """Anthropic のクライアント。鍵は資格情報マネージャー、なければ環境変数 ANTHROPIC_API_KEY。"""
     import anthropic
     key = get_key()
     if not key and not os.environ.get("ANTHROPIC_API_KEY"):
         raise SecondaryUnavailable("外部 AI の API キーが設定されていません")
-    client = anthropic.Anthropic(api_key=key, timeout=60.0, max_retries=2) if key else anthropic.Anthropic(timeout=60.0, max_retries=2)
-    return ClaudeReader(client, model)
+    return anthropic.Anthropic(api_key=key, timeout=timeout, max_retries=2) if key else anthropic.Anthropic(timeout=timeout, max_retries=2)
+
+
+def claude_reader(model: str = DEFAULT_MODEL) -> ClaudeReader:
+    return ClaudeReader(make_client(), model)

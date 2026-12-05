@@ -129,9 +129,8 @@ def test_connection(ctx: Context) -> dict:
     img = Image.new("L", (72, 72), 245)
     ImageDraw.Draw(img).text((36, 36), "3", font=ImageFont.truetype(path_for_pillow(), 46), fill=30, anchor="mm")
     try:
-        r = reader(ctx)
-        if r is None:
-            raise UserError("二次判定を使う設定になっていません")
+        # 二次判定・分野の分類のどちらで使う場合も、鍵とモデルを確かめられるようにする（使う設定でなくても試せる）
+        r = ctx.second_override or secondary.claude_reader(get_all(ctx)["secondary_model"] or secondary.DEFAULT_MODEL)
         got = r.read_many([np.asarray(img)])[0]
     except secondary.SecondaryUnavailable as e:
         raise UserError(str(e)) from e

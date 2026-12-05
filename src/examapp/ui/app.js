@@ -23,6 +23,7 @@ const secondNote = a => a.agreed ? "二次判定でも同じ読みでした（�
 const pct1 = r => r == null ? "―" : `${(r * 100).toFixed(r && r < 0.1 ? 1 : 0)}%`;
 const spotLine = st => !st || !st.n ? "まだ確かめていません" : `${st.n} 欄を確かめ、誤読 ${st.errors} 欄${st.errors ? `（うち採点が変わるもの ×→○ ${st.favorable}・○→× ${st.unfavorable}）` : ""}。誤読率の 95% の上限 ${pct1(st.upper95)}`;
 const SPOT_TIP = "自動で確定した欄（要確認にならなかった欄）から無作為に選び、答案の画像と見比べて、誰も確かめない欄の誤読を測ります。受講者からの申し出は不利な誤読に偏るため、申し出だけでは誤読率を測れません。";
+const catHow = (q, k) => q.methods[k] === "manual" ? "（手で修正）" : q.methods[k] === "ai" ? (q.unsure[k] ? "（AI・不確か）" : "（AI）") : q.unsure[k] ? "（推定）" : "";
 const KIND_NOTE = { kana: "カタカナで書かれています（設定に従って数字として採点）", other: "数字として読めない字です。表示は仮の値です" };
 
 /* ---------- 状態 ---------- */
@@ -478,14 +479,16 @@ V.data = async id => {
   } else if (tab === "questions") {
     const qf = state.qf, [res, sets] = await Promise.all([api.questions({ ...qf, scheme_key: state.scheme }), api.content_sets()]);
     action = `<button class="btn line" data-act="c-update">過去問を更新</button>${boot.native ? `<button class="btn line" data-act="c-pick">PDF を取り込む</button>` : `<label class="btn line" for="c-pdf">PDF を取り込む</label>`}<input id="c-pdf" type="file" accept=".pdf,application/pdf" multiple hidden>`;
-    const st = [["", "出題の対象"], ["issues", `確かめが必要 ${boot.stats.issues || 0}`], ["inactive", `対象外 ${boot.stats.inactive || 0}`]];
+    const st = [["", "出題の対象"], ["issues", `確かめが必要 ${boot.stats.issues || 0}`], ["unsure", `分野が不確か ${(boot.stats.unsure || {})[state.scheme] || 0}`], ["inactive", `対象外 ${boot.stats.inactive || 0}`]];
+    const cls = boot.classify || {};
+    if (cls.enabled && (cls.pending || state.clsRun)) action += `<button class="btn line" data-act="cls-start" data-tip="規則で決まらない分野と中分類を、外部 AI で付けます（問題文と出典を送ります）。手で直した分野は変えません。">${state.clsRun ? "分野を付けています…" : `分野を AI で付ける（${cls.pending} 問）`}</button>`;
     body = hintHTML() + (sets.length ? `<details class="more" style="margin-bottom:16px"><summary>取り込んだ回 ${sets.length}<span>最後の確認 ${esc((boot.settings.last_update_check || "なし").replace("T", " "))}</span></summary><div>
         <table><thead><tr><th>回</th><th class="num">問題</th><th class="num">確かめが必要</th><th class="num m-hide">同一問題</th><th class="m-hide">取込日</th></tr></thead><tbody>
         ${sets.map(e => `<tr><td>${esc(e.label)}${e.note ? `<span class="line2 red">${esc(e.note)}</span>` : ""}</td><td class="num">${e.active}<span class="sub">/${e.n}</span></td><td class="num">${e.issues ? `<span class="flag">${e.issues}</span>` : `<span class="sub">0</span>`}</td><td class="num m-hide">${e.duplicates}</td><td class="m-hide sub">${esc(e.imported_at.replace("T", " "))}</td></tr>`).join("")}</tbody></table></div></details>` : "")
       + `<div class="acts" style="margin-bottom:12px">${sel("qf-status", "状態", qf.status, st)}${sel("qf-exam", "試験", qf.exam, [["", "すべての試験"], ["IP", EX.IP], ["FE", EX.FE]])}${sel("qf-year", "年度", qf.year, [["", "すべての年度"], ...boot.stats.years.map(y => [y, `${y}年度`])])}${sel("qf-category", "分野", qf.category, [["", "すべての分野"], ...cats().map(c => [c, c])])}${schemeSeg()}
         <input id="qf-text" type="search" placeholder="本文・出典で探す" value="${esc(qf.text)}" style="width:180px"><span class="sub" style="font-size:14px" id="qcount">${res.total} 問</span></div>
       <table id="q-table"><thead><tr><th>出典</th><th>問題</th><th class="num">正解</th></tr></thead><tbody>
-      ${res.items.map(q => `<tr class="rowlink ${q.active ? "" : "off"}" tabindex="0" data-act="side-q" data-q="${esc(q.id)}"><td class="sub">${esc(q.source.replace(/^出典：/, ""))}</td><td>${q.issue ? `<span class="chip warn" data-tip="${esc(q.issue)}">要確認</span> ` : ""}${q.active ? "" : `<span class="chip">対象外</span> `}${esc((q.text || "（PDF の問題）").replace(/^問\s*\d+\s*/, "").split("\n")[0].slice(0, 60))}<span class="line2"><i class="dot" style="background:${colorOf(q.categories[state.scheme])}"></i>${esc(q.categories[state.scheme] || "未分類")}${q.subcategory ? `／${esc(q.subcategory)}` : ""}</span></td><td class="num nowrap">${esc(q.answer_label)}</td></tr>`).join("") || `<tr><td colspan="3" class="sub">該当なし</td></tr>`}</tbody></table>
+      ${res.items.map(q => `<tr class="rowlink ${q.active ? "" : "off"}" tabindex="0" data-act="side-q" data-q="${esc(q.id)}"><td class="sub">${esc(q.source.replace(/^出典：/, ""))}</td><td>${q.issue ? `<span class="chip warn" data-tip="${esc(q.issue)}">要確認</span> ` : ""}${q.active ? "" : `<span class="chip">対象外</span> `}${esc((q.text || "（PDF の問題）").replace(/^問\s*\d+\s*/, "").split("\n")[0].slice(0, 60))}<span class="line2"><i class="dot" style="background:${colorOf(q.categories[state.scheme])}"></i>${esc(q.categories[state.scheme] || "未分類")}${q.subcategory ? `／${esc(q.subcategory)}` : ""}${q.unsure[state.scheme] ? ` <span class="chip" data-tip="分野を決めきれていません（規則での推定、または AI が決めきれなかった）。違っていたら直してください。">不確か</span>` : ""}</span></td><td class="num nowrap">${esc(q.answer_label)}</td></tr>`).join("") || `<tr><td colspan="3" class="sub">該当なし</td></tr>`}</tbody></table>
       ${res.total > res.items.length ? `<p class="foot">先頭の ${res.items.length} 問を表示しています。条件で絞り込んでください。</p>` : ""}`;
   } else {
     const s = boot.settings;
@@ -496,11 +499,15 @@ V.data = async id => {
         <div class="acts"><input id="st-backup" type="text" value="${esc(s.backup_folder)}" style="flex:1">${boot.native ? `<button type="button" class="btn line" data-act="pick-folder" data-for="st-backup">選ぶ</button>` : ""}</div></div>
       <div class="field"><label class="lab" for="st-keep">バックアップの世代</label><input id="st-keep" type="number" min="1" max="365" value="${esc(s.backup_keep)}" style="width:120px"></div>
       <div class="field"><label class="checks"><label><input id="st-kana" type="checkbox" ${s.accept_kana ? "checked" : ""}>解答欄のカタカナ（ア〜エ）を数字として採点する</label></label></div>
-      <fieldset class="field" id="st-second"><legend class="lab">二次判定${info("自前の読取で確信が持てない欄だけを、外部 AI（Claude）で読み直します。2 回聞いて同じ答えで、しかも自前の読取と同じなら確定し、違えば要確認のまま残します。送るのは解答欄の切り抜きだけで、氏名・QR・社員番号は送りません。社外に送ってよいか、社内の規程を確かめてから使ってください。")}</legend>
+      <fieldset class="field" id="st-second"><legend class="lab">外部 AI（Claude）${info("解答欄の二次判定と、問題の分野の分類に使えます（どちらも既定は使わない）。社外に送ってよいか、社内の規程を確かめてから使ってください。")}</legend>
+        <div class="acts"><input id="st-sec-key" type="password" autocomplete="off" placeholder="${boot.secondary?.has_key ? "API キーは保存済み（変えるときだけ入力）" : "API キー（sk-ant-…）"}" style="flex:1" aria-label="API キー"><button type="button" class="btn line" data-act="sec-key">キーを保存</button><button type="button" class="btn line" data-act="sec-test">接続を試す</button></div>
+        <div class="field" style="margin:8px 0 12px"><label class="lab" for="st-sec-model">モデル</label><input id="st-sec-model" type="text" value="${esc(s.secondary_model)}" style="width:220px"></div>
+        <p class="sub" style="margin:0 0 4px;font-size:13px">解答欄の二次判定${info("自前の読取で確信が持てない欄だけを読み直します。2 回聞いて同じ答えで、しかも自前の読取と同じなら確定し、違えば要確認のまま残します。送るのは解答欄の切り抜きだけで、氏名・QR・社員番号は送りません。")}</p>
         <div class="checks"><label><input type="radio" name="st-sec" value="off" ${s.secondary === "off" ? "checked" : ""}>使わない（確信が持てない欄は要確認にする）</label>
           <label><input type="radio" name="st-sec" value="claude" ${s.secondary === "claude" ? "checked" : ""}>外部 AI（Claude）で読み直す</label></div>
-        <div class="acts" style="margin-top:8px"><input id="st-sec-key" type="password" autocomplete="off" placeholder="${boot.secondary?.has_key ? "API キーは保存済み（変えるときだけ入力）" : "API キー（sk-ant-…）"}" style="flex:1" aria-label="API キー"><button type="button" class="btn line" data-act="sec-key">キーを保存</button><button type="button" class="btn line" data-act="sec-test">接続を試す</button></div>
-        <div class="field" style="margin-top:8px"><label class="lab" for="st-sec-model">モデル</label><input id="st-sec-model" type="text" value="${esc(s.secondary_model)}" style="width:220px"></div></fieldset>
+        <p class="sub" style="margin:12px 0 4px;font-size:13px">問題の分野${info("解答例・問番号の範囲で決まらない分野と、現行の中分類を、IPA のシラバスに照らして付けます。過去問を取り込んだときに自動で行い、「名簿・問題」からまとめて付け直すこともできます。送るのは問題文と出典だけです。手で直した分野は変えません。")}</p>
+        <div class="checks"><label><input id="st-cls" type="checkbox" ${s.classify_ai === "claude" ? "checked" : ""}>規則で決まらない分野と中分類を、外部 AI で付ける</label></div>
+        </fieldset>
       <div class="acts"><button class="btn primary" type="submit">保存</button><button type="button" class="btn line" data-act="backup-now">今すぐバックアップ</button></div>
       <dl class="kv" style="margin-top:32px"><dt>データフォルダ</dt><dd>${esc(boot.home)}</dd><dt>最後のバックアップ</dt><dd>${esc(boot.last_backup || "なし")}</dd><dt>バージョン</dt><dd>${esc(boot.version)}</dd><dt>読取</dt><dd>${esc(readerLabel(boot.reader))}</dd><dt>抜き取り確認${info(SPOT_TIP)}</dt><dd id="spot-total">${esc(spotLine(boot.spot))}${boot.spot?.n ? ` <button type="button" class="btn small line" data-act="spot-export" data-tip="確かめた欄を、読取モデルの学習・評価に使う形（labels.csv と画像）で書き出します。氏名・社員番号は含みません。筆跡を学習に使う同意を取ってから使ってください。">書き出す</button>` : ""}</dd></dl></form>`;
   }
@@ -530,7 +537,7 @@ async function openSideQuestion(id) {
       : q.text ? `<p style="white-space:pre-wrap;margin:0 0 8px">${esc(q.text)}</p><ol style="margin:0 0 16px;padding-left:1.6em">${(q.choices || []).map((c, i) => `<li>${esc(c)}<span class="sub">（${KANA[i + 1]}）</span></li>`).join("")}</ol>` : ""}
     <div class="field"><label class="lab" for="e-ans">正解${info("1〜4。複数正解はカンマ区切り（例 2,4）。全員を正解にする場合は「全員正解」。変更すると、出題済みの回は自動で採点し直されます。")}</label>
       <div class="acts"><input id="e-ans" type="text" value="${esc(q.answer === "ALL" ? "全員正解" : q.answer)}" style="width:140px"><button class="btn line" data-act="q-ans" data-q="${esc(q.id)}">変更</button></div></div>
-    ${boot.schemes.map(s => `<div class="field"><label class="lab" for="e-cat-${s.key}">${esc(s.name)}の分野${q.methods[s.key] === "manual" ? "（手で修正）" : ""}</label>
+    ${boot.schemes.map(s => `<div class="field"><label class="lab" for="e-cat-${s.key}">${esc(s.name)}の分野${catHow(q, s.key)}</label>
       <div class="acts">${sel(`e-cat-${s.key}`, `${s.name}の分野`, q.categories[s.key] || "", [["", "未分類"], ...s.categories.map(c => [c, c])])}<button class="btn line" data-act="q-cat" data-q="${esc(q.id)}" data-s="${s.key}">変更</button></div></div>`).join("")}
     <div class="field"><span class="lab">出題</span><div class="acts"><span>${q.active ? "対象" : "対象外"}</span><button class="btn line" data-act="q-active" data-q="${esc(q.id)}" data-v="${q.active ? 0 : 1}">${q.active ? "対象から外す" : "対象に戻す"}</button></div></div>
     <dl class="kv"><dt>問題 ID</dt><dd>${esc(q.id)}</dd><dt>同一問題グループ</dt><dd>${esc(q.group)}${q.group !== q.id ? "（ほかの回と同じ問題）" : ""}</dd></dl>
@@ -554,7 +561,7 @@ const diffHTML = d => `<ul class="facts">${d.answers.map(a => `<li><b>問${a.no}
   ${d.added.length ? `<li><b>${d.added.length}</b><span>増える問題（${d.added.slice(0, 10).map(n => `問${n}`).join("・")}）</span><span></span></li>` : ""}
   ${d.removed.length ? `<li><b>${d.removed.length}</b><span>なくなる問題（出題の対象から外します）</span><span></span></li>` : ""}</ul>`;
 const importedHTML = rs => `${rs.map(r => r.error ? `<div class="alert"><p><b>${esc(r.label || r.key)}</b>　${esc(r.error)}</p></div>`
-  : r.imported ? `<p class="done-line" style="margin:0 0 4px">${esc(r.label)}　${r.n} 問</p><p class="sub" style="margin:0 0 12px;font-size:13px">確かめが必要 ${r.issues}・出題の対象外 ${r.inactive}・ほかの回と同じ問題 ${r.duplicates}${r.warnings.length ? `<br>${r.warnings.map(esc).join("<br>")}` : ""}</p>`
+  : r.imported ? `<p class="done-line" style="margin:0 0 4px">${esc(r.label)}　${r.n} 問</p><p class="sub" style="margin:0 0 12px;font-size:13px">確かめが必要 ${r.issues}・出題の対象外 ${r.inactive}・ほかの回と同じ問題 ${r.duplicates}${r.warnings.length ? `<br>${r.warnings.map(esc).join("<br>")}` : ""}${r.classify?.started ? `<br>分野を外部 AI で付けています（${r.classify.pending} 問。終わったら知らせます）` : ""}</p>`
   : `<div class="issue-c"><p style="margin:0"><b>${esc(r.label)}</b>　取り込み済みの回です。次の差があります。</p>${diffHTML(r.diff)}<div class="acts"><button class="btn small primary" data-act="c-confirm" data-k="${esc(r.key)}">反映する</button></div></div>`).join("")}
   ${rs.some(r => r.imported && r.issues) ? `<div class="acts" style="margin-top:12px"><button class="btn line" data-act="c-issues">確かめが必要な問題を見る</button></div>` : ""}`;
 async function importAll(staged) {
@@ -563,6 +570,7 @@ async function importAll(staged) {
     if (!s.ready) { out.push(s); continue; }
     setModal(`<p role="status">${esc(s.label)} を取り込んでいます…</p><div class="progress"><i style="width:${(out.length / staged.length) * 100}%"></i></div>`);
     const r = await api.content_import(s.key, false).catch(e => ({ ...s, error: e.message }));
+    if (r.classify?.started) state.clsRun = true;
     out.push(r);
   }
   await refreshBoot();
@@ -662,7 +670,7 @@ document.addEventListener("click", async e => {
   if (act === "c-update") checkUpdates();
   if (act === "c-dl") downloadChecked();
   if (act === "c-pick") { openModal("PDF を取り込む", `<p role="status">ファイルを選んでください…</p>`); const r = await run(() => api.content_pick()); if (r) await afterStage(r); else modal.close(); }
-  if (act === "c-confirm") { const r = await run(() => api.content_import(d.k, true), el); if (r) { await refreshBoot(); setModal(importedHTML([r])); if (route().name === "data") render(); } }
+  if (act === "c-confirm") { const r = await run(() => api.content_import(d.k, true), el); if (r) { if (r.classify?.started) state.clsRun = true; await refreshBoot(); setModal(importedHTML([r])); if (route().name === "data") render(); } }
   if (act === "c-issues") { modal.close(); state.qf = { ...state.qf, status: "issues", exam: "", year: "", category: "", text: "" }; if (location.hash === "#data/questions") render(); else go("data/questions"); }
   if (act === "q-active") { const r = await run(() => api.set_question_active(d.q, d.v === "1"), el); if (r) { toast(r.active ? "出題の対象に戻しました" : "出題の対象から外しました"); await refreshBoot(); openSideQuestion(d.q); render(); } }
   if (act === "pick-folder") { const p = await run(() => api.pick_folder()); if (p) document.getElementById(d.for).value = p; }
@@ -686,6 +694,12 @@ document.addEventListener("click", async e => {
     }
   }
   if (act === "spot-export") { const r = await run(() => api.spot_export(), el); if (r) toast(`書き出しました: ${r.folder}`); }
+  if (act === "cls-start") {
+    if (state.clsRun) { const p = await api.classify_progress().catch(() => null); if (p) toast(`分野を付けています（${p.done} / ${p.total} 問）`); return; }
+    const r = await run(() => api.classify_start({}), el);
+    if (r?.started) { state.clsRun = true; toast(`分野を外部 AI で付けています（${r.pending} 問）。終わったら知らせます`); render(); }
+    else if (r) toast(r.running ? "分野を付けている途中です" : "AI で付ける分野はありません");
+  }
   if (act === "recheck") {
     const r = await run(() => api.recheck(d.s), el);
     if (r) { toast(r.error ? `二次判定を使えませんでした: ${r.error}` : r.sent ? `${r.sent} 欄を読み直し、${r.agreed} 欄を確定しました` : "読み直す欄はありません"); render(); }
@@ -756,7 +770,8 @@ view.addEventListener("submit", async e => {
     const values = { watch_folder: document.getElementById("st-watch").value.trim(), backup_folder: document.getElementById("st-backup").value.trim(),
       backup_keep: +document.getElementById("st-keep").value || 30, accept_kana: document.getElementById("st-kana").checked,
       secondary: (document.querySelector('input[name="st-sec"]:checked') || {}).value || "off",
-      secondary_model: document.getElementById("st-sec-model").value.trim() || "claude-opus-5-5" };
+      secondary_model: document.getElementById("st-sec-model").value.trim() || "claude-opus-5-5",
+      classify_ai: document.getElementById("st-cls")?.checked ? "claude" : "off" };
     const r = await run(() => api.update_settings(values), e.submitter);
     if (r) { boot.settings = r; await refreshBoot(); toast("保存しました"); }
     return;
@@ -782,6 +797,11 @@ async function pollEvents() {
   const evs = await api.events(evSeq).catch(() => []);
   for (const ev of evs) {
     evSeq = Math.max(evSeq, ev.seq);
+    if (ev.kind === "classify") {
+      state.clsRun = false;
+      toast(ev.error ? `分野の分類: ${ev.error}${ev.n ? `（${ev.n} 問は付けました）` : ""}` : `分野を付けました（${ev.n} 問・変わった分野 ${ev.changed}${ev.unsure ? `・不確か ${ev.unsure}` : ""}）`, !!ev.error);
+      await refreshBoot(); if (route().name === "data") render();
+    }
     if (ev.kind === "scan") { toast(`${ev.file} を取り込みました（${ev.ok} 名${ev.issues ? `・要対応 ${ev.issues}` : ""}）`); await refreshBoot(); if (["home", "scan", "results"].includes(route().name) && state.scan.phase !== "run") render(); }
   }
 }

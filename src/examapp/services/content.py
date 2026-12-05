@@ -250,8 +250,9 @@ def import_staged(ctx: Context, key: str, confirm: bool = False) -> dict:
                 row = have.get(sk)
                 if row is None:
                     q.categories.append(QuestionCategory(scheme_key=sk, category=cat, method="rule", confidence=conf))
-                elif row.method != "manual":  # 担当者が直した分野は上書きしない
-                    row.category, row.confidence = cat, conf
+                # 担当者が直した分野は上書きしない。AI が付けた分野は、規則で確かに決まる場合（解答例・問番号の範囲）だけ上書きする
+                elif row.method == "rule" or (row.method == "ai" and conf >= 0.95):
+                    row.category, row.method, row.confidence = cat, "rule", conf
             seen.add(q.id)
         for q in s.scalars(select(Question).where(Question.set_key == key)):
             if q.id not in seen:

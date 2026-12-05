@@ -16,6 +16,7 @@ SCHEMES = [
     {"key": "cur", "name": "現行", "categories": ["ストラテジ", "マネジメント", "テクノロジ"], "sort": 1, "version": "2026",
      "weights": {"IP": {"ストラテジ": 35, "マネジメント": 20, "テクノロジ": 45}, "FE": {"ストラテジ": 20, "マネジメント": 15, "テクノロジ": 65}}},
 ]
+UNSURE = 0.7   # これ未満の分野（規則の推定・AI が決めきれなかったもの）は「分野が不確か」に出す
 SEC = re.compile(r"セキュリティ|暗号|署名|なりすまし|マルウェア|ウイルス|認証|不正アクセス|脆弱性|ファイアウォール|情報漏え?い")
 ETHICS = re.compile(r"著作権|個人情報|法|倫理|コンプライアンス|ハラスメント")
 
@@ -74,7 +75,8 @@ def _qdict(q: Question, scheme_keys: list[str]) -> dict:
             "answer_label": answer_label(q.answer), "group": q.group_id, "subcategory": q.subcategory,
             "text": q.text, "choices": q.choices, "has_pdf": bool(q.region), "active": q.active, "issue": q.import_issue,
             "set": q.set_key, "categories": {k: q.category(k) for k in scheme_keys},
-            "methods": {c.scheme_key: c.method for c in q.categories}}
+            "methods": {c.scheme_key: c.method for c in q.categories},
+            "unsure": {c.scheme_key: c.method != "manual" and (c.confidence or 0) < UNSURE for c in q.categories}}
 
 
 def import_pack(ctx: Context, pack: dict) -> dict:
@@ -89,8 +91,9 @@ def import_pack(ctx: Context, pack: dict) -> dict:
             cats = dict(d.get("categories") or {})
             if "category" in d:
                 cats.setdefault("cur", d["category"])
-            if "cur" in cats and "new" not in cats:
-                cats["new"] = rule_new_category(cats["cur"], d.get("subcategory", ""), d.get("text", ""))
+            conf = {k: 1.0 for k in cats}                 # まとまりに書かれた分野は確か
+            if "cur" in cats and "new" not in cats:       # 新制度の分野は規則で仮に決める（AI で付け直せる）
+                cats["new"], conf["new"] = rule_new_category(cats["cur"], d.get("subcategory", ""), d.get("text", "")), 0.8
             if set(cats) - set(keys):
                 raise UserError(f"{d['id']}: 不明な分野の体系")
             q = s.get(Question, d["id"])
@@ -112,23 +115,26 @@ def import_pack(ctx: Context, pack: dict) -> dict:
             have = {c.scheme_key: c for c in q.categories}
             for k, cat in cats.items():
                 if k in have:
-                    if have[k].method != "manual":  # 担当者が直した分野は上書きしない
-                        have[k].category = cat
+                    # 担当者が直した分野は上書きしない。AI が付けた分野は、まとまりに書かれた分野でだけ上書きする
+                    if have[k].method == "rule" or (have[k].method == "ai" and conf[k] >= 1.0):
+                        have[k].category, have[k].method, have[k].confidence = cat, "rule", conf[k]
                 else:
-                    q.categories.append(QuestionCategory(scheme_key=k, category=cat, method="rule"))
+                    q.categories.append(QuestionCategory(scheme_key=k, category=cat, method="rule", confidence=conf[k]))
         ctx.audit(s, "question.import", "pack", added=added, updated=updated)
     return {"added": added, "updated": updated}
 
 
 def list_questions(ctx: Context, exam: str = "", year: int | None = None, scheme_key: str = "new", category: str = "",
                    text: str = "", limit: int = 200, offset: int = 0, status: str = "") -> dict:
-    """status: ""（出題の対象）・"issues"（取込で確かめが必要）・"inactive"（出題の対象外）。"""
+    """status: ""（出題の対象）・"issues"（取込で確かめが必要）・"inactive"（出題の対象外）・"unsure"（その体系の分野が不確か）。"""
     keys = [sc["key"] for sc in schemes(ctx)]
     with ctx.db.session() as s:
         if status == "issues":
             q = select(Question).where(Question.import_issue != "")
         elif status == "inactive":
             q = select(Question).where(Question.active.is_(False))
+        elif status == "unsure":
+            q = select(Question).where(Question.active.is_(True), Question.id.in_(_unsure_ids(scheme_key)))
         else:
             q = select(Question).where(Question.active.is_(True))
         if exam:
@@ -143,6 +149,12 @@ def list_questions(ctx: Context, exam: str = "", year: int | None = None, scheme
         total = s.scalar(select(func.count()).select_from(q.subquery()))
         rows = s.scalars(q.order_by(Question.year.desc(), Question.exam, Question.no, Question.id).limit(limit).offset(offset)).all()
         return {"total": total, "items": [_qdict(x, keys) for x in rows]}
+
+
+def _unsure_ids(scheme_key: str | None = None):
+    q = select(QuestionCategory.question_id).where(QuestionCategory.method != "manual",
+                                                   func.coalesce(QuestionCategory.confidence, 0) < UNSURE)
+    return q.where(QuestionCategory.scheme_key == scheme_key) if scheme_key else q
 
 
 def get_question(ctx: Context, qid: str) -> dict:
@@ -193,10 +205,12 @@ def stats(ctx: Context) -> dict:
         total = s.scalar(select(func.count()).select_from(Question).where(Question.active.is_(True)))
         issues = s.scalar(select(func.count()).select_from(Question).where(Question.import_issue != ""))
         inactive = s.scalar(select(func.count()).select_from(Question).where(Question.active.is_(False)))
+        unsure = {sk: s.scalar(select(func.count()).select_from(Question).where(Question.active.is_(True), Question.id.in_(_unsure_ids(sk))))
+                  for sk in s.scalars(select(CategoryScheme.key))}
     counts: dict = {}
     years: set[int] = set()
     for exam, year, sk, cat, n in rows:
         counts.setdefault(sk, {}).setdefault(exam, {}).setdefault(str(year), {})[cat] = n
         years.add(year)
-    return {"total": total, "issues": issues, "inactive": inactive, "years": sorted(years), "counts": counts,
+    return {"total": total, "issues": issues, "inactive": inactive, "unsure": unsure, "years": sorted(years), "counts": counts,
             "latest": [{"key": e.key, "label": e.label, "imported_at": e.imported_at.isoformat(timespec="minutes")} for e in latest]}

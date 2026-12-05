@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Protocol
 
 from .. import APP_NAME, __version__
-from ..services import backup, bank, content, results, roster, scanning, second, sessions, settings, spot
+from ..services import backup, bank, categorize, content, results, roster, scanning, second, sessions, settings, spot
 from ..services.context import Context, UserError
 
 log = logging.getLogger("examapp.api")
@@ -51,6 +51,7 @@ class Api:
         self._ctx, self._shell = ctx, shell
         self._progress = {"running": False, "done": 0, "total": 0, "file": ""}
         self._events: list[dict] = []
+        self._cls = {"running": False, "done": 0, "total": 0, "result": None}
         self._ev_lock = threading.Lock()
 
     # --- 共通 ---
@@ -70,7 +71,7 @@ class Api:
                 "schemes": bank.schemes(c), "stats": bank.stats(c), "issues": len(scanning.issues(c)),
                 "trainees": len(roster.list_trainees(c, active_only=True)), "home": str(c.paths.home),
                 "last_backup": backup.last_backup(c), "update_hint": content.update_hint(c), "reader": c.reader_info(),
-                "secondary": second.status(c), "spot": spot.stats(c)}
+                "secondary": second.status(c), "spot": spot.stats(c), "classify": categorize.status(c)}
 
     # --- テスト回 ---
     @_wrap
@@ -298,7 +299,45 @@ class Api:
 
     @_wrap
     def content_import(self, key: str, confirm: bool = False):
-        return content.import_staged(self._ctx, key, confirm)
+        r = content.import_staged(self._ctx, key, confirm)
+        if r.get("imported") and categorize.enabled(self._ctx):   # 規則で決まらない分野を、裏で AI に付けてもらう
+            r["classify"] = self._start_classify({"set_key": key})
+        return r
+
+    # --- 分野の分類（外部 AI。F-603） ---
+    def _start_classify(self, opts: dict) -> dict:
+        if self._cls["running"]:
+            return {"started": False, "running": True}
+        opts = {k: v for k, v in (opts or {}).items() if k in ("set_key", "scheme_key", "redo") and v not in ("", None)}
+        n = len(categorize.pending(self._ctx, **opts))
+        if not n:
+            return {"started": False, "pending": 0}
+        self._cls = {"running": True, "done": 0, "total": n, "result": None}
+
+        def work():
+            def prog(i, total):
+                self._cls.update(done=i, total=total)
+            try:
+                res = categorize.run(self._ctx, progress=prog, **opts)
+            except UserError as e:
+                res = {"n": 0, "changed": 0, "unsure": 0, "failed": 0, "error": str(e)}
+            except Exception as e:  # noqa: BLE001
+                log.exception("分野の分類")
+                res = {"n": 0, "changed": 0, "unsure": 0, "failed": 0, "error": f"分野の分類に失敗しました（{type(e).__name__}）"}
+            self._cls = {**self._cls, "running": False, "result": res}
+            self._emit("classify", **res)
+        threading.Thread(target=work, daemon=True, name="classify").start()
+        return {"started": True, "pending": n}
+
+    @_wrap
+    def classify_start(self, opts: dict | None = None):
+        if not categorize.enabled(self._ctx):
+            raise UserError("分野の分類に外部 AI を使う設定になっていません（設定の画面で選んでください）")
+        return self._start_classify(opts or {})
+
+    @_wrap
+    def classify_progress(self):
+        return self._cls
 
     # --- 設定・保守 ---
     @_wrap
